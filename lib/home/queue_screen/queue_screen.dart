@@ -145,12 +145,12 @@ class _QueueScreenState extends State<QueueScreen> {
                                     motion: DrawerMotion(),
                                     children: [
                                       SlidableAction(
-                                        onPressed: (_) => (goToAlbum(context, filteredQueue[index].extras!['albumID'])),
+                                        onPressed: (_) => (goToAlbum(context, filteredQueue[index].extras!['albumId'])),
                                         icon: Icons.album,
                                         label: 'Album',
                                       ),
                                       SlidableAction(
-                                        onPressed: (_) => (goToArtist(context, filteredQueue[index].extras!['artistID'])),
+                                        onPressed: (_) => (goToArtist(context, filteredQueue[index].extras!['artistId'])),
                                         icon: Icons.person,
                                         label: 'Artist',
                                       )
@@ -189,12 +189,12 @@ class _QueueScreenState extends State<QueueScreen> {
                                     motion: DrawerMotion(),
                                     children: [
                                       SlidableAction(
-                                        onPressed: (_) => (goToAlbum(context, filteredQueue[index].extras!['albumID'])),
+                                        onPressed: (_) => (goToAlbum(context, filteredQueue[index].extras!['albumId'])),
                                         icon: Icons.album,
                                         label: 'Album',
                                       ),
                                       SlidableAction(
-                                        onPressed: (_) => (goToArtist(context, filteredQueue[index].extras!['artistID'])),
+                                        onPressed: (_) => (goToArtist(context, filteredQueue[index].extras!['artistId'])),
                                         icon: Icons.person,
                                         label: 'Artist',
                                       )
