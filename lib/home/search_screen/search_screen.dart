@@ -12,7 +12,6 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import 'package:flatter/main.dart';
 
-TextEditingController searchFieldController = TextEditingController();
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -22,14 +21,28 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
+  TextEditingController searchFieldController = TextEditingController();
+  String query = "";
+  int artistOffset = 0;
+  int albumOffset = 0;
+  int songOffset = 0;
+  int playlistOffset = 0;
+  bool landscapeMode = settingsControl.loadSetting('landscapeMode');
+  late Future<Map> searchResults;
+
+  @override
+  void initState() {
+    super.initState();
+    searchResults = getSearchResults();
+  }
+
+  Future<Map> getSearchResults() {
+    return subsonicService.search(query, artistOffset, albumOffset, songOffset,playlistOffset);
+  }
+
+
   @override
   Widget build(BuildContext context) {
-    String query = "";
-    int artistOffset = 0;
-    int albumOffset = 0;
-    int songOffset = 0;
-    int playlistOffset = 0;
-
     if (searchFieldController.text != "") {
       setState(() {
         query = searchFieldController.text;
@@ -257,89 +270,95 @@ class _SearchScreenState extends State<SearchScreen> {
     }
 
      */
-    //auch hier muss es doch eigentlich eine einfachere version geben, ohne dieses große if statement, naja egal
-    if (settingsControl.loadSetting('landscapeMode') == true) {
-      return Scaffold(//eine zweite version so machen mit dem zurück knopf
-        appBar: AppBar(
-          title: TextField(
-            controller: searchFieldController,
-            decoration: const InputDecoration(
-                hintText: "Search"
-            ),
-            onChanged: (String value) {
-              setState(() {
-                query = value;
-              });
-            },
-            autofocus: true,
-            onSubmitted: (String value) {
-              setState(() {
-                query = value;
-              });
-            },
-            //hmm
+
+    return Scaffold(
+      appBar: landscapeMode
+        ? AppBar(
+        title: TextField(
+          controller: searchFieldController,
+          decoration: const InputDecoration(
+              hintText: "Search"
           ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.backspace),
-              onPressed: () {
-                searchFieldController.clear();
-              },
-            )
-          ],
+          onChanged: (String value) {
+            setState(() {
+              query = value;
+              searchResults = getSearchResults();
+            });
+          },
+          autofocus: true,
         ),
-        body: SearchScreenBody(query: query, artistOffset: artistOffset, albumOffset: albumOffset, songOffset: songOffset, playlistOffset: playlistOffset),
-      );
-    } else {
-      return Scaffold(//eine zweite version so machen mit dem zurück knopf
-        appBar: AppBar(
-          leading: IconButton(
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.backspace),
             onPressed: () {
-              if (settingsControl.loadSetting('clearSearchOnExit') == true) {
-                searchFieldController.clear();//TODO:das hier auch im landscape mode hinkriegen
-              }
-              Navigator.of(context).pop();
-            },
-            icon: const Icon(Icons.arrow_back),
-          ),
-          title: TextField(
-            controller: searchFieldController,
-            decoration: const InputDecoration(
-                hintText: "Search"
-            ),
-            onChanged: (String value) {
+              searchFieldController.clear();
               setState(() {
-                query = value;
+                query = "";
+                searchResults = getSearchResults();
+              });
+            },
+          )
+        ],
+      )
+        : AppBar(
+        leading: IconButton(
+          onPressed: () {
+            if (settingsControl.loadSetting('clearSearchOnExit') == true) {
+              searchFieldController.clear();//TODO:das hier auch im landscape mode hinkriegen
+            }
+            Navigator.of(context).pop();
+          },
+          icon: const Icon(Icons.arrow_back),
+        ),
+        title: TextField(
+          controller: searchFieldController,
+          decoration: const InputDecoration(
+              hintText: "Search"
+          ),
+          onChanged: (String value) {
+            setState(() {
+              query = value;
+              searchResults = getSearchResults();
+            });
+          },
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.backspace),
+            onPressed: () {
+              searchFieldController.clear();
+              setState(() {
+                query = "";
+                searchResults = getSearchResults();
               });
             },
           ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.backspace),
-              onPressed: () {
-                searchFieldController.clear();
-                setState(() {
-                  query = "";
-                });
-              },
-            ),
-          ],
-        ),
-        body: SearchScreenBody(query: query, artistOffset: artistOffset, albumOffset: albumOffset, songOffset: songOffset, playlistOffset: playlistOffset),
-      );
-    }
+        ],
+      ),
+      body: FutureBuilder(
+        future: searchResults,
+        builder: (context,asyncSnapshot) {
+          if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done && asyncSnapshot.data != null) {
+            return SearchScreenBody(searchResults: asyncSnapshot.data!, query: query);
+          } else if (asyncSnapshot.hasError) {
+            return Center(child: Text("Error"));
+          } else {
+            return Center(child: LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25),);
+          }
+        },
+      ),
+    );
+    //SearchScreenBody(query: query, artistOffset: artistOffset, albumOffset: albumOffset, songOffset: songOffset, playlistOffset: playlistOffset)
   }
 }
 
 class SearchScreenBody extends StatelessWidget {
-  const SearchScreenBody({super.key,required this.query,required this.artistOffset,required this.albumOffset,required this.songOffset,required this.playlistOffset});
+  const SearchScreenBody({super.key,required this.searchResults,required this.query});
+  final Map<dynamic,dynamic> searchResults;
   final String query;
-  final int artistOffset;
-  final int albumOffset;
-  final int songOffset;
-  final int playlistOffset;
-
-  Widget buildSearchResultsColumn(BuildContext context,Map<dynamic,dynamic> searchResults) {//einstellen, in welcher reihenfolge die kategorien angezeigt werden sollen//kategorien expandable machen//nur die anzahl der reihen, nicht der elemente einstellen
+  
+  @override
+  Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return CustomScrollView(
       slivers: [
@@ -353,7 +372,7 @@ class SearchScreenBody extends StatelessWidget {
                     const Text("Artists"),
                     ElevatedButton(
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchArtistScreen(query: searchFieldController.text)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchArtistScreen(query: query)));
                       },
                       child: const Row(
                         children: [
@@ -379,7 +398,7 @@ class SearchScreenBody extends StatelessWidget {
                     const Text("Albums"),
                     ElevatedButton(
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchAlbumScreen(query: searchFieldController.text)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchAlbumScreen(query: query)));
                       },
                       child: const Row(
                         children: [
@@ -405,7 +424,7 @@ class SearchScreenBody extends StatelessWidget {
                     const Text("Songs"),
                     ElevatedButton(
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchSongScreen(query: searchFieldController.text)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchSongScreen(query: query)));
                       },
                       child: const Row(
                         children: [
@@ -431,7 +450,7 @@ class SearchScreenBody extends StatelessWidget {
                     const Text("Playlists"),
                     ElevatedButton(
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchPlaylistScreen(query: searchFieldController.text)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchPlaylistScreen(query: query)));
                       },
                       child: const Row(
                         children: [
@@ -448,24 +467,6 @@ class SearchScreenBody extends StatelessWidget {
           ),
         PlaylistGrid(playlistListNullable: searchResults['playlist'], crossAxisCount: (screenSize.width / 175).toInt(), sliver: true),
       ],
-    );
-  }
-  
-  @override
-  Widget build(BuildContext context) {
-    SubsonicService subsonicService = SubsonicService();
-
-    return FutureBuilder(
-      future: subsonicService.search(query, artistOffset, albumOffset, songOffset,playlistOffset),
-      builder: (context, asyncSnapshot) {
-        if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done && asyncSnapshot.data != null) {
-          return buildSearchResultsColumn(context,asyncSnapshot.data!);
-        } else if (asyncSnapshot.hasError) {
-          return Center(child: Text("Error"));
-        } else {
-          return Center(child: LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25),);
-        }
-      }
     );
   }
 }
