@@ -11,7 +11,7 @@ import 'package:flatter/home/other_screens/artist_screen.dart';
 import 'package:flatter/home/popups/artist_select_popup.dart';
 
 class SongTile extends StatelessWidget {
-  const SongTile({super.key,required this.song,this.playlistID, required this.usecase,this.updateNotifier,this.indexInPlaylist});
+  const SongTile({super.key,required this.song,this.playlistID, this.usecase,this.updateNotifier,this.indexInPlaylist});
   final Map song;
   final String? playlistID;
   final String? usecase;//um je nach usecase verschiedene einstellungen (bspw zu item menüs bzw slidables) zu holen

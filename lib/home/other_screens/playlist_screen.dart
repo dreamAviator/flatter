@@ -26,27 +26,39 @@ class PlaylistScreen extends StatefulWidget {
 
 class _PlaylistScreenState extends State<PlaylistScreen> {
   SubsonicService subsonicService = SubsonicService();
+  final usefulScripts = SubsonicJustAudioCompatibility();
+  final filterNotifier = ValueNotifier<String>('');
+  final PageController pageController = PageController();
+  late UpdateNotifier playlistChangedNotifier;
+  final ScrollController horizontalScrollActions = ScrollController();
+  late Future<Map> playlist;
+
+  @override
+  void initState() {
+    super.initState();
+    playlist = getPlaylist();
+  }
+
+  Future<Map> getPlaylist() {
+    return subsonicService.getPlaylistDetails(widget.playlistID);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final usefulScripts = SubsonicJustAudioCompatibility();
     ItemMenus itemMenus = ItemMenus(context);
     final Size screenSize = MediaQuery.sizeOf(context);
-    final filterNotifier = ValueNotifier<String>('');
-    final PageController pageController = PageController();
-    late UpdateNotifier playlistChangedNotifier;
-    final ScrollController horizontalScrollActions = ScrollController();
 
     if (widget.playlistChangedNotifier != null) {
       playlistChangedNotifier = widget.playlistChangedNotifier!;
     } else {
       playlistChangedNotifier = UpdateNotifier();
     }
+
     return ListenableBuilder(
       listenable: playlistChangedNotifier,
       builder: (context, child) {
         return FutureBuilder(
-          future: subsonicService.getPlaylistDetails(widget.playlistID),
+          future: playlist,
           builder: (context, asyncSnapshot) {
             if (asyncSnapshot.hasData) {
               List<dynamic>? subsonicSongList = asyncSnapshot.data!['entry'];

@@ -3,13 +3,31 @@ import 'package:flatter/useful_scripts.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
-class FavoriteButton extends StatelessWidget {
+class FavoriteButton extends StatefulWidget {
   const FavoriteButton({super.key,this.songID,this.albumID,this.artistID,this.playlistID,this.playlistUpdateNotifier});
   final String? songID;
   final String? albumID;
   final String? artistID;
   final String? playlistID;
   final UpdateNotifier? playlistUpdateNotifier;
+
+  @override
+  State<FavoriteButton> createState() => _FavoriteButtonState();
+}
+
+class _FavoriteButtonState extends State<FavoriteButton> {
+  final SubsonicService subsonicService = SubsonicService();
+  late Future<bool> starred;
+
+  @override
+  void initState() {
+    super.initState();
+    starred = subsonicService.checkStarred(widget.songID, widget.albumID, widget.artistID, widget.playlistID);
+  }
+
+  Future<bool> checkStarred() {
+    return subsonicService.checkStarred(widget.songID, widget.albumID, widget.artistID, widget.playlistID);
+  }
 
   Icon decideIcon(bool? value) {
     if (value == true) {
@@ -21,64 +39,63 @@ class FavoriteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SubsonicService subsonicService = SubsonicService();
-    final UpdateNotifier updateNotifier = UpdateNotifier();
-    if (songID == null && albumID == null && artistID == null && playlistID == null) {
+    if (widget.songID == null && widget.albumID == null && widget.artistID == null && widget.playlistID == null) {
       ////print("error 1 or smth");
       return const IconButton(
         onPressed: null,
         icon: Icon(Icons.error),
       );
     }
-    return ListenableBuilder(
-      listenable: updateNotifier,
-      builder: (context, child) {
-        return FutureBuilder(
-          future: subsonicService.checkStarred(songID, albumID, artistID, playlistID),
-          builder: (context,asyncSnapshot) {
-            if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-              if (asyncSnapshot.data == null) {
-                return IconButton(
-                  onPressed: () {
-                    updateNotifier.notify();
-                  },
-                  icon: Icon(Icons.error_outline),
-                );
+    return FutureBuilder(
+      future: starred,
+      builder: (context,asyncSnapshot) {
+        if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
+          if (asyncSnapshot.data == null) {
+            return IconButton(
+              onPressed: () {
+                setState(() {
+                  starred = checkStarred();
+                });
+              },
+              icon: Icon(Icons.error_outline),
+            );
+          }
+          return IconButton(
+            onPressed: () {
+              if (asyncSnapshot.data! == true) {
+                ////print("was unstarred");
+                subsonicService.starUnstar(false, widget.songID, widget.albumID, widget.artistID, widget.playlistID);
+              } else {
+                ////print("was starred");
+                subsonicService.starUnstar(true, widget.songID, widget.albumID, widget.artistID, widget.playlistID);
               }
-              return IconButton(
-                onPressed: () {
-                  if (asyncSnapshot.data! == true) {
-                    ////print("was unstarred");
-                    subsonicService.starUnstar(false, songID, albumID, artistID, playlistID);
-                  } else {
-                    ////print("was starred");
-                    subsonicService.starUnstar(true, songID, albumID, artistID, playlistID);
-                  }
-                  if (playlistUpdateNotifier != null) {
-                    playlistUpdateNotifier?.notify();
-                  }
-                  updateNotifier.notify();
-                },
-                icon: decideIcon(asyncSnapshot.data!),
-              );
-            } else if (asyncSnapshot.hasError) {
-              return IconButton(
-                onPressed: () {
-                  updateNotifier.notify();
-                },
-                icon: Icon(Icons.error_outline),
-              );
-            } else {
-              return IconButton(
-                onPressed: () {
+              if (widget.playlistUpdateNotifier != null) {
+                widget.playlistUpdateNotifier?.notify();
+              }
+              setState(() {
+                starred = checkStarred();
+              });
+            },
+            icon: decideIcon(asyncSnapshot.data!),
+          );
+        } else if (asyncSnapshot.hasError) {
+          return IconButton(
+            onPressed: () {
+              setState(() {
+                starred = checkStarred();
+              });
+            },
+            icon: Icon(Icons.error_outline),
+          );
+        } else {
+          return IconButton(
+            onPressed: () {
 
-                },
-                icon: LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25),
-              );
-            }
-          },
-        );
-      }
+            },
+            icon: LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25),
+          );
+        }
+      },
     );
     /*
     return Consumer(

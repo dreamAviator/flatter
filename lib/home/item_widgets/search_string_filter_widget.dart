@@ -6,15 +6,30 @@ class SearchStringFilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    TextEditingController controller = TextEditingController();
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: TextField(
-        decoration: const InputDecoration(
-          hintText: "Filter"
-        ),
-        onChanged: (String value) {
-          filterNotifier.value = value;
-        },
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              decoration: const InputDecoration(
+                hintText: "Filter"
+              ),
+              controller: controller,
+              onChanged: (String value) {
+                filterNotifier.value = value;
+              },
+            ),
+          ),
+          IconButton(
+            icon: Icon(Icons.backspace),
+            onPressed: () {
+              controller.clear();
+              filterNotifier.value = "";
+            },
+          )
+        ],
       ),
     );
   }
