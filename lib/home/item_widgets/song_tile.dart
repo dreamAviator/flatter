@@ -1,3 +1,4 @@
+import 'package:flatter/home/item_widgets/subsonic_image.dart';
 import 'package:flatter/home/popups/add_to_playlist_popup.dart';
 import 'package:flatter/home/item_widgets/item_menus.dart';
 import 'package:flatter/main.dart';
@@ -65,7 +66,8 @@ class SongTile extends StatelessWidget {
         ],
       ),
       child: ListTile(
-        leading: Text(song['duration'].toString()),
+        //leading: Text(song['duration'].toString()),
+        leading: SubsonicImage(coverArtID: song['coverArt']),//todo:das geht so nach vorne nachdem das bild geladen hat
         title: Row(
           spacing: 8,
           children: [
