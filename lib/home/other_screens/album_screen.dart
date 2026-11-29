@@ -14,7 +14,7 @@ import 'package:marqueer/marqueer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
-import '../item_widgets/marqueer_text.dart';
+import '../item_widgets/marquee_text.dart';
 
 class AlbumScreen extends StatefulWidget {
   const AlbumScreen({super.key,required this.albumID});
@@ -84,7 +84,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
 
               return Scaffold(
                 appBar: AppBar(
-                  title: MarqueerText(text: asyncSnapshot.data!['name']),
+                  title: MarqueeText(text: asyncSnapshot.data!['name']),
                   actions: [//TODO:(bei den anderen screens auch) evt einige von den actions hier nach unten oder so mal schauen wie du das strukturieren willst
                     IconButton(
                       onPressed: () {

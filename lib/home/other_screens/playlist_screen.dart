@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:audio_service/audio_service.dart';
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/item_widgets/favorite_button.dart';
-import 'package:flatter/home/item_widgets/marqueer_text.dart';
+import 'package:flatter/home/item_widgets/marquee_text.dart';
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
 import 'package:flatter/home/popups/edit_playlist_popup.dart';
 import 'package:flatter/home/item_widgets/item_menus.dart';
@@ -103,7 +103,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
 
               return Scaffold(
                 appBar: AppBar(
-                  title: MarqueerText(text: asyncSnapshot.data!['name']),
+                  title: MarqueeText(text: asyncSnapshot.data!['name']),
                   actions: [
                     IconButton(
                       onPressed: () {

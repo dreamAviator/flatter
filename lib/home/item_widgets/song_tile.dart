@@ -1,4 +1,4 @@
-import 'package:flatter/home/item_widgets/marqueer_text.dart';
+import 'package:flatter/home/item_widgets/marquee_text.dart';
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
 import 'package:flatter/home/popups/add_to_playlist_popup.dart';
 import 'package:flatter/home/item_widgets/item_menus.dart';
@@ -77,10 +77,10 @@ class SongTile extends StatelessWidget {
           spacing: 8,
           children: [
             if (song['starred'] != null) Icon(Icons.favorite),
-            Expanded(child: MarqueerText(text: song['title'])),
+            Expanded(child: MarqueeText(text: song['title'])),
           ],
         ),
-        subtitle: MarqueerText(text: song['artist']),
+        subtitle: MarqueeText(text: song['artist']),
         trailing: ItemMenus(context).songMenu(song,updateNotifier,playlistID,indexInPlaylist),
         onTap: () {
           playerControl.addQueueItem(usefulScripts.subsonicSongToMediaItem(song));

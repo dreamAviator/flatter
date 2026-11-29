@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:s_packages/s_disabled/s_disabled.dart';
 import 'package:scrollview_observer/scrollview_observer.dart';
-import '../item_widgets/marqueer_text.dart';
+import '../item_widgets/marquee_text.dart';
 import '../item_widgets/subsonic_image.dart';
 import '../settings_screen/settings_screen.dart';
 import '../settings_screen/settings_screen_ViewModel.dart';
@@ -175,10 +175,10 @@ class _QueueScreenState extends State<QueueScreen> {
                                       spacing: 8,
                                       children: [
                                         if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
-                                        Expanded(child: MarqueerText(text: filteredQueue[index].title))//,key: Key("title_${filteredQueue[index].extras!['key']}"),),
+                                        Expanded(child: MarqueeText(text: filteredQueue[index].title))//,key: Key("title_${filteredQueue[index].extras!['key']}"),),
                                       ],
                                     ),
-                                    subtitle: MarqueerText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
+                                    subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
                                     leading: LayoutBuilder(
                                       builder: (context,constraints) {
                                         return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
@@ -236,10 +236,10 @@ class _QueueScreenState extends State<QueueScreen> {
                                       spacing: 8,
                                       children: [
                                         if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
-                                        Expanded(child: MarqueerText(text: filteredQueue[index].title)),//,key: Key("title_${filteredQueue[index].extras!['key']}")),
+                                        Expanded(child: MarqueeText(text: filteredQueue[index].title)),//,key: Key("title_${filteredQueue[index].extras!['key']}")),
                                       ],
                                     ),
-                                    subtitle: MarqueerText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
+                                    subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
                                     leading: LayoutBuilder(
                                       builder: (context,constraints) {
                                         return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
