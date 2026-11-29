@@ -134,199 +134,53 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                     itemMenus.playlistMenu(asyncSnapshot.data!),
                   ],
                 ),
-                body: CustomScrollView(
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: Column(
-                        //mainAxisSize: MainAxisSize.min,//warum war das da?
-                        children: [//evt einige actions von den actions hier nach oben oder so mal schauen wie du das strukturieren willst
-                          //hier evt einen text von nem anderen server fetchen idk ob das bei alben geht
-                          if (settingsControl.settingsMap['landscapeMode'] == false) AspectRatio(
-                            aspectRatio: 1,
-                            child: PageView(
-                              scrollBehavior: MaterialScrollBehavior().copyWith(
-                                dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch, PointerDeviceKind.stylus, PointerDeviceKind.trackpad, PointerDeviceKind.unknown},
-                              ),
-                              controller: pageController,
-                              children: [
-                                Stack(
-                                  alignment: Alignment.centerRight,
-                                  children: [
-                                    SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "playlist",height: screenSize.width,),
-                                    Stack(
-                                      alignment: Alignment.centerRight,
-                                      children: [
-                                        IconButton(
-                                          onPressed: () {
-
-                                          },
-                                          icon: Transform.scale(scale: 1.5,child: const Icon(Icons.circle,)),
-                                          color: Colors.black.withAlpha(75),
-                                        ),
-                                        IconButton(
-                                          onPressed: () {
-                                            pageController.jumpToPage(1);
-                                          },
-                                          icon: const Icon(Icons.keyboard_arrow_right),
-                                          color: Colors.white,
-                                        ),
-                                      ],
-                                    )
-                                  ]
+                body: SafeArea(
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Column(
+                          //mainAxisSize: MainAxisSize.min,//warum war das da?
+                          children: [//evt einige actions von den actions hier nach oben oder so mal schauen wie du das strukturieren willst
+                            //hier evt einen text von nem anderen server fetchen idk ob das bei alben geht
+                            if (settingsControl.settingsMap['landscapeMode'] == false) AspectRatio(
+                              aspectRatio: 1,
+                              child: PageView(
+                                scrollBehavior: MaterialScrollBehavior().copyWith(
+                                  dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch, PointerDeviceKind.stylus, PointerDeviceKind.trackpad, PointerDeviceKind.unknown},
                                 ),
-                                Stack(
-                                  alignment: Alignment.centerLeft,
-                                  children: [
-                                    Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Column(
-                                          children: [
-                                            Row(//row to allow for more data in the future
-                                              children: [
-                                                Text("${asyncSnapshot.data!['songCount']} tracks")//TODO:anzahl von appears in oder so mal schauen
-                                              ],
-                                            ),
-                                            Divider(),
-                                            if (asyncSnapshot.data!['comment'] != "") Expanded(child: SingleChildScrollView(child: Text(asyncSnapshot.data!['comment']),)),
-                                            if (asyncSnapshot.data!['comment'] == "") Expanded(child: SingleChildScrollView(child: Text("No comment"),)),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    IconButton(
-                                      onPressed: () {
-                                        pageController.jumpToPage(0);
-                                      },
-                                      icon: const Icon(Icons.keyboard_arrow_left),
-                                    ),
-                                  ]
-                                ),
-                              ],
-                            ),
-                          ),
-                          Text("Owner: ${asyncSnapshot.data!['owner']}"),
-                          Divider(),
-                          if (settingsControl.settingsMap['landscapeMode'] == false) Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Scrollbar(
-                                controller: horizontalScrollActions,
-                                thumbVisibility: true,
-                                child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge. auch andere buttons wie zu playlist (gilt auch für die anderen gleichen screens)
-                                  controller: horizontalScrollActions,
-                                  scrollDirection: Axis.horizontal,
-                                  child: Row(
-                                    spacing: 8,
-                                    children: [//TODO:einstellung um die zu iconbuttons zu machen natürlich auch für die anderen screens dann
-                                      ElevatedButton(
-                                        child: Text("Play now"),
-                                        onPressed: () {
-                                          playNow();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Play now shuffled"),
-                                        onPressed: () {
-                                          playNowShuffled();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Add next"),
-                                        onPressed: () {
-                                          playNext();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Add next shuffled"),
-                                        onPressed: () {
-                                          playNextShuffled();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Enqueue"),
-                                        onPressed: () {
-                                          enqueue();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Enqueue shuffled"),
-                                        onPressed: () {
-                                          enqueueShuffled();
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          if (settingsControl.settingsMap['landscapeMode'] == true) SizedBox(
-                            height: screenSize.width / 3,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              spacing: 8,
-                              children: [
-                                SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "playlist",height: screenSize.width / 3,width: screenSize.width / 3,),
-                                Align(
-                                  alignment: Alignment.center,
-                                  child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge
-                                    scrollDirection: Axis.vertical,
-                                    child: IntrinsicWidth(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                                        spacing: 8,
-                                        children: [//TODO:einstellung um die zu iconbuttons zu machen
-                                          ElevatedButton(
-                                            child: Text("Play now"),
+                                controller: pageController,
+                                children: [
+                                  Stack(
+                                    alignment: Alignment.centerRight,
+                                    children: [
+                                      SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "playlist",height: screenSize.width,),
+                                      Stack(
+                                        alignment: Alignment.centerRight,
+                                        children: [
+                                          IconButton(
                                             onPressed: () {
-                                              playNow();
+                  
                                             },
+                                            icon: Transform.scale(scale: 1.5,child: const Icon(Icons.circle,)),
+                                            color: Colors.black.withAlpha(75),
                                           ),
-                                          ElevatedButton(
-                                            child: Text("Play now shuffled"),
+                                          IconButton(
                                             onPressed: () {
-                                              playNowShuffled();
+                                              pageController.jumpToPage(1);
                                             },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Add next"),
-                                            onPressed: () {
-                                              playNext();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Add next shuffled"),
-                                            onPressed: () {
-                                              playNextShuffled();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Enqueue"),
-                                            onPressed: () {
-                                              enqueue();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Enqueue shuffled"),
-                                            onPressed: () {
-                                              enqueueShuffled();
-                                            },
+                                            icon: const Icon(Icons.keyboard_arrow_right),
+                                            color: Colors.white,
                                           ),
                                         ],
-                                      ),
-                                    ),
+                                      )
+                                    ]
                                   ),
-                                ),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Card(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Center(
+                                  Stack(
+                                    alignment: Alignment.centerLeft,
+                                    children: [
+                                      Center(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8.0),
                                           child: Column(
                                             children: [
                                               Row(//row to allow for more data in the future
@@ -335,31 +189,179 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                                                 ],
                                               ),
                                               Divider(),
-                                              Expanded(
-                                                child: SingleChildScrollView(
-                                                  child: Text(
-                                                      asyncSnapshot.data!['comment'] == ""
-                                                          ? "No comment"
-                                                          : asyncSnapshot.data!['comment']
+                                              if (asyncSnapshot.data!['comment'] != "") Expanded(child: SingleChildScrollView(child: Text(asyncSnapshot.data!['comment']),)),
+                                              if (asyncSnapshot.data!['comment'] == "") Expanded(child: SingleChildScrollView(child: Text("No comment"),)),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      IconButton(
+                                        onPressed: () {
+                                          pageController.jumpToPage(0);
+                                        },
+                                        icon: const Icon(Icons.keyboard_arrow_left),
+                                      ),
+                                    ]
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Text("Owner: ${asyncSnapshot.data!['owner']}"),
+                            Divider(),
+                            if (settingsControl.settingsMap['landscapeMode'] == false) Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: Scrollbar(
+                                  controller: horizontalScrollActions,
+                                  thumbVisibility: true,
+                                  child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge. auch andere buttons wie zu playlist (gilt auch für die anderen gleichen screens)
+                                    controller: horizontalScrollActions,
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      spacing: 8,
+                                      children: [//TODO:einstellung um die zu iconbuttons zu machen natürlich auch für die anderen screens dann
+                                        ElevatedButton(
+                                          child: Text("Play now"),
+                                          onPressed: () {
+                                            playNow();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Play now shuffled"),
+                                          onPressed: () {
+                                            playNowShuffled();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Add next"),
+                                          onPressed: () {
+                                            playNext();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Add next shuffled"),
+                                          onPressed: () {
+                                            playNextShuffled();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Enqueue"),
+                                          onPressed: () {
+                                            enqueue();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Enqueue shuffled"),
+                                          onPressed: () {
+                                            enqueueShuffled();
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (settingsControl.settingsMap['landscapeMode'] == true) SizedBox(
+                              height: screenSize.width / 3,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                spacing: 8,
+                                children: [
+                                  SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "playlist",height: screenSize.width / 3,width: screenSize.width / 3,),
+                                  Align(
+                                    alignment: Alignment.center,
+                                    child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge
+                                      scrollDirection: Axis.vertical,
+                                      child: IntrinsicWidth(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                                          spacing: 8,
+                                          children: [//TODO:einstellung um die zu iconbuttons zu machen
+                                            ElevatedButton(
+                                              child: Text("Play now"),
+                                              onPressed: () {
+                                                playNow();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Play now shuffled"),
+                                              onPressed: () {
+                                                playNowShuffled();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Add next"),
+                                              onPressed: () {
+                                                playNext();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Add next shuffled"),
+                                              onPressed: () {
+                                                playNextShuffled();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Enqueue"),
+                                              onPressed: () {
+                                                enqueue();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Enqueue shuffled"),
+                                              onPressed: () {
+                                                enqueueShuffled();
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Card(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Center(
+                                            child: Column(
+                                              children: [
+                                                Row(//row to allow for more data in the future
+                                                  children: [
+                                                    Text("${asyncSnapshot.data!['songCount']} tracks")//TODO:anzahl von appears in oder so mal schauen
+                                                  ],
+                                                ),
+                                                Divider(),
+                                                Expanded(
+                                                  child: SingleChildScrollView(
+                                                    child: Text(
+                                                        asyncSnapshot.data!['comment'] == ""
+                                                            ? "No comment"
+                                                            : asyncSnapshot.data!['comment']
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    SliverToBoxAdapter(child: SearchStringFilterWidget(filterNotifier: filterNotifier),),
-                    SongList(songListNullable: asyncSnapshot.data!['entry'],listView: true,sliver: true,filterNotifier: filterNotifier,playlistID: asyncSnapshot.data!['id'],updateNotifier: playlistChangedNotifier,),
-                  ],
+                      SliverToBoxAdapter(child: SearchStringFilterWidget(filterNotifier: filterNotifier),),
+                      SongList(songListNullable: asyncSnapshot.data!['entry'],listView: true,sliver: true,filterNotifier: filterNotifier,playlistID: asyncSnapshot.data!['id'],updateNotifier: playlistChangedNotifier,),
+                    ],
+                  ),
                 ),
               );
             } else if (asyncSnapshot.hasError) {

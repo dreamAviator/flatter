@@ -109,304 +109,306 @@ class _AlbumScreenState extends State<AlbumScreen> {
                     itemMenus.albumMenu(asyncSnapshot.data!),
                   ],
                 ),
-                body: CustomScrollView(
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [//evt einige actions von den actions hier nach oben oder so mal schauen wie du das strukturieren willst
-                          //hier evt einen text von nem anderen server fetchen idk ob das bei alben geht
-                          if (settingsControl.settingsMap['landscapeMode'] == false) AspectRatio(
-                            aspectRatio: 1,
-                            child: PageView(
-                              scrollBehavior: MaterialScrollBehavior().copyWith(
-                                dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch, PointerDeviceKind.stylus, PointerDeviceKind.trackpad, PointerDeviceKind.unknown},
-                              ),
-                              controller: pageController,
-                              children: [
-                                Stack(
-                                  alignment: Alignment.centerRight,
-                                  children: [
-                                    SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "album"),
-                                    Stack(
-                                      alignment: Alignment.centerRight,
-                                      children: [
-                                        IconButton(
-                                          onPressed: () {
-
-                                          },
-                                          icon: Transform.scale(scale: 1.5,child: const Icon(Icons.circle,)),
-                                          color: Colors.black.withAlpha(75),
-                                        ),
-                                        IconButton(
-                                          onPressed: () {
-                                            pageController.jumpToPage(1);
-                                          },
-                                          icon: const Icon(Icons.keyboard_arrow_right),
-                                          color: Colors.white,
-                                        ),
-                                      ],
-                                    )
-                                  ],
+                body: SafeArea(
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [//evt einige actions von den actions hier nach oben oder so mal schauen wie du das strukturieren willst
+                            //hier evt einen text von nem anderen server fetchen idk ob das bei alben geht
+                            if (settingsControl.settingsMap['landscapeMode'] == false) AspectRatio(
+                              aspectRatio: 1,
+                              child: PageView(
+                                scrollBehavior: MaterialScrollBehavior().copyWith(
+                                  dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch, PointerDeviceKind.stylus, PointerDeviceKind.trackpad, PointerDeviceKind.unknown},
                                 ),
-                                Stack(
-                                  alignment: Alignment.centerLeft,
-                                  children: [
-                                    Center(
-                                      child: FutureBuilder(
-                                        future: subsonicService.getArtistDetails(asyncSnapshot.data!['artistId']),
-                                        builder: (context, innerAsyncSnapshot) {
-                                          if (innerAsyncSnapshot.hasData && innerAsyncSnapshot.connectionState == ConnectionState.done) {
-                                            return Padding(
-                                              padding: const EdgeInsets.all(8.0),
-                                              child: Column(
-                                                children: [
-                                                  Row(//row to allow for more data in the future
-                                                    children: [
-                                                      Text(innerAsyncSnapshot.data!['name'] ?? "Unknown"),
-                                                    ],
-                                                  ),
-                                                  Divider(),
-                                                  Expanded(
-                                                    child: LayoutBuilder(
-                                                      builder: (BuildContext context, BoxConstraints constraints) {
-                                                        ////print("building image");
-                                                        return SingleChildScrollView(
-                                                          child: Column(
-                                                            spacing: 8,
-                                                            children: [
-                                                              SubsonicImage(coverArtID: innerAsyncSnapshot.data!['coverArt'],type: "artist",height: (constraints.maxWidth / 3 * 2),width: (constraints.maxWidth / 3 * 2),),
-                                                              Text(innerAsyncSnapshot.data!['biography'] ?? "No biography"),
-                                                            ],
-                                                          ),
-                                                        );
-                                                      },
-                                                    )
-                                                  ),
-                                                ],
-                                              ),
-                                            );
-                                          } else if (innerAsyncSnapshot.hasError) {
-                                            return Text("Error");
-                                          } else {
-                                            return LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25);
-                                          }
-                                        }
-                                      ),
-                                    ),
-                                    IconButton(
-                                      onPressed: () {
-                                        pageController.jumpToPage(0);
-                                      },
-                                      icon: const Icon(Icons.keyboard_arrow_left),
-                                    ),
-                                  ]
-                                )
-                              ],
-                            ),
-                          ),
-                          if (settingsControl.settingsMap['landscapeMode'] == false) TextButton(
-                            onPressed: () {
-                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: asyncSnapshot.data!['artistId'])));
-                            },
-                            child: Text(asyncSnapshot.data!['artist']),
-                          ),
-                          if (settingsControl.settingsMap['landscapeMode'] == false) Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Scrollbar(
-                                controller: horizontalScrollActions,
-                                thumbVisibility: true,
-                                child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge
-                                  controller: horizontalScrollActions,
-                                  scrollDirection: Axis.horizontal,
-                                  child: Row(
-                                    spacing: 8,
-                                    children: [//TODO:einstellung um die zu iconbuttons zu machen
-                                      ElevatedButton(
-                                        child: Text("Play now"),
-                                        onPressed: () {
-                                          playNow();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Play now shuffled"),
-                                        onPressed: () {
-                                          playNowShuffled();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Add next"),
-                                        onPressed: () {playNext();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Add next shuffled"),
-                                        onPressed: () {
-                                          playNextShuffled();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Enqueue"),
-                                        onPressed: () {
-                                          enqueue();
-                                        },
-                                      ),
-                                      ElevatedButton(
-                                        child: Text("Enqueue shuffled"),
-                                        onPressed: () {
-                                          enqueueShuffled();
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          if (settingsControl.settingsMap['landscapeMode'] == true) SizedBox(
-                            height: screenSize.width / 3,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              spacing: 8,
-                              children: [
-                                SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "album",height: screenSize.width / 3,width: screenSize.width / 3,),
-                                Align(
-                                  alignment: Alignment.center,
-                                  child: SingleChildScrollView(
-                                    scrollDirection: Axis.vertical,
-                                    child: IntrinsicWidth(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                                        spacing: 8,
+                                controller: pageController,
+                                children: [
+                                  Stack(
+                                    alignment: Alignment.centerRight,
+                                    children: [
+                                      SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "album"),
+                                      Stack(
+                                        alignment: Alignment.centerRight,
                                         children: [
-                                          ElevatedButton(
-                                            child: Text("Play now"),
+                                          IconButton(
                                             onPressed: () {
-                                              playNow();
+                  
                                             },
+                                            icon: Transform.scale(scale: 1.5,child: const Icon(Icons.circle,)),
+                                            color: Colors.black.withAlpha(75),
                                           ),
-                                          ElevatedButton(
-                                            child: Text("Play now shuffled"),
+                                          IconButton(
                                             onPressed: () {
-                                              playNowShuffled();
+                                              pageController.jumpToPage(1);
                                             },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Add next"),
-                                            onPressed: () {
-                                              playNext();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Add next shuffled"),
-                                            onPressed: () {
-                                              playNextShuffled();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Enqueue"),
-                                            onPressed: () {
-                                              enqueue();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Enqueue shuffled"),
-                                            onPressed: () {
-                                              enqueueShuffled();
-                                            },
+                                            icon: const Icon(Icons.keyboard_arrow_right),
+                                            color: Colors.white,
                                           ),
                                         ],
-                                      ),
-                                    ),
+                                      )
+                                    ],
                                   ),
-                                ),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Card(
-                                      child: InkWell(
-                                        onTap: () {
-                                          Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: asyncSnapshot.data?['artistId'],)));
-                                        },
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: FutureBuilder(
-                                            future: subsonicService.getArtistDetails(asyncSnapshot.data!['artistId']),
-                                            builder: (context, innerAsyncSnapshot) {
-                                              if (innerAsyncSnapshot.hasData && innerAsyncSnapshot.connectionState == ConnectionState.done) {
-                                                return Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  Stack(
+                                    alignment: Alignment.centerLeft,
+                                    children: [
+                                      Center(
+                                        child: FutureBuilder(
+                                          future: subsonicService.getArtistDetails(asyncSnapshot.data!['artistId']),
+                                          builder: (context, innerAsyncSnapshot) {
+                                            if (innerAsyncSnapshot.hasData && innerAsyncSnapshot.connectionState == ConnectionState.done) {
+                                              return Padding(
+                                                padding: const EdgeInsets.all(8.0),
+                                                child: Column(
                                                   children: [
-                                                    TextButton(
-                                                      child: Text(innerAsyncSnapshot.data?['name'] ?? "Unknown"),
-                                                      onPressed: () {
-                                                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: asyncSnapshot.data?['artistId'],)));
-                                                      },
+                                                    Row(//row to allow for more data in the future
+                                                      children: [
+                                                        Text(innerAsyncSnapshot.data!['name'] ?? "Unknown"),
+                                                      ],
                                                     ),
                                                     Divider(),
                                                     Expanded(
-                                                      child: Row(
-                                                        children: [
-                                                          Expanded(
-                                                            child: LayoutBuilder(
-                                                              builder: (BuildContext context, BoxConstraints constraints) {
-                                                                return SubsonicImage(coverArtID: innerAsyncSnapshot.data!['coverArt'],type: "artist",height: constraints.maxHeight,width: constraints.maxHeight,);
-                                                              },
+                                                      child: LayoutBuilder(
+                                                        builder: (BuildContext context, BoxConstraints constraints) {
+                                                          ////print("building image");
+                                                          return SingleChildScrollView(
+                                                            child: Column(
+                                                              spacing: 8,
+                                                              children: [
+                                                                SubsonicImage(coverArtID: innerAsyncSnapshot.data!['coverArt'],type: "artist",height: (constraints.maxWidth / 3 * 2),width: (constraints.maxWidth / 3 * 2),),
+                                                                Text(innerAsyncSnapshot.data!['biography'] ?? "No biography"),
+                                                              ],
                                                             ),
-                                                          ),
-                                                          VerticalDivider(),
-                                                          Expanded(
-                                                            child: SingleChildScrollView(
-                                                              scrollDirection: Axis.vertical,
-                                                              child: Text(innerAsyncSnapshot.data!['biography'] ?? "No biography"),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    )
+                                                          );
+                                                        },
+                                                      )
+                                                    ),
                                                   ],
-                                                );
-                                              } else if (innerAsyncSnapshot.hasError) {
-                                                return Center(
-                                                  child: Text("Error"),
-                                                );
-                                              } else {
-                                                return Center(
-                                                  child: LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25),
-                                                );
-                                              }
+                                                ),
+                                              );
+                                            } else if (innerAsyncSnapshot.hasError) {
+                                              return Text("Error");
+                                            } else {
+                                              return LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25);
                                             }
+                                          }
+                                        ),
+                                      ),
+                                      IconButton(
+                                        onPressed: () {
+                                          pageController.jumpToPage(0);
+                                        },
+                                        icon: const Icon(Icons.keyboard_arrow_left),
+                                      ),
+                                    ]
+                                  )
+                                ],
+                              ),
+                            ),
+                            if (settingsControl.settingsMap['landscapeMode'] == false) TextButton(
+                              onPressed: () {
+                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: asyncSnapshot.data!['artistId'])));
+                              },
+                              child: Text(asyncSnapshot.data!['artist']),
+                            ),
+                            if (settingsControl.settingsMap['landscapeMode'] == false) Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: Scrollbar(
+                                  controller: horizontalScrollActions,
+                                  thumbVisibility: true,
+                                  child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge
+                                    controller: horizontalScrollActions,
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      spacing: 8,
+                                      children: [//TODO:einstellung um die zu iconbuttons zu machen
+                                        ElevatedButton(
+                                          child: Text("Play now"),
+                                          onPressed: () {
+                                            playNow();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Play now shuffled"),
+                                          onPressed: () {
+                                            playNowShuffled();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Add next"),
+                                          onPressed: () {playNext();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Add next shuffled"),
+                                          onPressed: () {
+                                            playNextShuffled();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Enqueue"),
+                                          onPressed: () {
+                                            enqueue();
+                                          },
+                                        ),
+                                        ElevatedButton(
+                                          child: Text("Enqueue shuffled"),
+                                          onPressed: () {
+                                            enqueueShuffled();
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (settingsControl.settingsMap['landscapeMode'] == true) SizedBox(
+                              height: screenSize.width / 3,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                spacing: 8,
+                                children: [
+                                  SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "album",height: screenSize.width / 3,width: screenSize.width / 3,),
+                                  Align(
+                                    alignment: Alignment.center,
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.vertical,
+                                      child: IntrinsicWidth(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                                          spacing: 8,
+                                          children: [
+                                            ElevatedButton(
+                                              child: Text("Play now"),
+                                              onPressed: () {
+                                                playNow();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Play now shuffled"),
+                                              onPressed: () {
+                                                playNowShuffled();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Add next"),
+                                              onPressed: () {
+                                                playNext();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Add next shuffled"),
+                                              onPressed: () {
+                                                playNextShuffled();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Enqueue"),
+                                              onPressed: () {
+                                                enqueue();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Enqueue shuffled"),
+                                              onPressed: () {
+                                                enqueueShuffled();
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Card(
+                                        child: InkWell(
+                                          onTap: () {
+                                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: asyncSnapshot.data?['artistId'],)));
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: FutureBuilder(
+                                              future: subsonicService.getArtistDetails(asyncSnapshot.data!['artistId']),
+                                              builder: (context, innerAsyncSnapshot) {
+                                                if (innerAsyncSnapshot.hasData && innerAsyncSnapshot.connectionState == ConnectionState.done) {
+                                                  return Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      TextButton(
+                                                        child: Text(innerAsyncSnapshot.data?['name'] ?? "Unknown"),
+                                                        onPressed: () {
+                                                          Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: asyncSnapshot.data?['artistId'],)));
+                                                        },
+                                                      ),
+                                                      Divider(),
+                                                      Expanded(
+                                                        child: Row(
+                                                          children: [
+                                                            Expanded(
+                                                              child: LayoutBuilder(
+                                                                builder: (BuildContext context, BoxConstraints constraints) {
+                                                                  return SubsonicImage(coverArtID: innerAsyncSnapshot.data!['coverArt'],type: "artist",height: constraints.maxHeight,width: constraints.maxHeight,);
+                                                                },
+                                                              ),
+                                                            ),
+                                                            VerticalDivider(),
+                                                            Expanded(
+                                                              child: SingleChildScrollView(
+                                                                scrollDirection: Axis.vertical,
+                                                                child: Text(innerAsyncSnapshot.data!['biography'] ?? "No biography"),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      )
+                                                    ],
+                                                  );
+                                                } else if (innerAsyncSnapshot.hasError) {
+                                                  return Center(
+                                                    child: Text("Error"),
+                                                  );
+                                                } else {
+                                                  return Center(
+                                                    child: LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25),
+                                                  );
+                                                }
+                                              }
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Row(
-                              spacing: 24,
-                              children: [
-                                if ((asyncSnapshot.data!['song'] as List).length == 1) Text(
-                                    "${(asyncSnapshot.data!['song'] as List).length} track"
-                                ) else Text(
-                                    "${(asyncSnapshot.data!['song'] as List).length} tracks"
-                                ),
-                                Text((asyncSnapshot.data!['year'] ?? "").toString()),
-                              ],
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                spacing: 24,
+                                children: [
+                                  if ((asyncSnapshot.data!['song'] as List).length == 1) Text(
+                                      "${(asyncSnapshot.data!['song'] as List).length} track"
+                                  ) else Text(
+                                      "${(asyncSnapshot.data!['song'] as List).length} tracks"
+                                  ),
+                                  Text((asyncSnapshot.data!['year'] ?? "").toString()),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    SongList(songListNullable: asyncSnapshot.data!['song'],listView: true,sliver: true,filterNotifier: filterNotifier),
-                  ],
+                      SongList(songListNullable: asyncSnapshot.data!['song'],listView: true,sliver: true,filterNotifier: filterNotifier),
+                    ],
+                  ),
                 ),
               );
             } else if (asyncSnapshot.hasError) {
