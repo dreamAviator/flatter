@@ -1,5 +1,6 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flatter/main.dart';
+import 'package:flutter/foundation.dart';
 import 'package:rxdart/rxdart.dart';
 
 class QueueRepository {
@@ -9,11 +10,13 @@ class QueueRepository {
 
 
   void insertItem(MediaItem item,int position) {
+    item.extras!['key'] = UniqueKey();
     _queue.insert(position, item);
     queueStream.add(_queue);
   }
 
   void addItem(MediaItem item) {
+    item.extras!['key'] = UniqueKey();
     _queue.add(item);
     queueStream.add(_queue);
   }
@@ -25,6 +28,16 @@ class QueueRepository {
     _queue.removeAt(position);
     queueStream.add(_queue);
     return;
+  }
+
+  Future<void> removeItemByKey(Key key) async {
+    _queue.removeWhere((item) {
+      if (item.extras?['key'] == key) {
+        return true;
+      } else {
+        return false;
+      }
+    });
   }
 
   void clearQueue() {
@@ -99,6 +112,9 @@ class QueueRepository {
   void replaceQueue(List<MediaItem> newQueue) {
     _queue.clear();
     _queue.addAll(newQueue);
+    for (MediaItem item in _queue) {
+      item.extras!['key'] = UniqueKey();
+    }
     //print('queue is now the old one');
     queueStream.add(_queue);
   }

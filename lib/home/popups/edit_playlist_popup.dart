@@ -1,6 +1,5 @@
 import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
-import 'package:marqueer/marqueer.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EditPlaylistPopup {
@@ -41,7 +40,7 @@ class EditPlaylistPopup {
                   ),
 
                    */
-                  Text(title),
+                  Text(title),//TODO:marqueetext(auch andere popups checken)
                   if (id != null) IconButton(
                     onPressed: () {
                       subsonicService.deletePlaylist(id);

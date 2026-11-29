@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:audio_service/audio_service.dart';
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/item_widgets/favorite_button.dart';
+import 'package:flatter/home/item_widgets/marquee_text.dart';
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
 import 'package:flatter/home/popups/edit_playlist_popup.dart';
 import 'package:flatter/home/item_widgets/item_menus.dart';
@@ -10,7 +11,6 @@ import 'package:flatter/home/item_widgets/song_list.dart';
 import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:marqueer/marqueer.dart';
 
 import 'package:flatter/useful_scripts.dart';
 import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';
@@ -102,7 +102,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
 
               return Scaffold(
                 appBar: AppBar(
-                  title: Marqueer(intrinsicCrossAxisSize: true,infinity: false,child: Text(asyncSnapshot.data!['name']),),
+                  title: MarqueeText(text: asyncSnapshot.data!['name']),
                   actions: [
                     IconButton(
                       onPressed: () {
