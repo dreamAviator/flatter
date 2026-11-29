@@ -5,10 +5,13 @@ import 'package:flatter/home/other_screens/album_screen.dart';
 import 'package:flatter/home/queue_screen/confirm_delete_queue_popup.dart';
 import 'package:flatter/main.dart';
 import 'package:intrinsic_size_builder/intrinsic_size_builder.dart';
+import 'package:marqueer/marqueer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:s_packages/s_disabled/s_disabled.dart';
 import 'package:scrollview_observer/scrollview_observer.dart';
+import '../item_widgets/marqueer_text.dart';
+import '../item_widgets/subsonic_image.dart';
 import '../settings_screen/settings_screen.dart';
 import '../settings_screen/settings_screen_ViewModel.dart';
 import '../other_screens/artist_screen.dart';
@@ -137,7 +140,7 @@ class _QueueScreenState extends State<QueueScreen> {
                       itemBuilder: (BuildContext context,int index) {
                         if (filteredQueue[index].extras!['current'] == true) {
                           return Card.filled(
-                            key: Key('$index'),
+                            key: filteredQueue[index].extras!['key'],
                             child: Column(
                               children: [
                                 Slidable(
@@ -168,8 +171,19 @@ class _QueueScreenState extends State<QueueScreen> {
                                     ],
                                   ),
                                   child: ListTile(
-                                    title: Text(filteredQueue[index].title),
-                                    subtitle: Text(filteredQueue[index].artist!),
+                                    title: Row(
+                                      spacing: 8,
+                                      children: [
+                                        if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
+                                        Expanded(child: MarqueerText(text: filteredQueue[index].title))//,key: Key("title_${filteredQueue[index].extras!['key']}"),),
+                                      ],
+                                    ),
+                                    subtitle: MarqueerText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
+                                    leading: LayoutBuilder(
+                                      builder: (context,constraints) {
+                                        return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
+                                      }
+                                    ),
                                     trailing: ItemMenus(context).songMenuQueue(filteredQueue[index],index),
                                     onTap: () {
                                       playerControl.skipToQueueItem(index);
@@ -181,10 +195,11 @@ class _QueueScreenState extends State<QueueScreen> {
                           );
                         } else {
                           return Card(
-                            key: Key('$index'),
+                            key: filteredQueue[index].extras!['key'],
                             child: Column(
                               children: [
                                 Slidable(
+                                  key: Key("slidable_${filteredQueue[index].extras!['key']}"),
                                   startActionPane: ActionPane(//farben überlegen
                                     motion: DrawerMotion(),
                                     children: [
@@ -202,14 +217,11 @@ class _QueueScreenState extends State<QueueScreen> {
                                   ),
                                   endActionPane: ActionPane(
                                     motion: DrawerMotion(),
-                                    /*
                                     dismissible: DismissiblePane(
                                       onDismissed: () {
                                         removeFromQueue(index);
                                       },
                                     ),
-                                    benötigt einen key um dismissable zu sein
-                                     */
                                     children: [
                                       SlidableAction(
                                         onPressed: (_) => (removeFromQueue(index)),
@@ -220,8 +232,19 @@ class _QueueScreenState extends State<QueueScreen> {
                                     ],
                                   ),
                                   child: ListTile(
-                                    title: Text(filteredQueue[index].title),
-                                    subtitle: Text(filteredQueue[index].artist!),
+                                    title: Row(
+                                      spacing: 8,
+                                      children: [
+                                        if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
+                                        Expanded(child: MarqueerText(text: filteredQueue[index].title)),//,key: Key("title_${filteredQueue[index].extras!['key']}")),
+                                      ],
+                                    ),
+                                    subtitle: MarqueerText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
+                                    leading: LayoutBuilder(
+                                      builder: (context,constraints) {
+                                        return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
+                                      }
+                                    ),
                                     trailing: ItemMenus(context).songMenuQueue(filteredQueue[index],index),
                                     onTap: () {
                                       playerControl.skipToQueueItem(index);

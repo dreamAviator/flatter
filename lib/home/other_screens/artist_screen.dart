@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/item_widgets/album_grid.dart';
 import 'package:flatter/home/item_widgets/item_menus.dart';
+import 'package:flatter/home/item_widgets/marqueer_text.dart';
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
 import 'package:flatter/home/item_widgets/rate_button.dart';
 import 'package:flatter/home/search_screen/search_song_screen.dart';
@@ -94,7 +95,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
 
               return Scaffold(
                 appBar: AppBar(
-                  title: Marqueer(intrinsicCrossAxisSize: true,infinity: false,child: Text(asyncSnapshot.data!['name'])),
+                  title: MarqueerText(text: asyncSnapshot.data!['name']),
                   actions: [
                     IconButton(
                       onPressed: () {

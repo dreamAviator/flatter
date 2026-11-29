@@ -1,3 +1,4 @@
+import 'package:flatter/home/item_widgets/marqueer_text.dart';
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
 import 'package:flatter/home/popups/add_to_playlist_popup.dart';
 import 'package:flatter/home/item_widgets/item_menus.dart';
@@ -67,15 +68,19 @@ class SongTile extends StatelessWidget {
       ),
       child: ListTile(
         //leading: Text(song['duration'].toString()),
-        leading: SubsonicImage(coverArtID: song['coverArt']),//todo:das geht so nach vorne nachdem das bild geladen hat
+        leading: LayoutBuilder(
+          builder: (context,constraints) {
+            return SubsonicImage(coverArtID: song['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
+          }
+        ),
         title: Row(
           spacing: 8,
           children: [
             if (song['starred'] != null) Icon(Icons.favorite),
-            Expanded(child: Marqueer(intrinsicCrossAxisSize: true, infinity: false,child: Text(song['title']),)),
+            Expanded(child: MarqueerText(text: song['title'])),
           ],
         ),
-        subtitle: Marqueer(intrinsicCrossAxisSize: true,infinity: false,child: Text(song['artist'].toString())),
+        subtitle: MarqueerText(text: song['artist']),
         trailing: ItemMenus(context).songMenu(song,updateNotifier,playlistID,indexInPlaylist),
         onTap: () {
           playerControl.addQueueItem(usefulScripts.subsonicSongToMediaItem(song));

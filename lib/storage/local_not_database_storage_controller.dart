@@ -10,6 +10,9 @@ class LocalNotDatabaseStorageController {
   Future<void> saveQueue() async {
     List<MediaItem> queue = await playerControl.customAction('getQueue');
     List<dynamic> queueSubsonicSongs = usefulScripts.mediaItemListToSubsonicSongList(queue);
+    for (Map item in queueSubsonicSongs) {
+      item.remove('key');
+    }
     String dataDirectory = pathProvider.dataDirectory;
     String path = "$dataDirectory/flatter_persistent_queue.toml";
     int position = await playerControl.customAction('getCurrentIndex');
