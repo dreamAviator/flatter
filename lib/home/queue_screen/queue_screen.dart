@@ -244,6 +244,9 @@ class _QueueScreenState extends State<QueueScreen> {
     );
   }
 
+
+  FocusNode focusNode = FocusNode();
+
   @override
   Widget build(BuildContext context) {
     ListObserverController observerController = ListObserverController(controller: scrollController);
@@ -339,7 +342,8 @@ class _QueueScreenState extends State<QueueScreen> {
                                       onChanged: (String value) {
                                         searchNotifier.value = value;
                                       },
-                                      autoFocus: true,
+                                      autoFocus: false,
+                                      focusNode: focusNode,
                                       trailing: [
                                         IconButton(
                                           icon: const Icon(Icons.backspace_outlined),
@@ -378,7 +382,9 @@ class _QueueScreenState extends State<QueueScreen> {
                                     setState(() {
                                       if (showSearchBar == true) {
                                         showSearchBar = false;
+                                        focusNode.unfocus();
                                       } else {
+                                        focusNode.requestFocus();
                                         showSearchBar = true;
                                       }
                                     });

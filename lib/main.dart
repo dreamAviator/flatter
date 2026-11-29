@@ -60,7 +60,6 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-
     Size screenSize = MediaQuery.of(context).size;
     return ListenableBuilder(
       listenable: themeUpdateNotifier,
