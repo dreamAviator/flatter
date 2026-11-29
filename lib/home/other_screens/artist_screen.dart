@@ -9,7 +9,6 @@ import 'package:flatter/home/item_widgets/rate_button.dart';
 import 'package:flatter/home/search_screen/search_song_screen.dart';
 import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
-import 'package:marqueer/marqueer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 

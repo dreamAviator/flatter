@@ -11,7 +11,6 @@ import 'package:flatter/home/item_widgets/song_list.dart';
 import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:marqueer/marqueer.dart';
 
 import 'package:flatter/useful_scripts.dart';
 import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';

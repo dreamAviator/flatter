@@ -1,12 +1,10 @@
-import 'package:marqueer/marqueer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:text_scroll/text_scroll.dart';
 
 class MarqueeText extends StatelessWidget {
-  const MarqueeText({super.key,required this.text,this.itemKey,this.intrinsicCrossAxisSize});
+  const MarqueeText({super.key,required this.text,this.itemKey});
   final String text;
   final Key? itemKey;
-  final bool? intrinsicCrossAxisSize;
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +14,7 @@ class MarqueeText extends StatelessWidget {
       pauseBetween: Duration(seconds: 1),
       intervalSpaces: 10,
       velocity: Velocity(pixelsPerSecond: Offset(35, 0)),
+      key: itemKey,
     );
     /*
     return Marqueer(

@@ -5,7 +5,6 @@ import 'package:flatter/home/other_screens/album_screen.dart';
 import 'package:flatter/home/queue_screen/confirm_delete_queue_popup.dart';
 import 'package:flatter/main.dart';
 import 'package:intrinsic_size_builder/intrinsic_size_builder.dart';
-import 'package:marqueer/marqueer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:s_packages/s_disabled/s_disabled.dart';
