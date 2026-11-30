@@ -6,6 +6,7 @@ import 'package:flatter/home/library_screen/tabs/playlists_tab/playlists_tab.dar
 import 'package:flatter/home/library_screen/tabs/playlists_tab/playlists_tab_ViewModel.dart';
 import 'package:flatter/home/library_screen/tabs/songs_tab/songs_tab.dart';
 import 'package:flatter/home/library_screen/tabs/songs_tab/songs_tab_viewModel.dart';
+import 'package:flatter/home/other_widgets/loading_indicator_widget.dart';
 import 'package:flatter/home/search_screen/search_screen.dart';
 import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +39,7 @@ class LibraryTabBar extends StatelessWidget {
         appBar: AppBar(
           title: const Text("Library"),
           actions: [//im offline/local folder mode noch einen sync button
+            LoadingIndicatorWidget(),
             if (settingsControl.loadSetting('landscapeMode') == false) IconButton(
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => SettingsScreen(viewModel: SettingsScreenViewmodel())));

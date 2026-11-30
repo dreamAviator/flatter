@@ -68,6 +68,7 @@ class SubsonicService {
 
   //get things
   Future<List<dynamic>> getAlbums(String type, int size, int offset) async {
+    loadingNotifier.value = true;
     List<String> url = getURL(null, null, null);//das offset mit der anzahl der results probably multiplizieren, das muss ma zumindest bei der search machen
     final uri = Uri.parse("${url[0]}getAlbumList2${url[1]}&type=$type&size=$size&offset=$offset");//from year, to year und genre filtered fehlt da noch
     try {
@@ -80,6 +81,7 @@ class SubsonicService {
       if (subsonicResponse['status'] != "ok") {
         return [];
       }
+      loadingNotifier.value = false;
       return subsonicResponse['albumList2']['album'];
     } catch(error) {
       return [];

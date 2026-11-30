@@ -22,6 +22,7 @@ late SettingsController settingsControl;
 late PathProvider pathProvider;
 late final AudioSession session;
 late final DefaultCacheManager cacheManager;
+final ValueNotifier<bool> loadingNotifier = ValueNotifier(false);
 
 
 
