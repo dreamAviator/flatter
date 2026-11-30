@@ -3,8 +3,7 @@ import 'dart:io';
 import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toml/toml.dart';
-
-import '../useful_scripts.dart';
+import 'package:flatter/useful_scripts.dart';
 
 /*
 extension on TomlDocument {

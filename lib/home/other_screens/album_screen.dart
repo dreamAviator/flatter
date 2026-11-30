@@ -12,8 +12,7 @@ import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-
-import '../item_widgets/marquee_text.dart';
+import 'package:flatter/home/item_widgets/marquee_text.dart';
 
 class AlbumScreen extends StatefulWidget {
   const AlbumScreen({super.key,required this.albumID});

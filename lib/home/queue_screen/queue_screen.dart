@@ -9,12 +9,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:s_packages/s_disabled/s_disabled.dart';
 import 'package:scrollview_observer/scrollview_observer.dart';
-import '../item_widgets/marquee_text.dart';
-import '../item_widgets/subsonic_image.dart';
-import '../settings_screen/settings_screen.dart';
-import '../settings_screen/settings_screen_ViewModel.dart';
-import '../other_screens/artist_screen.dart';
-import '../item_widgets/item_menus.dart';
+import 'package:flatter/home/item_widgets/marquee_text.dart';
+import 'package:flatter/home/item_widgets/subsonic_image.dart';
+import 'package:flatter/home/settings_screen/settings_screen.dart';
+import 'package:flatter/home/settings_screen/settings_screen_ViewModel.dart';
+import 'package:flatter/home/other_screens/artist_screen.dart';
+import 'package:flatter/home/item_widgets/item_menus.dart';
 
 class QueueScreen extends StatefulWidget {
   const QueueScreen({super.key});
