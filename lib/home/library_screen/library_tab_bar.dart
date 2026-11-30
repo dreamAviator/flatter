@@ -19,6 +19,12 @@ class LibraryTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ValueNotifier<bool> postFrameNotifier = ValueNotifier(false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      print("value set to true");
+      postFrameNotifier.value = true;
+    });
+
     int startTab = settingsControl.settingsMap['libraryTab'];
     if (startTab == -1) {
       startTab = settingsControl.settingsMap['lastLibraryTab'];
@@ -39,12 +45,17 @@ class LibraryTabBar extends StatelessWidget {
         appBar: AppBar(
           title: const Text("Library"),
           actions: [//im offline/local folder mode noch einen sync button
-            LoadingIndicatorWidget(),
+            ValueListenableBuilder(
+              valueListenable: postFrameNotifier,
+              builder: (context, value, child) {
+                return LoadingIndicatorWidget(postFrame: value,);
+              }
+            ),
             if (settingsControl.loadSetting('landscapeMode') == false) IconButton(
-                onPressed: () {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => SettingsScreen(viewModel: SettingsScreenViewmodel())));
-                },
-                icon: Icon(Icons.settings)
+              onPressed: () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => SettingsScreen(viewModel: SettingsScreenViewmodel())));
+              },
+              icon: Icon(Icons.settings)
             ),
             if (settingsControl.loadSetting('landscapeMode') == false) IconButton(
               onPressed: () {
