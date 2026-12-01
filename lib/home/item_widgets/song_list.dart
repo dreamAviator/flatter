@@ -4,13 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 
 class SongList extends StatelessWidget {
-  const SongList({super.key,required this.songListNullable,required this.listView,required this.sliver, this.filterNotifier,this.playlistID,this.updateNotifier});
+  const SongList({super.key,required this.songListNullable,required this.listView,required this.sliver, this.filterNotifier,this.playlistID,this.updateNotifier,this.usecase});
   final List<dynamic>? songListNullable;
   final bool listView;
   final bool sliver;
   final ValueNotifier<String>? filterNotifier;
   final String? playlistID;
   final UpdateNotifier? updateNotifier;
+  final String? usecase;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +70,7 @@ class SongList extends StatelessWidget {
               return SliverList.builder(
                 itemCount: filteredSongList.length,
                 itemBuilder: (BuildContext context, int index) {
-                  return SongTile(song: filteredSongList[index],playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: index,);
+                  return SongTile(song: filteredSongList[index],playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: index,usecase: usecase,);
                   /*
                   return Slidable(
                     startActionPane: ActionPane(
@@ -130,7 +131,7 @@ class SongList extends StatelessWidget {
           return SliverList.builder(
             itemCount: songList.length,
             itemBuilder: (BuildContext context, int index) {
-              return SongTile(song: songList[index],playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: index,);
+              return SongTile(song: songList[index],playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: index,usecase: usecase,);
               /*
               return Slidable(
                 startActionPane: ActionPane(
@@ -192,7 +193,7 @@ class SongList extends StatelessWidget {
         return ListView.builder(
           itemCount: songList.length,
           itemBuilder: (BuildContext context, int index) {
-            return SongTile(song: songList[index],playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: index,);
+            return SongTile(song: songList[index],playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: index,usecase: usecase,);
             /*
             return Slidable(
               startActionPane: ActionPane(
@@ -255,7 +256,7 @@ class SongList extends StatelessWidget {
         int counter = 0;
         for (Map song in songList) {
           widgetList.add(
-            SongTile(song: song,playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: counter,)
+            SongTile(song: song,playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: counter,usecase: usecase,)
             /*
               Slidable(
                 startActionPane: ActionPane(
@@ -320,7 +321,7 @@ class SongList extends StatelessWidget {
         int counter = 0;
         for (Map song in songList) {
           widgetList.add(
-            SongTile(song: song,playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: counter,)
+            SongTile(song: song,playlistID: playlistID,updateNotifier: updateNotifier,indexInPlaylist: counter,usecase: usecase,)
             /*
               Slidable(
                 startActionPane: ActionPane(

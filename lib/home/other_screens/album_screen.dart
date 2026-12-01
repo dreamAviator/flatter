@@ -406,7 +406,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
                           ],
                         ),
                       ),
-                      SongList(songListNullable: asyncSnapshot.data!['song'],listView: true,sliver: true,filterNotifier: filterNotifier),
+                      SongList(songListNullable: asyncSnapshot.data!['song'],listView: true,sliver: true,filterNotifier: filterNotifier,usecase: "album",),
                     ],
                   ),
                 ),

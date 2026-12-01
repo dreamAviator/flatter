@@ -15,7 +15,7 @@ class SongsTab extends StatefulWidget {
   State<SongsTab> createState() => _SongsTabState();
 }
 
-class _SongsTabState extends State<SongsTab> {
+class _SongsTabState extends State<SongsTab> {//einstellung um entweder album oder artist anzuzeigen
   bool onlyFavorites = false;
   bool genreFilter = false;
   String? genre;
@@ -108,88 +108,88 @@ class _SongsTabState extends State<SongsTab> {
               },
             ),
             if (genreFilter == true) FutureBuilder(
-                future: subsonicService.getGenres(),
-                builder: (context, asyncSnapshot) {
-                  String genreName = genre ?? "Genre";
-                  if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-                    return FilledButton(
-                      child: Text(genreName),
-                      onPressed: () {
-                        showModalBottomSheet(
-          isScrollControlled: true,
-                  showDragHandle: true,
-                            context: context,
-                            builder: (BuildContext context) {
-                              ValueNotifier<String> filterNotifier = ValueNotifier("");
-                              return Column(
-                                children: [
-                                  SearchStringFilterWidget(filterNotifier: filterNotifier),
-                                  ValueListenableBuilder(
-                                      valueListenable: filterNotifier,
-                                      builder: (context, String filter, child) {
-                                        List<dynamic> filteredSongList = List.from(asyncSnapshot.data!);
-                                        if (filter.isNotEmpty) {
-                                          filter.toLowerCase();
-                                          filteredSongList.removeWhere((item) {
-                                            if (item is Map) {
-                                              for (var value in item.values) {
-                                                if (value is String) {
-                                                  if (value.toLowerCase().contains(filter.toLowerCase())) {
-                                                    return false;
-                                                  }
-                                                } else if (value is List) {
-                                                  for (var underValue in value) {
-                                                    if (underValue is Map) {
-                                                      for (var underUnderValue in underValue.values) {
-                                                        if (underUnderValue is String) {
-                                                          if (underUnderValue.toLowerCase().contains(filter.toLowerCase())) {
-                                                            return false;
-                                                          }
+              future: subsonicService.getGenres(),
+              builder: (context, asyncSnapshot) {
+                String genreName = genre ?? "Genre";
+                if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
+                  return FilledButton(
+                    child: Text(genreName),
+                    onPressed: () {
+                      showModalBottomSheet(
+        isScrollControlled: true,
+                showDragHandle: true,
+                          context: context,
+                          builder: (BuildContext context) {
+                            ValueNotifier<String> filterNotifier = ValueNotifier("");
+                            return Column(
+                              children: [
+                                SearchStringFilterWidget(filterNotifier: filterNotifier),
+                                ValueListenableBuilder(
+                                    valueListenable: filterNotifier,
+                                    builder: (context, String filter, child) {
+                                      List<dynamic> filteredSongList = List.from(asyncSnapshot.data!);
+                                      if (filter.isNotEmpty) {
+                                        filter.toLowerCase();
+                                        filteredSongList.removeWhere((item) {
+                                          if (item is Map) {
+                                            for (var value in item.values) {
+                                              if (value is String) {
+                                                if (value.toLowerCase().contains(filter.toLowerCase())) {
+                                                  return false;
+                                                }
+                                              } else if (value is List) {
+                                                for (var underValue in value) {
+                                                  if (underValue is Map) {
+                                                    for (var underUnderValue in underValue.values) {
+                                                      if (underUnderValue is String) {
+                                                        if (underUnderValue.toLowerCase().contains(filter.toLowerCase())) {
+                                                          return false;
                                                         }
                                                       }
-                                                    } else if (underValue is String) {
-                                                      if (underValue.toLowerCase().contains(filter.toLowerCase())) {
-                                                        return false;
-                                                      }
+                                                    }
+                                                  } else if (underValue is String) {
+                                                    if (underValue.toLowerCase().contains(filter.toLowerCase())) {
+                                                      return false;
                                                     }
                                                   }
                                                 }
                                               }
                                             }
-                                            return true;
-                                          });
-                                        }
-                                        return Expanded(
-                                          child: ListView.builder(
-                                            itemCount: filteredSongList.length,
-                                            itemBuilder: (BuildContext context,int index) {
-                                              return ListTile(
-                                                title: Text(filteredSongList[index]['value']),
-                                                onTap: () {
-                                                  Navigator.of(context).pop();
-                                                  setState(() {
-                                                    genre = filteredSongList[index]['value'];
-                                                    songs = getSongs();
-                                                  });
-                                                },
-                                              );
-                                            },
-                                          ),
-                                        );
+                                          }
+                                          return true;
+                                        });
                                       }
-                                  ),
-                                ],
-                              );
-                            }
-                        );
-                      },
-                    );
-                  } else if (asyncSnapshot.hasError) {
-                    return Text("Error");
-                  } else {
-                    return LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25);
-                  }
+                                      return Expanded(
+                                        child: ListView.builder(
+                                          itemCount: filteredSongList.length,
+                                          itemBuilder: (BuildContext context,int index) {
+                                            return ListTile(
+                                              title: Text(filteredSongList[index]['value']),
+                                              onTap: () {
+                                                Navigator.of(context).pop();
+                                                setState(() {
+                                                  genre = filteredSongList[index]['value'];
+                                                  songs = getSongs();
+                                                });
+                                              },
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    }
+                                ),
+                              ],
+                            );
+                          }
+                      );
+                    },
+                  );
+                } else if (asyncSnapshot.hasError) {
+                  return Text("Error");
+                } else {
+                  return LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25);
                 }
+              }
             ),
           ],
         ),
@@ -223,7 +223,7 @@ class _SongsTabState extends State<SongsTab> {
                 future: songs,
                 builder: (context, asyncSnapshot) {
                   if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-                    return SongList(listView: true,sliver: true,songListNullable: asyncSnapshot.data);
+                    return SongList(listView: true,sliver: true,songListNullable: asyncSnapshot.data,usecase: "songs_tab",);
                   } else if (asyncSnapshot.hasError) {
                     return SliverToBoxAdapter(child: Text("Error"),);
                   } else {

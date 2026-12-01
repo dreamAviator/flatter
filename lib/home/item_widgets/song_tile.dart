@@ -21,6 +21,12 @@ class SongTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Widget? subtitleText;
+    if (usecase == "artist") {
+      subtitleText = MarqueeText(text: song['album']);
+    } else if (usecase == "album" || usecase == "songs_tab" || usecase == "playlist") {
+      subtitleText = MarqueeText(text: song['artist']);
+    }
     final SubsonicJustAudioCompatibility usefulScripts = SubsonicJustAudioCompatibility();
     void goToAlbum(BuildContext context, String id) {
       Navigator.of(context).push(MaterialPageRoute(builder: (context) => AlbumScreen(albumID: id,)));
@@ -79,7 +85,7 @@ class SongTile extends StatelessWidget {
             Expanded(child: MarqueeText(text: song['title'])),
           ],
         ),
-        subtitle: MarqueeText(text: song['artist']),
+        subtitle: subtitleText,
         trailing: ItemMenus(context).songMenu(song,updateNotifier,playlistID,indexInPlaylist),
         onTap: () {
           playerControl.addQueueItem(usefulScripts.subsonicSongToMediaItem(song));
