@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:flatter/home/item_widgets/marquee_text.dart';
 
-class AlbumScreen extends StatefulWidget {
+class AlbumScreen extends StatefulWidget {//to upload to github
   const AlbumScreen({super.key,required this.albumID});
   final String albumID;
 
