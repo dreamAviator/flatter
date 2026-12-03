@@ -11,6 +11,7 @@ import 'package:flatter/storage/settings_controller.dart';
 import 'package:flatter/storage/paths.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 late final PlayerControls playerControl;
 //DirectoryManager directoryControl = DirectoryManager();
@@ -22,6 +23,10 @@ late SettingsController settingsControl;
 late PathProvider pathProvider;
 late final AudioSession session;
 late final DefaultCacheManager cacheManager;
+late final PackageInfo packageInfo;
+late final String appVersionNumber;
+late final String appBuildNumber;
+late final String? appInstallerStore;
 
 
 
@@ -48,6 +53,10 @@ void main() async {
   session = await AudioSession.instance;
   await session.configure(AudioSessionConfiguration.music());
   WidgetsFlutterBinding.ensureInitialized();
+  packageInfo = await PackageInfo.fromPlatform();
+  appVersionNumber = packageInfo.version;
+  appBuildNumber = packageInfo.buildNumber;
+  appInstallerStore = packageInfo.installerStore;
   //CachedNetworkImage.logLevel = CacheManagerLogLevel.verbose;
   runApp(
     const MyApp(),

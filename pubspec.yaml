@@ -60,6 +60,7 @@ dependencies:
   scrollview_observer: ^1.27.2
   dynamic_color: ^2.1.0
   flex_color_picker: ^4.0.0
+  package_info_plus: ^10.2.2
 
   # Select the native media_kit libs based on your usage:
   # NOTE: if including video libs already, these audio libs aren't necessary.

@@ -1,3 +1,5 @@
+import 'package:flatter/main.dart';
+import 'package:flutter/services.dart' hide appBuildNumber;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,6 +33,19 @@ class InfoScreen extends StatelessWidget {
           ),
           SliverList(
             delegate: SliverChildListDelegate.fixed([
+              ListTile(
+                leading: Icon(Icons.info),
+                title: Text("Version+Build: $appVersionNumber+$appBuildNumber"),
+                subtitle: Text("Flavor: $appFlavor"),
+                onTap: () async {
+                  await Clipboard.setData(ClipboardData(text: "flatter $appVersionNumber+$appBuildNumber, $appFlavor"));
+                },
+              ),
+              ListTile(
+                leading: Icon(Icons.info),
+                title: Text("Installed from: ${appInstallerStore ?? "unsupported/other"}"),//ich glaube copy brauche ich hier nicht
+              ),
+              Divider(),
               ListTile(
                 leading: ImageIcon(AssetImage("lib/assets/icon/github_icon.png")),
                 title: Text("Flatter on GitHub"),
