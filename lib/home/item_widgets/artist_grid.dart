@@ -65,7 +65,7 @@ class ArtistGrid extends StatelessWidget {
                   child: InkWell(
                     splashColor: Colors.blue.withAlpha(30),
                     onTap: () {
-                      debugPrint('Card tapped.');
+                      //debugPrint('Card tapped.');
                       Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: item['id'])));
                     },
                     child: Column(
@@ -97,7 +97,7 @@ class ArtistGrid extends StatelessWidget {
               child: InkWell(
                 splashColor: Colors.blue.withAlpha(30),
                 onTap: () {
-                  debugPrint('Card tapped.');
+                  //debugPrint('Card tapped.');
                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: item['id'])));
                 },
                 child: Column(
@@ -145,7 +145,7 @@ class ArtistGrid extends StatelessWidget {
                   child: InkWell(
                     splashColor: Colors.blue.withAlpha(30),
                     onTap: () {
-                      debugPrint('Card tapped.');
+                      //debugPrint('Card tapped.');
                       Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: item['id'])));
                     },
                     child: Column(
@@ -174,7 +174,7 @@ class ArtistGrid extends StatelessWidget {
               child: InkWell(
                 splashColor: Colors.blue.withAlpha(30),
                 onTap: () {
-                  debugPrint('Card tapped.');
+                  //debugPrint('Card tapped.');
                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: item['id'])));
                 },
                 child: Column(

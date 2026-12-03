@@ -41,7 +41,7 @@ class ArtistSelectWindow {
                       child: InkWell(
                         splashColor: Colors.blue.withAlpha(30),
                         onTap: () {
-                          debugPrint('Card tapped.');
+                          //debugPrint('Card tapped.');
                           Navigator.of(context).pop();
                           Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: item['id'])));
                         },

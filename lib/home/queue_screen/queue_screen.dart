@@ -122,139 +122,147 @@ class _QueueScreenState extends State<QueueScreen> {
                 builder: (context, subjectSize,subject) {
                   return ListViewObserver(
                     controller: observerController,
-                    child: ReorderableListView.builder(
-                      scrollController: scrollController,
-                      itemCount: filteredQueue.length,
-                      onReorder: (int oldIndex,int newIndex) {
-                        dontScroll = true;
-                        if (oldIndex < newIndex) {
-                          newIndex -= 1;
-                        }
-                        playerControl.customAction("moveQueueItem",{'moveQueueItem':{'oldIndex':oldIndex,'newIndex':newIndex}});
-                      },
-                      footer: Padding(
-                        padding: EdgeInsets.only(top: subjectSize.height / 3, bottom: subjectSize.height / 3 * 2),
-                        child: Center(child: Text("Queue end")),
-                      ),
-                      itemBuilder: (BuildContext context,int index) {
-                        if (filteredQueue[index].extras!['current'] == true) {
-                          return Card.filled(
-                            key: filteredQueue[index].extras!['key'],
-                            child: Column(
-                              children: [
-                                Slidable(
-                                  startActionPane: ActionPane(//farben überlegen
-                                    motion: DrawerMotion(),
-                                    children: [
-                                      SlidableAction(
-                                        onPressed: (_) => (goToAlbum(context, filteredQueue[index].extras!['albumId'])),
-                                        icon: Icons.album,
-                                        label: 'Album',
-                                      ),
-                                      SlidableAction(
-                                        onPressed: (_) => (goToArtist(context, filteredQueue[index].extras!['artistId'])),
-                                        icon: Icons.person,
-                                        label: 'Artist',
-                                      )
-                                    ],
-                                  ),
-                                  endActionPane: ActionPane(
-                                    motion: DrawerMotion(),
-                                    children: [
-                                      SlidableAction(
-                                        onPressed: (_) => (removeFromQueue(index)),
-                                        icon: Icons.delete,
-                                        label: 'Delete',
-                                        backgroundColor: Colors.red,
-                                      ),
-                                    ],
-                                  ),
-                                  child: ListTile(
-                                    title: Row(
-                                      spacing: 8,
+                    child: Scrollbar(
+                      child: ReorderableListView.builder(
+                        scrollController: scrollController,
+                        itemCount: filteredQueue.length,
+                        onReorder: (int oldIndex,int newIndex) {
+                          dontScroll = true;
+                          if (oldIndex < newIndex) {
+                            newIndex -= 1;
+                          }
+                          playerControl.customAction("moveQueueItem",{'moveQueueItem':{'oldIndex':oldIndex,'newIndex':newIndex}});
+                        },
+                        footer: Padding(
+                          padding: EdgeInsets.only(top: subjectSize.height / 3, bottom: subjectSize.height / 3 * 2),
+                          child: Center(child: Text("Queue end")),
+                        ),
+                        itemBuilder: (BuildContext context,int index) {
+                          if (filteredQueue[index].extras!['current'] == true) {
+                            return Card.filled(
+                              key: filteredQueue[index].extras!['key'],
+                              child: Column(
+                                children: [
+                                  Slidable(
+                                    key: Key("slidable_current_${filteredQueue[index].extras!['key']}"),
+                                    startActionPane: ActionPane(//farben überlegen
+                                      motion: DrawerMotion(),
                                       children: [
-                                        if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
-                                        Expanded(child: MarqueeText(text: filteredQueue[index].title))//,key: Key("title_${filteredQueue[index].extras!['key']}"),),
+                                        SlidableAction(
+                                          onPressed: (_) => (goToAlbum(context, filteredQueue[index].extras!['albumId'])),
+                                          icon: Icons.album,
+                                          label: 'Album',
+                                        ),
+                                        SlidableAction(
+                                          onPressed: (_) => (goToArtist(context, filteredQueue[index].extras!['artistId'])),
+                                          icon: Icons.person,
+                                          label: 'Artist',
+                                        )
                                       ],
                                     ),
-                                    subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
-                                    leading: LayoutBuilder(
-                                      builder: (context,constraints) {
-                                        return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
-                                      }
-                                    ),
-                                    trailing: ItemMenus(context).songMenuQueue(filteredQueue[index],index),
-                                    onTap: () {
-                                      playerControl.skipToQueueItem(index);
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                        } else {
-                          return Card(
-                            key: filteredQueue[index].extras!['key'],
-                            child: Column(
-                              children: [
-                                Slidable(
-                                  key: Key("slidable_${filteredQueue[index].extras!['key']}"),
-                                  startActionPane: ActionPane(//farben überlegen
-                                    motion: DrawerMotion(),
-                                    children: [
-                                      SlidableAction(
-                                        onPressed: (_) => (goToAlbum(context, filteredQueue[index].extras!['albumId'])),
-                                        icon: Icons.album,
-                                        label: 'Album',
+                                    endActionPane: ActionPane(
+                                      dismissible: DismissiblePane(
+                                        onDismissed: () {
+                                          removeFromQueue(index);
+                                        },
                                       ),
-                                      SlidableAction(
-                                        onPressed: (_) => (goToArtist(context, filteredQueue[index].extras!['artistId'])),
-                                        icon: Icons.person,
-                                        label: 'Artist',
-                                      )
-                                    ],
-                                  ),
-                                  endActionPane: ActionPane(
-                                    motion: DrawerMotion(),
-                                    dismissible: DismissiblePane(
-                                      onDismissed: () {
-                                        removeFromQueue(index);
+                                      motion: DrawerMotion(),
+                                      children: [
+                                        SlidableAction(
+                                          onPressed: (_) => (removeFromQueue(index)),
+                                          icon: Icons.delete,
+                                          label: 'Delete',
+                                          backgroundColor: Colors.red,
+                                        ),
+                                      ],
+                                    ),
+                                    child: ListTile(
+                                      title: Row(
+                                        spacing: 8,
+                                        children: [
+                                          if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
+                                          Expanded(child: MarqueeText(text: filteredQueue[index].title))//,key: Key("title_${filteredQueue[index].extras!['key']}"),),
+                                        ],
+                                      ),
+                                      subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
+                                      leading: LayoutBuilder(
+                                        builder: (context,constraints) {
+                                          return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
+                                        }
+                                      ),
+                                      trailing: ItemMenus(context).songMenuQueue(filteredQueue[index],index),
+                                      onTap: () {
+                                        playerControl.skipToQueueItem(index);
                                       },
                                     ),
-                                    children: [
-                                      SlidableAction(
-                                        onPressed: (_) => (removeFromQueue(index)),
-                                        icon: Icons.delete,
-                                        label: 'Delete',
-                                        backgroundColor: Colors.red,
-                                      ),
-                                    ],
                                   ),
-                                  child: ListTile(
-                                    title: Row(
-                                      spacing: 8,
+                                ],
+                              ),
+                            );
+                          } else {
+                            return Card(
+                              key: filteredQueue[index].extras!['key'],
+                              child: Column(
+                                children: [
+                                  Slidable(
+                                    key: Key("slidable_${filteredQueue[index].extras!['key']}"),
+                                    startActionPane: ActionPane(//farben überlegen
+                                      motion: DrawerMotion(),
                                       children: [
-                                        if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
-                                        Expanded(child: MarqueeText(text: filteredQueue[index].title)),//,key: Key("title_${filteredQueue[index].extras!['key']}")),
+                                        SlidableAction(
+                                          onPressed: (_) => (goToAlbum(context, filteredQueue[index].extras!['albumId'])),
+                                          icon: Icons.album,
+                                          label: 'Album',
+                                        ),
+                                        SlidableAction(
+                                          onPressed: (_) => (goToArtist(context, filteredQueue[index].extras!['artistId'])),
+                                          icon: Icons.person,
+                                          label: 'Artist',
+                                        )
                                       ],
                                     ),
-                                    subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
-                                    leading: LayoutBuilder(
-                                      builder: (context,constraints) {
-                                        return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
-                                      }
+                                    endActionPane: ActionPane(
+                                      motion: DrawerMotion(),
+                                      dismissible: DismissiblePane(
+                                        onDismissed: () {
+                                          removeFromQueue(index);
+                                        },
+                                      ),
+                                      children: [
+                                        SlidableAction(
+                                          onPressed: (_) => (removeFromQueue(index)),
+                                          icon: Icons.delete,
+                                          label: 'Delete',
+                                          backgroundColor: Colors.red,
+                                        ),
+                                      ],
                                     ),
-                                    trailing: ItemMenus(context).songMenuQueue(filteredQueue[index],index),
-                                    onTap: () {
-                                      playerControl.skipToQueueItem(index);
-                                    },
+                                    child: ListTile(
+                                      title: Row(
+                                        spacing: 8,
+                                        children: [
+                                          if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
+                                          Expanded(child: MarqueeText(text: filteredQueue[index].title)),//,key: Key("title_${filteredQueue[index].extras!['key']}")),
+                                        ],
+                                      ),
+                                      subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
+                                      leading: LayoutBuilder(
+                                        builder: (context,constraints) {
+                                          return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
+                                        }
+                                      ),
+                                      trailing: ItemMenus(context).songMenuQueue(filteredQueue[index],index),
+                                      onTap: () {
+                                        playerControl.skipToQueueItem(index);
+                                      },
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          );
-                        }
-                      },
+                                ],
+                              ),
+                            );
+                          }
+                        },
+                      ),
                     ),
                   );
                 }
