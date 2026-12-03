@@ -41,7 +41,7 @@ class InfoScreen extends StatelessWidget {
                   await Clipboard.setData(ClipboardData(text: "flatter $appVersionNumber+$appBuildNumber, $appFlavor"));
                 },
               ),
-              ListTile(
+              ListTile(//evt auf desktop wegmachen? naja idk maybe auf den unsupported plattformen wegmachen, nicht so wichtig
                 leading: Icon(Icons.info),
                 title: Text("Installed from: ${appInstallerStore ?? "unsupported/other"}"),//ich glaube copy brauche ich hier nicht
               ),
