@@ -4,6 +4,7 @@ import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/item_widgets/album_grid.dart';
 import 'package:flatter/home/item_widgets/item_menus.dart';
 import 'package:flatter/home/item_widgets/marquee_text.dart';
+import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
 import 'package:flatter/home/item_widgets/rate_button.dart';
 import 'package:flatter/home/search_screen/search_song_screen.dart';
@@ -32,13 +33,14 @@ class _ArtistScreenState extends State<ArtistScreen> {
     final PageController pageController = PageController();
     final UpdateNotifier artistChangedNotifier = UpdateNotifier();
     final ScrollController horizontalScrollActions = ScrollController();
+    final filterNotifier = ValueNotifier<String>('');
 
     Widget buildArtistAppearances(BuildContext context,String name,double screenWidth) {
       return FutureBuilder(
         future: subsonicService.getArtistAppearances(widget.artistID, name),
         builder: (context, asyncSnapshot) {
           if (asyncSnapshot.hasData) {
-            return AlbumGrid(albumListNullable: asyncSnapshot.data!,crossAxisCount: (screenSize.width / 175).toInt(),sliver: true,);
+            return AlbumGrid(albumListNullable: asyncSnapshot.data!,crossAxisCount: (screenSize.width / 175).toInt(),sliver: true,filterNotifier: filterNotifier,);
           } else if (asyncSnapshot.hasError) {
             return SliverToBoxAdapter(child: Text(asyncSnapshot.error.toString()));
           } else {
@@ -140,7 +142,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                                   Stack(
                                     alignment: Alignment.centerRight,
                                     children: [
-                                      SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'],type: "artist",height: screenSize.width,),
+                                      Center(child: SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'],type: "artist",height: screenSize.width,)),
                                       Stack(
                                         alignment: Alignment.centerRight,
                                         children: [
@@ -370,9 +372,14 @@ class _ArtistScreenState extends State<ArtistScreen> {
                           ],
                         ),
                       ),
+                      SliverAppBar(
+                        pinned: true,
+                        automaticallyImplyLeading: false,
+                        flexibleSpace: SearchStringFilterWidget(filterNotifier: filterNotifier),
+                      ),
                   
                       const SliverToBoxAdapter(child: Text("Albums")),
-                      AlbumGrid(albumListNullable: asyncSnapshot.data!['album'],crossAxisCount: (screenSize.width / 175).toInt(),sliver: true,),
+                      AlbumGrid(albumListNullable: asyncSnapshot.data!['album'],crossAxisCount: (screenSize.width / 175).toInt(),sliver: true,filterNotifier: filterNotifier,),
                       const SliverToBoxAdapter(child: Divider()),
                       const SliverToBoxAdapter(child: Text("Appears in:")),
                       buildArtistAppearances(context, asyncSnapshot.data!['name'], screenSize.width),

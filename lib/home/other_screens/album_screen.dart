@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flatter/Services/subsonic_service.dart';
+import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
 import 'package:flatter/home/item_widgets/rate_button.dart';
 import 'package:flatter/home/other_screens/artist_screen.dart';
@@ -128,7 +129,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
                                   Stack(
                                     alignment: Alignment.centerRight,
                                     children: [
-                                      SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "album"),
+                                      Center(child: SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "album")),
                                       Stack(
                                         alignment: Alignment.centerRight,
                                         children: [
@@ -405,6 +406,11 @@ class _AlbumScreenState extends State<AlbumScreen> {
                             ),
                           ],
                         ),
+                      ),
+                      SliverAppBar(
+                        pinned: true,
+                        automaticallyImplyLeading: false,
+                        flexibleSpace: SearchStringFilterWidget(filterNotifier: filterNotifier),
                       ),
                       SongList(songListNullable: asyncSnapshot.data!['song'],listView: true,sliver: true,filterNotifier: filterNotifier,usecase: "album",),
                     ],
