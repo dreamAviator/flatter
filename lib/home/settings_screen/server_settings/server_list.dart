@@ -14,7 +14,7 @@ class ServerList extends StatelessWidget {
     return ListenableBuilder(
       listenable: updateNotifier,
       builder: (context, child) {
-        List<List> serverList = databaseControl.getServers();
+        List<Map> serverList = databaseControl.getServers();
         return ListView.builder(
           itemCount: serverList.length,
           scrollDirection: Axis.vertical,
@@ -30,13 +30,13 @@ class ServerList extends StatelessWidget {
               AddServerPopup.showAddServerPopUp(context, serverInfo[3], serverInfo[0], serverInfo[1], serverInfo[2], id, updateNotifier);
             }
             int currentlySelectedServer = settingsControl.loadSetting('selectedServer');
-            if (currentlySelectedServer == serverList[index][0]) {
+            if (currentlySelectedServer == serverList[index]['id']) {
               return Slidable(
                 startActionPane: ActionPane(
                   motion: DrawerMotion(),
                   children: [
                     SlidableAction(//farbe noch festlegen
-                      onPressed: (_) => (editServer(serverList[index][0])),
+                      onPressed: (_) => (editServer(serverList[index]['id'])),
                       icon: Icons.edit,
                       label: 'Edit',
                     ),
@@ -46,7 +46,7 @@ class ServerList extends StatelessWidget {
                   motion: DrawerMotion(),
                   children: [
                     SlidableAction(//stattdessen vielleicht dismissible machen und nicht mit bestätigung. oder aber in den einstellungen festlegen lassen
-                      onPressed: (_) => (deleteServer(serverList[index][0])),
+                      onPressed: (_) => (deleteServer(serverList[index]['id'])),
                       icon: Icons.delete,
                       label: 'Delete',
                       backgroundColor: Colors.red,
@@ -55,11 +55,11 @@ class ServerList extends StatelessWidget {
                 ),
                 child: ListTile(
                   leading: const Icon(Icons.check),
-                  title: Text(serverList[index][1]),
-                  subtitle: Text(serverList[index][2]),
-                  trailing: ServerMenu(context,serverList[index][0],updateNotifier).serverMenu(),
+                  title: Text(serverList[index]['name']),
+                  subtitle: Text(serverList[index]['url']),
+                  trailing: ServerMenu(context,serverList[index]['id'],updateNotifier).serverMenu(),
                   onTap: () {
-                    databaseControl.selectServer(serverList[index][0]);
+                    databaseControl.selectServer(serverList[index]['id']);
                     Navigator.of(context).pop();
                   },
                 ),
@@ -70,7 +70,7 @@ class ServerList extends StatelessWidget {
                   motion: DrawerMotion(),
                   children: [
                     SlidableAction(//farbe noch festlegen
-                      onPressed: (_) => (editServer(serverList[index][0])),
+                      onPressed: (_) => (editServer(serverList[index]['id'])),
                       icon: Icons.edit,
                       label: 'Edit',
                     ),
@@ -80,7 +80,7 @@ class ServerList extends StatelessWidget {
                   motion: DrawerMotion(),
                   children: [
                     SlidableAction(//stattdessen vielleicht dismissible machen und nicht mit bestätigung. oder aber in den einstellungen festlegen lassen
-                      onPressed: (_) => (deleteServer(serverList[index][0])),
+                      onPressed: (_) => (deleteServer(serverList[index]['id'])),
                       icon: Icons.delete,
                       label: 'Delete',
                       backgroundColor: Colors.red,
@@ -89,11 +89,11 @@ class ServerList extends StatelessWidget {
                 ),
                 child: ListTile(
                   leading: const Icon(Icons.storage),
-                  title: Text(serverList[index][1]),
-                  subtitle: Text(serverList[index][2]),
-                  trailing: ServerMenu(context,serverList[index][0],updateNotifier).serverMenu(),
+                  title: Text(serverList[index]['name']),
+                  subtitle: Text(serverList[index]['url']),
+                  trailing: ServerMenu(context,serverList[index]['id'],updateNotifier).serverMenu(),
                   onTap: () {
-                    databaseControl.selectServer(serverList[index][0]);
+                    databaseControl.selectServer(serverList[index]['id']);
                     Navigator.of(context).pop();
                   },
                 ),

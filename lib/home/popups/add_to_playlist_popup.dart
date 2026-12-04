@@ -8,7 +8,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 class AddToPlaylistPopup {
   static void showAddToPlaylistPopup(BuildContext context,List<String> songIDs) {
     OtherScripts usefulScripts = OtherScripts();
-    bool skipDuplicates = settingsControl.loadSetting('addToPlaylistsSkipDuplicates');//TODO: noch implementieren
+    bool skipDuplicates = settingsControl.loadSetting('addToPlaylistsSkipDuplicates');
     bool selectMultiple = settingsControl.loadSetting('addToPlaylistSelectMultiple');
     ValueNotifier<String> filterNotifier = ValueNotifier("");
     List<dynamic>? playlistList;
@@ -20,11 +20,26 @@ class AddToPlaylistPopup {
         return StatefulBuilder(
           builder: (context,setState) {
 
-            void updatePlaylists(List<String> playlistIDs) {
-              for (String playlistID in playlistIDs) {
-                subsonicService.updatePlaylist(playlistID, null, null, null, songIDs, null);
-              }
+            void updatePlaylists(List<String> playlistIDs) async {
               Navigator.of(context).pop();
+              for (String playlistID in playlistIDs) {
+                if (skipDuplicates == true) {
+                  List<String> songIDsCopy = new List.from(songIDs);
+                  Map playlistInfo = await subsonicService.getPlaylistDetails(playlistID);
+                  songIDsCopy.removeWhere((String songID) {
+                    List<dynamic> entries = playlistInfo['entry'];
+                    for (Map entry in entries) {
+                      if (entry['id'] == songID) {
+                        return true;
+                      }
+                    }
+                    return false;
+                  });
+                  subsonicService.updatePlaylist(playlistID, null, null, null, songIDsCopy, null);
+                } else {
+                  subsonicService.updatePlaylist(playlistID, null, null, null, songIDs, null);
+                }
+              }
             }
 
             return AlertDialog(

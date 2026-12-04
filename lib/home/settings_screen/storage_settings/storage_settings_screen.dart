@@ -27,7 +27,7 @@ class StorageSettingsScreen extends StatelessWidget {
           ),
           ListTile(
             title: Text("Delete image cache"),
-            subtitle: Text("This will delete all currently cached images. All images will have to be redownloaded. Affects all servers. You can delete the cache for specific images by long tapping one."),//TODO:vielleicht ein menü um alle bilder zu sehen und zu löschen wenn man will
+            subtitle: Text("This will delete all currently cached images. All images will have to be redownloaded. Affects all servers. You can delete the cache for specific images by long tapping one."),
             trailing: DeleteImageCacheSetting(),
           )
         ],

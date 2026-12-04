@@ -105,7 +105,7 @@ class DatabaseController {
     return _servers_db.getServerInfo(id);
   }
 
-  List<List> getServers() {
+  List<Map> getServers() {
     return _servers_db.getServers();
   }
 

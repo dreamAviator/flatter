@@ -8,7 +8,7 @@ class ImageCacheStalePeriodSetting extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
-    return CustomNumberPicker<num>(//TODO:überarbeiten glaube ich
+    return CustomNumberPicker<num>(
       initialValue: Duration(seconds: settingsControl.loadSetting('cacheStalePeriod')).inDays,
       minValue: 0,
       step: 1,

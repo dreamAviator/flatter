@@ -1,3 +1,4 @@
+import 'package:flatter/home/item_widgets/marquee_text.dart';
 import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,7 +55,7 @@ class AddServerPopup {
           title: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title),
+              Expanded(child: MarqueeText(text: title),),
               if (id != null) IconButton(
                 icon: Icon(Icons.delete),
                 onPressed: () {

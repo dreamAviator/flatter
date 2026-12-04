@@ -48,14 +48,14 @@ class ServersDatabase {
     ''');
   }
 
-  List<List> getServers() {//TODO:transform to map
+  List<Map> getServers() {
     ResultSet serverInfosMap = db.select('''
       SELECT id,name,url FROM servers
     ''');
-    ////print(serverInfosMap);
-    List<List> returnList = [];
+    print(serverInfosMap);
+    List<Map> returnList = [];
     for (Map server in serverInfosMap) {
-      returnList.add([server['id'],server['name'],server['url']]);
+      returnList.add(server);
     }
     return returnList;
   }

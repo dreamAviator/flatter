@@ -1,6 +1,8 @@
+import 'package:flatter/home/item_widgets/marquee_text.dart';
 import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:text_scroll/text_scroll.dart';
 
 class EditPlaylistPopup {
   static void showEditPlaylistPopUp(BuildContext context,bool newCreate, [String? id,String? name,String? comment,bool? public,List<dynamic>? songIDsToAdd,UpdateNotifier? playlistChangedNotifier]) {
@@ -31,16 +33,7 @@ class EditPlaylistPopup {
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  /*
-                  Expanded(
-                    child: Marqueer(
-                      intrinsicCrossAxisSize: true,
-                      child: Text(title)
-                    ),
-                  ),
-
-                   */
-                  Text(title),//TODO:marqueetext(auch andere popups checken)
+                  Expanded(child: MarqueeText(text: title)),
                   if (id != null) IconButton(
                     onPressed: () {
                       subsonicService.deletePlaylist(id);
