@@ -25,15 +25,26 @@ class ArtistScreen extends StatefulWidget {
 
 class _ArtistScreenState extends State<ArtistScreen> {
   SubsonicService subsonicService = SubsonicService();
+  final filterNotifier = ValueNotifier<String>('');
+  final PageController pageController = PageController();
+  final UpdateNotifier artistChangedNotifier = UpdateNotifier();
+  final ScrollController horizontalScrollActions = ScrollController();
+  late Future<Map> artist;
+
+  @override
+  void initState() {
+    super.initState();
+    artist = getArtist();
+  }
+
+  Future<Map> getArtist() {
+    return subsonicService.getArtistDetails(widget.artistID);
+  }
 
   @override
   Widget build(BuildContext context) {
     ItemMenus itemMenus = ItemMenus(context);
     final Size screenSize = MediaQuery.sizeOf(context);
-    final PageController pageController = PageController();
-    final UpdateNotifier artistChangedNotifier = UpdateNotifier();
-    final ScrollController horizontalScrollActions = ScrollController();
-    final filterNotifier = ValueNotifier<String>('');
 
     Widget buildArtistAppearances(BuildContext context,String name,double screenWidth) {
       return FutureBuilder(
@@ -52,9 +63,10 @@ class _ArtistScreenState extends State<ArtistScreen> {
 
     return ListenableBuilder(
       listenable: artistChangedNotifier,
+      child: SearchStringFilterWidget(filterNotifier: filterNotifier),
       builder: (context, child) {
         return FutureBuilder(
-          future: subsonicService.getArtistDetails(widget.artistID),
+          future: artist,
           builder: (context, asyncSnapshot) {
             if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
 
@@ -174,7 +186,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                                             children: [
                                               Row(//row to allow for more data in the future
                                                 children: [
-                                                  Text("${asyncSnapshot.data!['albumCount']} albums")//TODO:anzahl von appears in oder so mal schauen
+                                                  Text("${asyncSnapshot.data!['albumCount']} albums")
                                                 ],
                                               ),
                                               Divider(),
@@ -289,13 +301,13 @@ class _ArtistScreenState extends State<ArtistScreen> {
                                           },
                                         ),
                                         Expanded(
-                                          child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge
+                                          child: SingleChildScrollView(
                                             scrollDirection: Axis.vertical,
                                             child: IntrinsicWidth(
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                                 spacing: 8,
-                                                children: [//TODO:einstellung um die zu iconbuttons zu machen
+                                                children: [
                                                   ElevatedButton(
                                                     child: Text("Play now"),
                                                     onPressed: () {
@@ -350,7 +362,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                                               children: [
                                                 Row(//row to allow for more data in the future
                                                   children: [
-                                                    Text("${asyncSnapshot.data!['albumCount']} albums")//TODO:anzahl von appears in oder so mal schauen
+                                                    Text("${asyncSnapshot.data!['albumCount']} albums")
                                                   ],
                                                 ),
                                                 Divider(),
@@ -375,7 +387,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                       SliverAppBar(
                         pinned: true,
                         automaticallyImplyLeading: false,
-                        flexibleSpace: SearchStringFilterWidget(filterNotifier: filterNotifier),
+                        flexibleSpace: child,
                       ),
                   
                       const SliverToBoxAdapter(child: Text("Albums")),

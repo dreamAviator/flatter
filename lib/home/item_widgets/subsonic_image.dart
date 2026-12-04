@@ -2,8 +2,8 @@ import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
-import 'package:material_ui/material_ui.dart';//TODO:regel um überall material_ui und nicht aterila von flutter oder cupertino zu importieren
-import 'package:loading_animation_widget/loading_animation_widget.dart';//TODO:option um den ganzen cache zu leeren oder so irgendwo in den einstellungen. udn halt generell image cache manager einstellungen
+import 'package:material_ui/material_ui.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class SubsonicImage extends StatelessWidget {
   const SubsonicImage({super.key,required this.coverArtID,this.height,this.width,this.type,this.prohibitLongPress});
@@ -30,7 +30,7 @@ class SubsonicImage extends StatelessWidget {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text("Delete cache"),//TODO:hier auch andere actions, also zum ändern des bildes bspw
+            title: Text("Delete cache"),
             content: SingleChildScrollView(
               child: Text('''
 Delete the Cache for this image?
@@ -72,7 +72,6 @@ Use this if the image is not up to date.
         },
         cacheManager: cacheManager,
         cacheKey:cacheKey,
-        //TODO:wie lange es gespeichert werden soll, man soll den cache leeren können, vielleicht auch für einzelne items
         height: height,
         width: width,
       );

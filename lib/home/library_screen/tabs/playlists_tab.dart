@@ -1,4 +1,3 @@
-import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/popups/edit_playlist_popup.dart';
 import 'package:flatter/home/item_widgets/playlist_grid.dart';
 import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';
@@ -165,7 +164,6 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.sizeOf(context);
     final ValueNotifier<String> filterNotifier = ValueNotifier('');
-    final SubsonicService subsonicService = SubsonicService();
     final UpdateNotifier playlistChangedNotifier = UpdateNotifier();
     ////print(MaterialLocalizations.of(context));
 ////print(context.widget.runtimeType);
@@ -186,7 +184,7 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
                   snap: true,
                   expandedHeight: subjectSize.height,
                   flexibleSpace: ClipRect(
-                    child: SearchStringFilterWidget(filterNotifier: filterNotifier),
+                    child: subject,
                   ),
                   /*
                   flexibleSpace: LayoutBuilder(

@@ -6,7 +6,7 @@ class SearchStringFilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    TextEditingController controller = TextEditingController();
+    TextEditingController controller = TextEditingController(text: filterNotifier.value);
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(

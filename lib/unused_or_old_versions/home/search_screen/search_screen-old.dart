@@ -302,7 +302,7 @@ class _SearchScreenState extends State<SearchScreen> {
           leading: IconButton(
             onPressed: () {
               if (settingsControl.loadSetting('clearSearchOnExit') == true) {
-                searchFieldController.clear();//TODO:das hier auch im landscape mode hinkriegen
+                searchFieldController.clear();//ehemalsTODO:das hier auch im landscape mode hinkriegen
               }
               Navigator.of(context).pop();
             },

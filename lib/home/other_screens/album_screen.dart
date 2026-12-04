@@ -25,21 +25,34 @@ class AlbumScreen extends StatefulWidget {//to upload to github
 
 class _AlbumScreenState extends State<AlbumScreen> {
   SubsonicService subsonicService = SubsonicService();
+  final filterNotifier = ValueNotifier<String>('');
+  final PageController pageController = PageController();
+  final UpdateNotifier albumChangedNotifier = UpdateNotifier();
+  final ScrollController horizontalScrollActions = ScrollController();
+  late Future<Map> album;
+
+  @override
+  void initState() {
+    super.initState();
+    album = getAlbum();
+  }
+
+  Future<Map> getAlbum() {
+    return subsonicService.getAlbumDetails(widget.albumID);
+  }
 
   @override
   Widget build(BuildContext context) {
     final usefulScripts = SubsonicJustAudioCompatibility();
     ItemMenus itemMenus = ItemMenus(context);
     final Size screenSize = MediaQuery.sizeOf(context);
-    final filterNotifier = ValueNotifier<String>('');
-    final PageController pageController = PageController();
-    final UpdateNotifier albumChangedNotifier = UpdateNotifier();
-    final ScrollController horizontalScrollActions = ScrollController();
+
     return ListenableBuilder(
       listenable: albumChangedNotifier,
+      child: SearchStringFilterWidget(filterNotifier: filterNotifier),
       builder: (context, child) {
         return FutureBuilder(
-          future: subsonicService.getAlbumDetails(widget.albumID),
+          future: album,
           builder: (context, asyncSnapshot) {
             if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
               List<dynamic>? subsonicSongList = asyncSnapshot.data!['song'];
@@ -84,7 +97,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
               return Scaffold(
                 appBar: AppBar(
                   title: MarqueeText(text: asyncSnapshot.data!['name']),
-                  actions: [//TODO:(bei den anderen screens auch) evt einige von den actions hier nach unten oder so mal schauen wie du das strukturieren willst
+                  actions: [
                     IconButton(
                       onPressed: () {
                         String action = settingsControl.settingsMap['albumPlayButtonAction'];
@@ -220,12 +233,12 @@ class _AlbumScreenState extends State<AlbumScreen> {
                                 child: Scrollbar(
                                   controller: horizontalScrollActions,
                                   thumbVisibility: true,
-                                  child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge
+                                  child: SingleChildScrollView(
                                     controller: horizontalScrollActions,
                                     scrollDirection: Axis.horizontal,
                                     child: Row(
                                       spacing: 8,
-                                      children: [//TODO:einstellung um die zu iconbuttons zu machen
+                                      children: [
                                         ElevatedButton(
                                           child: Text("Play now"),
                                           onPressed: () {
@@ -410,7 +423,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
                       SliverAppBar(
                         pinned: true,
                         automaticallyImplyLeading: false,
-                        flexibleSpace: SearchStringFilterWidget(filterNotifier: filterNotifier),
+                        flexibleSpace: child,
                       ),
                       SongList(songListNullable: asyncSnapshot.data!['song'],listView: true,sliver: true,filterNotifier: filterNotifier,usecase: "album",),
                     ],

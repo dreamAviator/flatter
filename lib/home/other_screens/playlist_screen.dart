@@ -37,6 +37,11 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
   void initState() {
     super.initState();
     playlist = getPlaylist();
+    if (widget.playlistChangedNotifier != null) {
+      playlistChangedNotifier = widget.playlistChangedNotifier!;
+    } else {
+      playlistChangedNotifier = UpdateNotifier();
+    }
   }
 
   Future<Map> getPlaylist() {
@@ -48,14 +53,9 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
     ItemMenus itemMenus = ItemMenus(context);
     final Size screenSize = MediaQuery.sizeOf(context);
 
-    if (widget.playlistChangedNotifier != null) {
-      playlistChangedNotifier = widget.playlistChangedNotifier!;
-    } else {
-      playlistChangedNotifier = UpdateNotifier();
-    }
-
     return ListenableBuilder(
       listenable: playlistChangedNotifier,
+      child: SearchStringFilterWidget(filterNotifier: filterNotifier),
       builder: (context, child) {
         return FutureBuilder(
           future: playlist,
@@ -124,7 +124,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                       },
                       icon: const Icon(Icons.play_arrow),
                     ),
-                    FavoriteButton(playlistID: widget.playlistID,playlistUpdateNotifier: playlistChangedNotifier,),//TODO:in anderen playlists screens müssen die favorite playlists auch oben sein
+                    FavoriteButton(playlistID: widget.playlistID,playlistUpdateNotifier: playlistChangedNotifier,),
                     if (asyncSnapshot.data!['owner'] == databaseControl.getCurrentUsername()) IconButton(
                       onPressed: () {
                         EditPlaylistPopup.showEditPlaylistPopUp(context, false, asyncSnapshot.data!['id'], asyncSnapshot.data!['name'], asyncSnapshot.data!['comment'], asyncSnapshot.data!['public'],null,playlistChangedNotifier);
@@ -186,7 +186,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                                               children: [
                                                 Row(//row to allow for more data in the future
                                                   children: [
-                                                    Text("${asyncSnapshot.data!['songCount']} tracks")//TODO:anzahl von appears in oder so mal schauen
+                                                    Text("${asyncSnapshot.data!['songCount']} tracks")
                                                   ],
                                                 ),
                                                 Divider(),
@@ -216,12 +216,12 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                                   child: Scrollbar(
                                     controller: horizontalScrollActions,
                                     thumbVisibility: true,
-                                    child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge. auch andere buttons wie zu playlist (gilt auch für die anderen gleichen screens)
+                                    child: SingleChildScrollView(
                                       controller: horizontalScrollActions,
                                       scrollDirection: Axis.horizontal,
                                       child: Row(
                                         spacing: 8,
-                                        children: [//TODO:einstellung um die zu iconbuttons zu machen natürlich auch für die anderen screens dann
+                                        children: [
                                           ElevatedButton(
                                             child: Text("Play now"),
                                             onPressed: () {
@@ -274,13 +274,13 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                                     SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'], type: "playlist",height: screenSize.width / 3,width: screenSize.width / 3,),
                                     Align(
                                       alignment: Alignment.center,
-                                      child: SingleChildScrollView(//TODO:hier auch einstellen lassen was angezeigt wird und in welcher reihenfolge
+                                      child: SingleChildScrollView(
                                         scrollDirection: Axis.vertical,
                                         child: IntrinsicWidth(
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.stretch,
                                             spacing: 8,
-                                            children: [//TODO:einstellung um die zu iconbuttons zu machen
+                                            children: [
                                               ElevatedButton(
                                                 child: Text("Play now"),
                                                 onPressed: () {
@@ -333,7 +333,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                                                 children: [
                                                   Row(//row to allow for more data in the future
                                                     children: [
-                                                      Text("${asyncSnapshot.data!['songCount']} tracks")//TODO:anzahl von appears in oder so mal schauen
+                                                      Text("${asyncSnapshot.data!['songCount']} tracks")
                                                     ],
                                                   ),
                                                   Divider(),
@@ -362,7 +362,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                         SliverAppBar(
                           pinned: true,
                           automaticallyImplyLeading: false,
-                          flexibleSpace: SearchStringFilterWidget(filterNotifier: filterNotifier),
+                          flexibleSpace: child,
                         ),
                         SongList(songListNullable: asyncSnapshot.data!['entry'],listView: true,sliver: true,filterNotifier: filterNotifier,playlistID: asyncSnapshot.data!['id'],updateNotifier: playlistChangedNotifier,usecase: "playlist",),
                       ],
