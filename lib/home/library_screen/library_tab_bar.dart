@@ -1,11 +1,7 @@
-import 'package:flatter/home/library_screen/tabs/albums_tab/albums_tab.dart';
-import 'package:flatter/home/library_screen/tabs/albums_tab/albums_tab_ViewModel.dart';
-import 'package:flatter/home/library_screen/tabs/artists_tab/artists_tab.dart';
-import 'package:flatter/home/library_screen/tabs/artists_tab/artists_tab_ViewModel.dart';
-import 'package:flatter/home/library_screen/tabs/playlists_tab/playlists_tab.dart';
-import 'package:flatter/home/library_screen/tabs/playlists_tab/playlists_tab_ViewModel.dart';
-import 'package:flatter/home/library_screen/tabs/songs_tab/songs_tab.dart';
-import 'package:flatter/home/library_screen/tabs/songs_tab/songs_tab_viewModel.dart';
+import 'package:flatter/home/library_screen/tabs/albums_tab.dart';
+import 'package:flatter/home/library_screen/tabs/artists_tab.dart';
+import 'package:flatter/home/library_screen/tabs/playlists_tab.dart';
+import 'package:flatter/home/library_screen/tabs/songs_tab.dart';
 import 'package:flatter/home/search_screen/search_screen.dart';
 import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,11 +19,6 @@ class LibraryTabBar extends StatelessWidget {
       startTab = settingsControl.settingsMap['lastLibraryTab'];
     }
 //    final FoldersTabViewModel foldersTabViewModel = FoldersTabViewModel();
-  //du brauchst noch einen tab nur zum suchen hier in dem man nach allem suchen kann//entweder macht das der suchen tab schon, oder ich weiß aktuell nicht was ich hier gemeint habe
-    final PlaylistsTabViewModel playlistsTabViewModel = PlaylistsTabViewModel();
-    final SongsTabViewModel songsTabViewModel = SongsTabViewModel();
-    final AlbumsTabViewModel albumsTabViewModel = AlbumsTabViewModel();
-    final ArtistsTabViewModel artistsTabViewModel = ArtistsTabViewModel();
     ////print(MaterialLocalizations.of(context));
 ////print(context.widget.runtimeType);
     ////print("tab bar");
@@ -67,10 +58,10 @@ class LibraryTabBar extends StatelessWidget {
         body: TabBarView(
           children: [
             //FoldersTab(viewModel: foldersTabViewModel),
-            PlaylistsTab(viewModel: playlistsTabViewModel),
-            SongsTab(viewModel: songsTabViewModel),
-            AlbumsTab(viewModel: albumsTabViewModel),
-            ArtistsTab(viewModel: artistsTabViewModel),
+            PlaylistsTab(),
+            SongsTab(),
+            AlbumsTab(),
+            ArtistsTab(),
           ],
         ),
       ),
