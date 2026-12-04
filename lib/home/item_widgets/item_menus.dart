@@ -334,13 +334,12 @@ class ItemMenus {//man muss hier halt später einstellen können, welche aktione
   ListTile artistMoreSheet(String artistID,List? artists) {
     return ListTile(
       onTap: () {
-        Navigator.of(context).pop();
+        pop();
         if (artists?.length == 1 || artists == null || settingsControl.loadSetting('skipArtistSelectionOnPlayerScreen') == true) {
           Navigator.of(context).push(MaterialPageRoute(builder: (context) => ArtistScreen(artistID: artistID)));
         } else {
           ArtistSelectWindow.showArtistSelectWindow(context, artists);
         }
-        pop();
       },
       title: const Text("Artist"),
     );
@@ -357,8 +356,8 @@ class ItemMenus {//man muss hier halt später einstellen können, welche aktione
   ListTile addToPlaylistMoreSheet(List<String> songIDs) {
     return ListTile(
       onTap: () {
-        AddToPlaylistPopup.showAddToPlaylistPopup(context, songIDs);
         pop();
+        AddToPlaylistPopup.showAddToPlaylistPopup(context, songIDs);
       },
       title: const Text("Add to playlist")
     );
