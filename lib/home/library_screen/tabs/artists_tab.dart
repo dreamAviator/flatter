@@ -1,6 +1,5 @@
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/item_widgets/artist_grid.dart';
-import 'package:flatter/home/library_screen/tabs/artists_tab/artists_tab_ViewModel.dart';
 import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intrinsic_size_builder/intrinsic_size_builder.dart';
@@ -9,8 +8,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:flatter/useful_scripts.dart';
 
 class ArtistsTab extends StatefulWidget {
-  const ArtistsTab({super.key,required this.viewModel});
-  final ArtistsTabViewModel viewModel;
+  const ArtistsTab({super.key});
 
   @override
   State<ArtistsTab> createState() => _ArtistsTabState();
@@ -100,15 +98,18 @@ class _ArtistsTabState extends State<ArtistsTab> {
     return IntrinsicSizeBuilder(
       subject: Row(
         children: [
-          FilterChip(
-            label: Text("Favorites"),
-            selected: onlyFavorites,
-            onSelected: (bool selected) {
-              setState(() {
-                onlyFavorites = selected;
-                artists = getArtists();
-              });
-            },
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: FilterChip(
+              label: Text("Favorites"),
+              selected: onlyFavorites,
+              onSelected: (bool selected) {
+                setState(() {
+                  onlyFavorites = selected;
+                  artists = getArtists();
+                });
+              },
+            ),
           ),
           Expanded(child: SearchStringFilterWidget(filterNotifier: filterNotifier)),
         ],

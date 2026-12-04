@@ -1,6 +1,5 @@
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/popups/edit_playlist_popup.dart';
-import 'package:flatter/home/library_screen/tabs/playlists_tab/playlists_tab_ViewModel.dart';
 import 'package:flatter/home/item_widgets/playlist_grid.dart';
 import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';
 import 'package:flatter/main.dart';
@@ -11,8 +10,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 
 class PlaylistsTab extends StatefulWidget {
-  const PlaylistsTab({super.key,required this.viewModel});
-  final PlaylistsTabViewModel viewModel;
+  const PlaylistsTab({super.key});
 
   @override
   State<PlaylistsTab> createState() => _PlaylistsTabState();

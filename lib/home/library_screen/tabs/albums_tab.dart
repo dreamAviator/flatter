@@ -1,6 +1,5 @@
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/item_widgets/album_grid.dart';
-import 'package:flatter/home/library_screen/tabs/albums_tab/albums_tab_ViewModel.dart';
 import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intrinsic_size_builder/intrinsic_size_builder.dart';
@@ -8,8 +7,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 
 class AlbumsTab extends StatefulWidget {
-  const AlbumsTab({super.key,required this.viewModel});
-  final AlbumsTabViewModel viewModel;
+  const AlbumsTab({super.key});
 
   @override
   State<AlbumsTab> createState() => _AlbumsTabState();
