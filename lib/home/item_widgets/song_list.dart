@@ -67,6 +67,9 @@ class SongList extends StatelessWidget {
                   return true;
                 });
               }
+              if (filteredSongList.isEmpty) {
+                return const SliverToBoxAdapter(child: Center(child: Text("No songs")),);
+              }
               return SliverList.builder(
                 itemCount: filteredSongList.length,
                 itemBuilder: (BuildContext context, int index) {
