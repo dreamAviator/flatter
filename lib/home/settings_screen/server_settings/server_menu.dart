@@ -15,8 +15,8 @@ class ServerMenu {
         PopupMenuItem(
           child: const Text("Edit"),
           onTap: () {
-            List<String> serverInfo = databaseControl.getServerByID(id);
-            AddServerPopup.showAddServerPopUp(context, serverInfo[3], serverInfo[0], serverInfo[1], serverInfo[2], id, updateNotifier);
+            Map serverInfo = databaseControl.getServerByID(id);
+            AddServerPopup.showAddServerPopUp(context, serverInfo['name'], serverInfo['url'], serverInfo['username'], serverInfo['password'], id, updateNotifier);
           },
         ),
         PopupMenuItem(

@@ -96,12 +96,12 @@ class DatabaseController {
     settingsControl.changeSetting('selectedServer', id);
   }
 
-  List<String> getCurrentServer() {
+  Map getCurrentServer() {
     int currentID = settingsControl.loadSetting('selectedServer');
     return getServerByID(currentID);
   }
 
-  List<String> getServerByID(int id) {
+  Map getServerByID(int id) {
     return _servers_db.getServerInfo(id);
   }
 
@@ -110,6 +110,6 @@ class DatabaseController {
   }
 
   String getCurrentUsername() {
-    return getCurrentServer()[1];
+    return getCurrentServer()['username'];
   }
 }

@@ -9,6 +9,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 class AddServerPopup {
   static void showAddServerPopUp(BuildContext context,String? serverName,String? serverURL,String? serverUsername,String? serverPassword,int? id,UpdateNotifier serverListUpdateNotifier) {
     final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+    bool showPassword = false;
     TextEditingController serverNameController = TextEditingController();
     TextEditingController serverURLcontroller = TextEditingController();
     TextEditingController serverUsernameController = TextEditingController();
@@ -22,6 +23,7 @@ class AddServerPopup {
       serverPasswordController.text = serverPassword;
     }
     UpdateNotifier updateNotifier = UpdateNotifier();
+    UpdateNotifier passwordFieldObscureUpdater = UpdateNotifier();
     Map currentStatus = {'status':'start'};
     showDialog(
       context: context,
@@ -216,26 +218,44 @@ class AddServerPopup {
                         invalidateStatus();
                       },
                     ),
-                    TextFormField(
-                      obscureText: true,
-                      decoration: const InputDecoration(
-                        hintText: "Password",
-                        border: OutlineInputBorder(),
-                      ),
-                      controller: serverPasswordController,
-                      validator: (String? value) {
-                        if (value == null || value.isEmpty) {
-                          return "Please enter a Password";
-                        } else {
-                          return null;
-                        }
-                      },
-                      onChanged: (String value) {
-                        invalidateStatus();
-                      },
-                      onFieldSubmitted: (String value) {
-                        checkStatus();
-                      },
+                    Row(
+                      children: [
+                        ListenableBuilder(
+                          listenable: passwordFieldObscureUpdater,
+                          builder: (context, child) {
+                            return Expanded(
+                              child: TextFormField(
+                                obscureText: showPassword.opposite,
+                                decoration: const InputDecoration(
+                                  hintText: "Password",
+                                  border: OutlineInputBorder(),
+                                ),
+                                controller: serverPasswordController,
+                                validator: (String? value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "Please enter a Password";
+                                  } else {
+                                    return null;
+                                  }
+                                },
+                                onChanged: (String value) {
+                                  invalidateStatus();
+                                },
+                                onFieldSubmitted: (String value) {
+                                  checkStatus();
+                                },
+                              ),
+                            );
+                          }
+                        ),
+                        IconButton(
+                          icon: showPassword ? Icon(Icons.visibility) : Icon(Icons.visibility_off),
+                          onPressed: () {
+                            showPassword = showPassword.opposite;
+                            passwordFieldObscureUpdater.notify();
+                          },
+                        )
+                      ],
                     )
                   ],
                 ),

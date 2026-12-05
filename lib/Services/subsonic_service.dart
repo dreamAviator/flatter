@@ -27,15 +27,15 @@ class SubsonicService {
   List<String> getURL(String? baseURL,String? username,String? password) {//returns the part starting from .view? etc
     //if everything is null, gets current server information
     if (baseURL == null || username == null || password == null) {
-      final List<String> serverInfo = databaseControl.getCurrentServer();
-      baseURL = serverInfo[0];
-      username = serverInfo[1];
-      password = serverInfo[2];
+      final Map serverInfo = databaseControl.getCurrentServer();
+      baseURL = serverInfo['url'];
+      username = serverInfo['username'];
+      password = serverInfo['password'] ?? "";//TODO:besseres handling
     }
     final String salt = getSalt();
     final String version = "1.16.1";//irgendwo anders herbekommen
     final String appName = "flatter";//irgendwo anders herbekommen
-    final String token = md5.convert(utf8.encode(password + salt)).toString();
+    final String token = md5.convert(utf8.encode(password! + salt)).toString();
     return ["https://$baseURL/rest/",".view?u=$username&t=$token&s=$salt&v=$version&c=$appName&f=json"];
   }
 
