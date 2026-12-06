@@ -42,7 +42,7 @@ void main() async {
   cacheManager = DefaultCacheManager(
     stalePeriod: Duration(seconds: settingsControl.loadSetting('cacheStalePeriod')),
     //TODO:getCacheSize für einstellung kommt in neuerer version (das dann in den einstellungen auch anzeigen)
-    //vielleicht auch ein limit by cache size
+    //limit by size (neue version schon geholt
   );
   playerControl = await AudioService.init(
     builder: () => PlayerControls(),
