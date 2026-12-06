@@ -23,14 +23,14 @@ flatter offers a **native** material design ui on all platforms. It is tailored 
 | **Playlist screen**  | **Select artist screen** <br> (when a song is made by multiple artists)  |
 | <img width="1116" height="2484" alt="Screenshot_20260927-173009_flatter" src="https://github.com/user-attachments/assets/75fa5d64-8dbc-44c2-b74f-c77298236c50" />  | <img width="1116" height="2484" alt="Screenshot_20260927-173129_flatter" src="https://github.com/user-attachments/assets/9bd380f3-60aa-44e2-a9c0-cf5fa4d1bd5c" />  |
 
-
+## security
+- the passwords for the servers are stored in the operating systems key storage
 
 
 ### planned features
 
 - automatically fetch Lyrics from the web
 - implement Navidrome API
-- store passwords encrpted or in keystorage
 
 
 

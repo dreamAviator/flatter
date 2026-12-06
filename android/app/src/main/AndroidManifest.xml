@@ -14,6 +14,9 @@
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
 
+        android:allowBackup="false"
+        android:fullBackupContent="false">
+
         <!-- Geänderte Activity: Name auf AudioServiceActivity gesetzt -->
         <activity
             android:name="com.ryanheise.audioservice.AudioServiceActivity"

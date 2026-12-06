@@ -12,6 +12,7 @@ import 'package:flatter/storage/paths.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:simple_secure_storage/simple_secure_storage.dart';
 
 late final PlayerControls playerControl;
 //DirectoryManager directoryControl = DirectoryManager();
@@ -27,6 +28,7 @@ late final PackageInfo packageInfo;
 late final String appVersionNumber;
 late final String appBuildNumber;
 late final String? appInstallerStore;
+late final CachedSimpleSecureStorage cachedSimpleSecureStorage;
 
 
 
@@ -58,6 +60,8 @@ void main() async {
   appBuildNumber = packageInfo.buildNumber;
   appInstallerStore = packageInfo.installerStore;
   //CachedNetworkImage.logLevel = CacheManagerLogLevel.verbose;
+  cachedSimpleSecureStorage = await CachedSimpleSecureStorage.getInstance(InitializationOptions(appName: "flatter",prefix: "flatter_"));
+  settingsControl.changeSetting('appVersion', appVersionNumber);
   runApp(
     const MyApp(),
   );

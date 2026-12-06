@@ -7,6 +7,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   desktop_webview_window
   dynamic_color
   media_kit_libs_windows_audio
+  simple_secure_storage_windows
   url_launcher_windows
 )
 

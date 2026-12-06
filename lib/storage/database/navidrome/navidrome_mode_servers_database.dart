@@ -38,20 +38,23 @@ class ServersDatabase {
     db.execute('''
       INSERT INTO servers (url,name,username,password)
       VALUES
-      ('$url','$name','$username','$password')
-    ''');
+      ('$url','$name','$username','password')
+    ''');//TODO:password only used if key storage isn't available
+    int id = getServers().first['id'];
+    cachedSimpleSecureStorage.write("opensubsonic_server_$id", password);
   }
 
   void deleteServer(int id) {
     db.execute('''
       DELETE FROM servers WHERE id = $id
     ''');
+    cachedSimpleSecureStorage.delete("opensubsonic_server_$id");
   }
 
   List<Map> getServers() {
     ResultSet serverInfosMap = db.select('''
-      SELECT id,name,url FROM servers
-    ''');
+      SELECT id,name,url FROM servers ORDER BY id DESC
+    ''');//TODO:das macht ein problem
     print(serverInfosMap);
     List<Map> returnList = [];
     for (Map server in serverInfosMap) {
@@ -60,14 +63,15 @@ class ServersDatabase {
     return returnList;
   }
 
-  List<String> getServerInfo(int id) {
+  Map getServerInfo(int id) {
     ResultSet result = db.select('''
       SELECT url,username,password,name FROM servers WHERE id = $id
     ''');
-    List<String> resultList = [];
-    for (Map resultMap in result) {
-      resultList.addAll([resultMap['url'],resultMap['username'],resultMap['password'],resultMap['name']]);
+    Map resultMap = {};
+    for (Map serverMap in result) {
+      resultMap.addAll(serverMap);
     }
-    return resultList;
+    resultMap['password'] = cachedSimpleSecureStorage.read("opensubsonic_server_$id");
+    return resultMap;
   }
 }
