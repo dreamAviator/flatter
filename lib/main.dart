@@ -82,7 +82,7 @@ class MyApp extends StatelessWidget {
             final bool useMaterial3 = settingsControl.loadSetting('useMaterial3');
             late final ColorScheme lightScheme;
             late final ColorScheme darkScheme;
-            if (lightDynamic != null && darkDynamic != null) {
+            if (lightDynamic != null && darkDynamic != null) {//TODO:WHYYYYYYY I DON'T GET IT
               settingsControl.changeSetting('isAutomaticColorAvailable', true);
             } else {
               settingsControl.changeSetting('automaticColorOverride', true);
