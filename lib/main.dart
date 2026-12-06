@@ -61,6 +61,7 @@ void main() async {
   appInstallerStore = packageInfo.installerStore;
   //CachedNetworkImage.logLevel = CacheManagerLogLevel.verbose;
   cachedSimpleSecureStorage = await CachedSimpleSecureStorage.getInstance(InitializationOptions(appName: "flatter",prefix: "flatter_"));
+  settingsControl.changeSetting('appVersion', appVersionNumber);
   runApp(
     const MyApp(),
   );

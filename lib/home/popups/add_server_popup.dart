@@ -218,12 +218,12 @@ class AddServerPopup {
                         invalidateStatus();
                       },
                     ),
-                    Row(
-                      children: [
-                        ListenableBuilder(
-                          listenable: passwordFieldObscureUpdater,
-                          builder: (context, child) {
-                            return Expanded(
+                    ListenableBuilder(
+                      listenable: passwordFieldObscureUpdater,
+                      builder: (context, child) {
+                        return Row(
+                          children: [
+                            Expanded(
                               child: TextFormField(
                                 obscureText: showPassword.opposite,
                                 decoration: const InputDecoration(
@@ -245,17 +245,17 @@ class AddServerPopup {
                                   checkStatus();
                                 },
                               ),
-                            );
-                          }
-                        ),
-                        IconButton(
-                          icon: showPassword ? Icon(Icons.visibility) : Icon(Icons.visibility_off),
-                          onPressed: () {
-                            showPassword = showPassword.opposite;
-                            passwordFieldObscureUpdater.notify();
-                          },
-                        )
-                      ],
+                            ),
+                            IconButton(
+                              icon: showPassword ? Icon(Icons.visibility) : Icon(Icons.visibility_off),
+                              onPressed: () {
+                                showPassword = showPassword.opposite;
+                                passwordFieldObscureUpdater.notify();
+                              },
+                            )
+                          ],
+                        );
+                      }
                     )
                   ],
                 ),
