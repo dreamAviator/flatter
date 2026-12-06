@@ -12,6 +12,7 @@ class FirstStartPopup {
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text("First start"),
+          scrollable: true,
           actions: [
             IconButton(
               icon: Icon(Icons.close),
