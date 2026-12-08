@@ -25,6 +25,8 @@ flatter offers a **native** material design ui on all platforms. It is tailored 
 
 ## security
 - the passwords for the servers are stored in the operating systems key storage
+- Service implementing org.freedesktop.secrets service has to be installed and running
+  - most desktop environments satisfy this by default
 
 
 ### planned features
