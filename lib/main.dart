@@ -78,15 +78,28 @@ class MyApp extends StatelessWidget {
       listenable: themeUpdateNotifier,
       builder: (context, child) {
         return DynamicColorBuilder(
-          builder: (ColorScheme? lightDynamic,ColorScheme? darkDynamic) {
+          builder: (ColorScheme? lightDynamic,ColorScheme? darkDynamic) {//AHA HIER IST EIN REBUILD
             final bool useMaterial3 = settingsControl.loadSetting('useMaterial3');
             late final ColorScheme lightScheme;
             late final ColorScheme darkScheme;
-            if (lightDynamic != null && darkDynamic != null) {//TODO:WHYYYYYYY I DON'T GET IT
+            print("hihi start");
+            print(lightDynamic);
+            print(darkDynamic);
+            print("these were the color schemes");
+            print(settingsControl.loadSetting('isAutomaticColorAvailable'));
+            print(settingsControl.loadSetting('automaticColorOverride'));
+            print("these were the settings before");
+            print("---");
+            if (lightDynamic != null && darkDynamic != null) {
+              print("both not null");
               settingsControl.changeSetting('isAutomaticColorAvailable', true);
             } else {
               settingsControl.changeSetting('automaticColorOverride', true);
+              print("one of them is null");
             }
+            print(settingsControl.loadSetting('isAutomaticColorAvailable'));
+            print(settingsControl.loadSetting('automaticColorOverride'));
+            print("these were the settings after");
             final int seedColorARGB = settingsControl.loadSetting('accentSeedColor');
             final Color seedColor = Color(seedColorARGB);
             if (settingsControl.loadSetting('automaticColorOverride') == false) {
