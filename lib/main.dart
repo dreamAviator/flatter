@@ -1,7 +1,8 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
-import 'package:dynamic_color/dynamic_color.dart';
+//import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flatter/extended_dynamic_color_builder.dart';//my "extension" of the dynamic color builder
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/home_navigation_bar.dart';
 import 'package:flatter/home/home_navigation_rail.dart';
@@ -78,28 +79,15 @@ class MyApp extends StatelessWidget {
       listenable: themeUpdateNotifier,
       builder: (context, child) {
         return DynamicColorBuilder(
-          builder: (ColorScheme? lightDynamic,ColorScheme? darkDynamic) {//AHA HIER IST EIN REBUILD
+          builder: (ColorScheme? lightDynamic,ColorScheme? darkDynamic,bool? loaded) {//AHA HIER IST EIN REBUILD
             final bool useMaterial3 = settingsControl.loadSetting('useMaterial3');
             late final ColorScheme lightScheme;
             late final ColorScheme darkScheme;
-            print("hihi start");
-            print(lightDynamic);
-            print(darkDynamic);
-            print("these were the color schemes");
-            print(settingsControl.loadSetting('isAutomaticColorAvailable'));
-            print(settingsControl.loadSetting('automaticColorOverride'));
-            print("these were the settings before");
-            print("---");
             if (lightDynamic != null && darkDynamic != null) {
-              print("both not null");
               settingsControl.changeSetting('isAutomaticColorAvailable', true);
-            } else {
+            } else if (loaded == true) {
               settingsControl.changeSetting('automaticColorOverride', true);
-              print("one of them is null");
             }
-            print(settingsControl.loadSetting('isAutomaticColorAvailable'));
-            print(settingsControl.loadSetting('automaticColorOverride'));
-            print("these were the settings after");
             final int seedColorARGB = settingsControl.loadSetting('accentSeedColor');
             final Color seedColor = Color(seedColorARGB);
             if (settingsControl.loadSetting('automaticColorOverride') == false) {
