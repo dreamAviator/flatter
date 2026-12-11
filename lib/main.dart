@@ -1,7 +1,8 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
-import 'package:dynamic_color/dynamic_color.dart';
+//import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flatter/extended_dynamic_color_builder.dart';//my "extension" of the dynamic color builder
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/home_navigation_bar.dart';
 import 'package:flatter/home/home_navigation_rail.dart';
@@ -78,13 +79,13 @@ class MyApp extends StatelessWidget {
       listenable: themeUpdateNotifier,
       builder: (context, child) {
         return DynamicColorBuilder(
-          builder: (ColorScheme? lightDynamic,ColorScheme? darkDynamic) {
+          builder: (ColorScheme? lightDynamic,ColorScheme? darkDynamic,bool? loaded) {//AHA HIER IST EIN REBUILD
             final bool useMaterial3 = settingsControl.loadSetting('useMaterial3');
             late final ColorScheme lightScheme;
             late final ColorScheme darkScheme;
             if (lightDynamic != null && darkDynamic != null) {
               settingsControl.changeSetting('isAutomaticColorAvailable', true);
-            } else {
+            } else if (loaded == true) {
               settingsControl.changeSetting('automaticColorOverride', true);
             }
             final int seedColorARGB = settingsControl.loadSetting('accentSeedColor');
