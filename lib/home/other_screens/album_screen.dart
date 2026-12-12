@@ -54,7 +54,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
         return FutureBuilder(
           future: album,
           builder: (context, asyncSnapshot) {
-            if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
+            if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done && asyncSnapshot.data != null) {
               List<dynamic>? subsonicSongList = asyncSnapshot.data!['song'];
               List<MediaItem> songList = usefulScripts.subsonicSongListToMediaItemList(subsonicSongList ?? []);
 

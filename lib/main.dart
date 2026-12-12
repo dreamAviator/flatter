@@ -13,6 +13,7 @@ import 'package:flatter/storage/paths.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+//import 'package:permission_handler/permission_handler.dart';
 import 'package:simple_secure_storage/simple_secure_storage.dart';
 
 late final PlayerControls playerControl;
@@ -45,17 +46,32 @@ void main() async {
     //TODO:getCacheSize für einstellung kommt in neuerer version (das dann in den einstellungen auch anzeigen)
     //limit by size (neue version schon geholt
   );
+  WidgetsFlutterBinding.ensureInitialized();
+  /*
+  if (Platform.isAndroid) {
+    print("hihihi");
+    final status = await Permission.notification.status;
+    print("bruh");
+    if (status.isDenied) {
+      await Permission.notification.request();
+    }
+  }
+
+   */
   playerControl = await AudioService.init(
     builder: () => PlayerControls(),
-    config: AudioServiceConfig(
+    config: const AudioServiceConfig(
       androidNotificationChannelId: 'me.dreamaviator.flutter.channel.audio',
       androidNotificationChannelName: 'flatter Music Playback',
-      androidNotificationIcon:"drawable/ic_notification"
+      androidNotificationIcon:"drawable/ic_notification",
+      //artDownscaleHeight: 512,
+      //artDownscaleWidth: 512,
+      //androidNotificationChannelDescription: "The music playback for flatter"
+      androidNotificationOngoing: true
     ),
   );
   session = await AudioSession.instance;
   await session.configure(AudioSessionConfiguration.music());
-  WidgetsFlutterBinding.ensureInitialized();
   packageInfo = await PackageInfo.fromPlatform();
   appVersionNumber = packageInfo.version;
   appBuildNumber = packageInfo.buildNumber;

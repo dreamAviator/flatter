@@ -24,6 +24,12 @@ class SubsonicJustAudioCompatibility {
     String album = song['album'];
     String artist = song['artist'];
     Duration duration = Duration(seconds: song['duration']);
+    String? coverArtID = song['coverArt'];
+    Uri? artUri;
+    if (coverArtID != null) {
+      artUri = Uri.parse("${subsonicService.getURL(null, null, null)[0]}getCoverArt${subsonicService.getURL(null, null, null)[1]}&id=$coverArtID}");
+      print("mediaItemGetting art uri");
+    }
     song.remove('id');
     song.remove('title');
     song.remove('album');
@@ -33,7 +39,7 @@ class SubsonicJustAudioCompatibility {
     song.forEach((key,value) {
       extras[key] = value;
     });
-    return MediaItem(id: id, title: title, album: album, artist: artist, duration: duration,extras: extras);//rating noch rein
+    return MediaItem(id: id, title: title, album: album, artist: artist, duration: duration, artUri: artUri,extras: extras);//rating noch rein
   }
 
   List<dynamic> mediaItemListToSubsonicSongList(List<MediaItem> songList) {

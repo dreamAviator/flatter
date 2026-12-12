@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 import 'package:audio_service/audio_service.dart';
 import 'package:flatter/player_related/queue_repository.dart';
 import 'package:flatter/main.dart';
@@ -19,6 +21,8 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
 
   PlayerControls() {
     _player.playbackEventStream.map(_transformEvent).pipe(playbackState);
+
+    mediaItem.add(null);
 
     playerState.listen((data) async {
       if (data.processingState == ProcessingState.completed) {
@@ -42,6 +46,7 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
   Future<void> play() async {
     _player.play();
     localNotDatabaseStorageController.saveQueue();
+
   }
   @override
   Future<void> pause() async {
@@ -84,7 +89,7 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
   }
   @override
   Future<void> skipToQueueItem(int index) async {
-    //print("skip to queue item");
+    print("skip to queue item");
     MediaItem item = _queueRepository.getItemAtPos(index);
     //print("hello1");
     _queueRepository.makeCurrent(index);
@@ -240,6 +245,8 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
       await customAction('replaceQueue',{'queue':persistentQueue});
       skipToQueueItem(_queueRepository.getCurrentIndex());
       pause();
+    } else if (name case 'updateQueueHandlerQueue') {
+      queue.add(queueStream.value);
     }
   }
   //queue controls
@@ -276,7 +283,7 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
       controls: [
         MediaControl.rewind,
         if (_player.playerState.playing) MediaControl.pause else MediaControl.play,
-        MediaControl.fastForward,
+        MediaControl.stop,//nur um zu checken, ob das funktioniert (tut es)
       ],
       systemActions: const {
         MediaAction.seek,
@@ -295,8 +302,8 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
       updatePosition: _player.position,
       bufferedPosition: _player.bufferedPosition,
       speed: _player.speed,
-      queueIndex: event.currentIndex,
-      repeatMode: globalRepeatMode
+      queueIndex: getCurrentIndex(),
+      repeatMode: globalRepeatMode,
     );
   }
 
