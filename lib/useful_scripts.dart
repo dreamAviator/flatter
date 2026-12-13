@@ -27,8 +27,7 @@ class SubsonicJustAudioCompatibility {
     String? coverArtID = song['coverArt'];
     Uri? artUri;
     if (coverArtID != null) {
-      artUri = Uri.parse("${subsonicService.getURL(null, null, null)[0]}getCoverArt${subsonicService.getURL(null, null, null)[1]}&id=$coverArtID}");
-      print("mediaItemGetting art uri");
+      artUri = Uri.parse("${subsonicService.getURL(null, null, null)[0]}getCoverArt${subsonicService.getURL(null, null, null)[1]}&id=$coverArtID");
     }
     song.remove('id');
     song.remove('title');

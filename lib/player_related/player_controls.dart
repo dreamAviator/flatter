@@ -44,6 +44,7 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
   //play controls
   @override
   Future<void> play() async {
+    //mediaItem.add(MediaItem(id: "test", title: "this is a test song"));
     _player.play();
     localNotDatabaseStorageController.saveQueue();
 
@@ -89,7 +90,7 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
   }
   @override
   Future<void> skipToQueueItem(int index) async {
-    print("skip to queue item");
+    //print("skip to queue item");
     MediaItem item = _queueRepository.getItemAtPos(index);
     //print("hello1");
     _queueRepository.makeCurrent(index);
@@ -98,7 +99,16 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
     //print("hello3");
     _player.setSource(item.id);
     //print("hello4");
+    //print(item);
+    //print(item.runtimeType);
+    //print(item.title);
+    //print(item.id);
+    //print(item.artUri);
+    //print(item.extras);
+    //print("this was the item");
     mediaItem.add(item);
+    //mediaItem.add(MediaItem(title: item.title,id: item.id,duration: item.duration,extras: item.extras,album: item.album,artist: item.artist,artUri: item.artUri));
+    //mediaItem.add(MediaItem(id: "test", title: "this is a test song"));
     //print("hello5");
     play();
     //print("hello6");
@@ -280,10 +290,10 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
 
   PlaybackState _transformEvent(PlaybackEvent event) {
     return PlaybackState(
-      controls: [
+      controls: [//TODO:das hier machen
         MediaControl.rewind,
         if (_player.playerState.playing) MediaControl.pause else MediaControl.play,
-        MediaControl.stop,//nur um zu checken, ob das funktioniert (tut es)
+        MediaControl.fastForward,
       ],
       systemActions: const {
         MediaAction.seek,
@@ -307,7 +317,6 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
     );
   }
 
-  //TODO:vielleicht sind diese dinger daran schuld, dass das im hintergrund nicht funktioniert
   Duration? getDuration() {
     return _player.duration;
   }

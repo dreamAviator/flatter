@@ -140,7 +140,7 @@ class _QueueScreenState extends State<QueueScreen> {
                         itemBuilder: (BuildContext context,int index) {
                           if (filteredQueue[index].extras!['current'] == true) {
                             return Card.filled(
-                              key: filteredQueue[index].extras!['key'],
+                              key: Key(filteredQueue[index].extras!['key']),
                               child: Column(
                                 children: [
                                   Slidable(
@@ -181,10 +181,10 @@ class _QueueScreenState extends State<QueueScreen> {
                                         spacing: 8,
                                         children: [
                                           if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
-                                          Expanded(child: MarqueeText(text: filteredQueue[index].title))//,key: Key("title_${filteredQueue[index].extras!['key']}"),),
+                                          Expanded(child: MarqueeText(text: filteredQueue[index].title))//,key: Key("title_${Key(filteredQueue[index].extras!['key'])}"),),
                                         ],
                                       ),
-                                      subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
+                                      subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${Key(filteredQueue[index].extras!['key'])}")),
                                       leading: LayoutBuilder(
                                         builder: (context,constraints) {
                                           return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
@@ -201,7 +201,7 @@ class _QueueScreenState extends State<QueueScreen> {
                             );
                           } else {
                             return Card(
-                              key: filteredQueue[index].extras!['key'],
+                              key: Key(filteredQueue[index].extras!['key']),
                               child: Column(
                                 children: [
                                   Slidable(
@@ -242,10 +242,10 @@ class _QueueScreenState extends State<QueueScreen> {
                                         spacing: 8,
                                         children: [
                                           if (filteredQueue[index].extras!['starred'] != null) Icon(Icons.favorite),
-                                          Expanded(child: MarqueeText(text: filteredQueue[index].title)),//,key: Key("title_${filteredQueue[index].extras!['key']}")),
+                                          Expanded(child: MarqueeText(text: filteredQueue[index].title)),//,key: Key("title_${Key(filteredQueue[index].extras!['key'])}")),
                                         ],
                                       ),
-                                      subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${filteredQueue[index].extras!['key']}")),
+                                      subtitle: MarqueeText(text: filteredQueue[index].artist ?? "unknown"),//key: Key("subtitle_${Key(filteredQueue[index].extras!['key'])}")),
                                       leading: LayoutBuilder(
                                         builder: (context,constraints) {
                                           return SubsonicImage(coverArtID: filteredQueue[index].extras!['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
