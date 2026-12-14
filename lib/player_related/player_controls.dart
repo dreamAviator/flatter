@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 import 'package:audio_service/audio_service.dart';
 import 'package:flatter/player_related/queue_repository.dart';
 import 'package:flatter/main.dart';
@@ -20,6 +22,8 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
   PlayerControls() {
     _player.playbackEventStream.map(_transformEvent).pipe(playbackState);
 
+    mediaItem.add(null);
+
     playerState.listen((data) async {
       if (data.processingState == ProcessingState.completed) {
         if (_queueRepository.getCurrentIndex() == _queueRepository.getQueueLength() - 1) {
@@ -40,8 +44,10 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
   //play controls
   @override
   Future<void> play() async {
+    //mediaItem.add(MediaItem(id: "test", title: "this is a test song"));
     _player.play();
     localNotDatabaseStorageController.saveQueue();
+
   }
   @override
   Future<void> pause() async {
@@ -93,7 +99,16 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
     //print("hello3");
     _player.setSource(item.id);
     //print("hello4");
+    //print(item);
+    //print(item.runtimeType);
+    //print(item.title);
+    //print(item.id);
+    //print(item.artUri);
+    //print(item.extras);
+    //print("this was the item");
     mediaItem.add(item);
+    //mediaItem.add(MediaItem(title: item.title,id: item.id,duration: item.duration,extras: item.extras,album: item.album,artist: item.artist,artUri: item.artUri));
+    //mediaItem.add(MediaItem(id: "test", title: "this is a test song"));
     //print("hello5");
     play();
     //print("hello6");
@@ -240,6 +255,8 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
       await customAction('replaceQueue',{'queue':persistentQueue});
       skipToQueueItem(_queueRepository.getCurrentIndex());
       pause();
+    } else if (name case 'updateQueueHandlerQueue') {
+      queue.add(queueStream.value);
     }
   }
   //queue controls
@@ -295,12 +312,11 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
       updatePosition: _player.position,
       bufferedPosition: _player.bufferedPosition,
       speed: _player.speed,
-      queueIndex: event.currentIndex,
-      repeatMode: globalRepeatMode
+      queueIndex: getCurrentIndex(),
+      repeatMode: globalRepeatMode,
     );
   }
 
-  //TODO:vielleicht sind diese dinger daran schuld, dass das im hintergrund nicht funktioniert
   Duration? getDuration() {
     return _player.duration;
   }

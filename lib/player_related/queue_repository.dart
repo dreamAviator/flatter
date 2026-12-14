@@ -10,15 +10,17 @@ class QueueRepository {
 
 
   void insertItem(MediaItem item,int position) {
-    item.extras!['key'] = UniqueKey();
+    item.extras!['key'] = UniqueKey().toString();
     _queue.insert(position, item);
     queueStream.add(_queue);
+    //playerControl.customAction('updateQueueHandlerQueue');
   }
 
   void addItem(MediaItem item) {
-    item.extras!['key'] = UniqueKey();
+    item.extras!['key'] = UniqueKey().toString();
     _queue.add(item);
     queueStream.add(_queue);
+    //playerControl.customAction('updateQueueHandlerQueue');
   }
 
   Future<void> removeItem(int position) async {
@@ -27,10 +29,11 @@ class QueueRepository {
     }
     _queue.removeAt(position);
     queueStream.add(_queue);
+    //playerControl.customAction('updateQueueHandlerQueue');
     return;
   }
 
-  Future<void> removeItemByKey(Key key) async {
+  Future<void> removeItemByKey(String key) async {
     _queue.removeWhere((item) {
       if (item.extras?['key'] == key) {
         return true;
@@ -43,6 +46,7 @@ class QueueRepository {
   void clearQueue() {
     _queue.clear();
     queueStream.add(_queue);
+    //playerControl.customAction('updateQueueHandlerQueue');
   }
 
   MediaItem getItemAtPos(int position) {
@@ -72,6 +76,7 @@ class QueueRepository {
     }
     _queue[index].extras!['current'] = true;
     queueStream.add(_queue);
+    //playerControl.customAction('updateQueueHandlerQueue');
   }
 
   void shuffleQueue() {
@@ -107,15 +112,17 @@ class QueueRepository {
     _queue.add(currentItem);
     _queue.addAll(endQueue);
     queueStream.add(_queue);
+    //playerControl.customAction('updateQueueHandlerQueue');
   }
 
   void replaceQueue(List<MediaItem> newQueue) {
     _queue.clear();
     _queue.addAll(newQueue);
     for (MediaItem item in _queue) {
-      item.extras!['key'] = UniqueKey();
+      item.extras!['key'] = UniqueKey().toString();
     }
     //print('queue is now the old one');
     queueStream.add(_queue);
+    //playerControl.customAction('updateQueueHandlerQueue');
   }
 }

@@ -186,7 +186,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                                             children: [
                                               Row(//row to allow for more data in the future
                                                 children: [
-                                                  Text("${asyncSnapshot.data!['albumCount']} albums")
+                                                  Text("${asyncSnapshot.data!['albumCount']} album(s)")
                                                 ],
                                               ),
                                               Divider(),
