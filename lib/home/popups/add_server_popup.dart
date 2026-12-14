@@ -164,6 +164,10 @@ class AddServerPopup {
                 child: Column(
                   spacing: 8,
                   children: [
+                    if (settingsControl.loadSetting('securePasswordStorage') == false) Container(
+                      color: Colors.red,
+                      child: Text("Passwords are stored in plain text"),
+                    ),
                     TextFormField(
                       keyboardType: TextInputType.name,
                       textInputAction: TextInputAction.next,
