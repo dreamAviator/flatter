@@ -290,7 +290,7 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
 
   PlaybackState _transformEvent(PlaybackEvent event) {
     return PlaybackState(
-      controls: [//TODO:das hier machen
+      controls: [
         MediaControl.rewind,
         if (_player.playerState.playing) MediaControl.pause else MediaControl.play,
         MediaControl.fastForward,
