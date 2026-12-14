@@ -18,8 +18,8 @@ class PlayerImage extends StatelessWidget {
         if (coverID == null) {
           return Image.asset("lib/assets/images/empty_player.png",width: sidelength,);
         } else {
-          log(snapshot.data?.artUri?.toString() ?? "bruh");
-          log("heyhey0");
+          //log(snapshot.data?.artUri?.toString() ?? "bruh");
+          //log("heyhey0");
           return SubsonicImage(coverArtID: coverID,height: sidelength,width: sidelength,type: "song",);
         }
       },
