@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
@@ -61,7 +63,13 @@ void main() async {
   appBuildNumber = packageInfo.buildNumber;
   appInstallerStore = packageInfo.installerStore;
   //CachedNetworkImage.logLevel = CacheManagerLogLevel.verbose;
-  cachedSimpleSecureStorage = await CachedSimpleSecureStorage.getInstance(InitializationOptions(appName: "flatter",prefix: "flatter_"));
+  if (Platform.isWindows == true) {//not working on windows, bug report created on github at https://github.com/Skyost/SimpleSecureStorage/issues/23
+    settingsControl.changeSetting('securePasswordStorage',false);
+  } else {
+    settingsControl.changeSetting('securePasswordStorage',true);
+    cachedSimpleSecureStorage = await CachedSimpleSecureStorage.getInstance(InitializationOptions(appName: "flatter",prefix: "flatter_"));
+  }
+  
   settingsControl.changeSetting('appVersion', appVersionNumber);
   runApp(
     const MyApp(),

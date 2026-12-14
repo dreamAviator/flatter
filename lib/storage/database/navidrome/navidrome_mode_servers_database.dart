@@ -35,6 +35,14 @@ class ServersDatabase {
   }
 
   void addServer(String name,String url,String username,String password) {
+    if (settingsControl.loadSetting('securePasswordStorage') == false) {
+      db.execute('''
+        INSERT INTO servers (url,name,username,password)
+        VALUES
+        ('$url','$name','$username','$password')
+      ''');
+      return;
+    }
     db.execute('''
       INSERT INTO servers (url,name,username,password)
       VALUES
@@ -48,7 +56,9 @@ class ServersDatabase {
     db.execute('''
       DELETE FROM servers WHERE id = $id
     ''');
-    cachedSimpleSecureStorage.delete("opensubsonic_server_$id");
+    if (settingsControl.loadSetting('securePasswordStorage') == true) {
+      cachedSimpleSecureStorage.delete("opensubsonic_server_$id");
+    }
   }
 
   List<Map> getServers() {
@@ -71,7 +81,9 @@ class ServersDatabase {
     for (Map serverMap in result) {
       resultMap.addAll(serverMap);
     }
-    resultMap['password'] = cachedSimpleSecureStorage.read("opensubsonic_server_$id");
+    if (settingsControl.loadSetting('securePasswordStorage') == true) {
+      resultMap['password'] = cachedSimpleSecureStorage.read("opensubsonic_server_$id");
+    }
     return resultMap;
   }
 }
