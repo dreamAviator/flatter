@@ -151,7 +151,7 @@ class _AlbumsTabState extends State<AlbumsTab> {
               future: albums,
               builder: (context, asyncSnapshot) {
                 if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-                  return AlbumGrid(albumListNullable: asyncSnapshot.data,crossAxisCount: (screenSize.width / 175).toInt(),sliver: true);
+                  return AlbumGrid(albumListNullable: asyncSnapshot.data,sliver: true);
                 } else if (asyncSnapshot.hasError) {
                   return SliverToBoxAdapter(child: Text("Error"),);
                 } else {

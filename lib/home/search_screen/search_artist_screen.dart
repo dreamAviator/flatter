@@ -68,7 +68,7 @@ class SearchArtistScreen extends StatelessWidget {
         future: subsonicService.fullSearch(query),
         builder: (BuildContext context,asyncSnapshot) {
           if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-            return ArtistGrid(artistListNullable: asyncSnapshot.data?['artist'], crossAxisCount: (screenSize.width / 175).toInt(), sliver: false,withIndexesGiven: false,);
+            return ArtistGrid(artistListNullable: asyncSnapshot.data?['artist'], sliver: false,withIndexesGiven: false,);
           } else if (asyncSnapshot.hasError && asyncSnapshot.connectionState == ConnectionState.done) {
             return Center(child: Text("Error"));
           } else {

@@ -1,18 +1,29 @@
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
+import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flatter/home/other_screens/album_screen.dart';
 import 'item_menus.dart';
 
 class AlbumGrid extends StatelessWidget {
-  const AlbumGrid({super.key,required this.albumListNullable,required this.crossAxisCount,required this.sliver,this.filterNotifier});
+  const AlbumGrid({super.key,required this.albumListNullable,this.overrideCrossAxisCount,required this.sliver,this.filterNotifier});
   final List<dynamic>? albumListNullable;
-  final int crossAxisCount;
+  final int? overrideCrossAxisCount;
   final bool sliver;
   final ValueNotifier<String>? filterNotifier;
 
   @override
   Widget build(BuildContext context) {
+    late int crossAxisCount;
+    if (overrideCrossAxisCount == null) {
+      if (settingsControl.loadSetting('setGridCrossAxisSizeAutomatically') == false) {
+        crossAxisCount = settingsControl.loadSetting('albumGridCrossAxisSize');
+      } else {
+        crossAxisCount = settingsControl.loadSetting('albumGridDefaultCrossAxisSize');
+      }
+    } else {
+      crossAxisCount = overrideCrossAxisCount!;
+    }
     List<dynamic> albumList = [];
     if (albumListNullable != null && albumListNullable?.isEmpty == false) {
       ////print(albumListNullable);
@@ -50,7 +61,7 @@ class AlbumGrid extends StatelessWidget {
               return const SliverToBoxAdapter(child: Center(child: Text("No albums")),);
             }
             return SliverMasonryGrid.count(
-              crossAxisCount: crossAxisCount,
+              crossAxisCount: crossAxisCount!,
               childCount: filteredAlbumList.length,
               itemBuilder: (context, index) {
                 Map albumOne = filteredAlbumList[index];
@@ -82,7 +93,7 @@ class AlbumGrid extends StatelessWidget {
         );
       } else {
         return SliverMasonryGrid.count(
-          crossAxisCount: crossAxisCount,
+          crossAxisCount: crossAxisCount!,
           childCount: albumList.length,
           itemBuilder: (context, index) {
             Map albumOne = albumList[index];
@@ -135,7 +146,7 @@ class AlbumGrid extends StatelessWidget {
               return const SliverToBoxAdapter(child: Center(child: Text("No albums")),);
             }
             return MasonryGridView.count(
-              crossAxisCount: crossAxisCount,
+              crossAxisCount: crossAxisCount!,
               itemCount: filteredAlbumList.length,
               itemBuilder: (context, index) {
                 Map albumOne = filteredAlbumList[index];
@@ -167,7 +178,7 @@ class AlbumGrid extends StatelessWidget {
         );
       } else {
         return MasonryGridView.count(
-          crossAxisCount: crossAxisCount,
+          crossAxisCount: crossAxisCount!,
           itemCount: albumList.length,
           shrinkWrap: true,
           itemBuilder: (context, index) {

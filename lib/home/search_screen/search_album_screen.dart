@@ -25,7 +25,7 @@ class SearchAlbumScreen extends StatelessWidget {
         future: subsonicService.fullSearch(query),
         builder: (BuildContext context,asyncSnapshot) {
           if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-            return AlbumGrid(albumListNullable: asyncSnapshot.data?['album'], crossAxisCount: (screenSize.width / 175).toInt(), sliver: false);
+            return AlbumGrid(albumListNullable: asyncSnapshot.data?['album'], sliver: false);
           } else if (asyncSnapshot.hasError && asyncSnapshot.connectionState == ConnectionState.done) {
             return Center(child: Text("Error"));
           } else {

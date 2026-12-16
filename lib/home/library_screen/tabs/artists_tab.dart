@@ -144,7 +144,7 @@ class _ArtistsTabState extends State<ArtistsTab> {
               future: artists,
               builder: (context, asyncSnapshot) {
                 if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-                  return ArtistGrid(artistListNullable: asyncSnapshot.data,crossAxisCount: (screenSize.width / 175).toInt(),sliver: true, filterNotifier: filterNotifier,withIndexesGiven: onlyFavorites.opposite);
+                  return ArtistGrid(artistListNullable: asyncSnapshot.data,sliver: true, filterNotifier: filterNotifier,withIndexesGiven: onlyFavorites.opposite);
                 } else if (asyncSnapshot.hasError) {
                   return SliverToBoxAdapter(child: Text("Error"),);
                 } else {

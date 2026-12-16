@@ -85,7 +85,6 @@ void main() async {
     settingsControl.changeSetting('securePasswordStorage',true);
     cachedSimpleSecureStorage = await CachedSimpleSecureStorage.getInstance(InitializationOptions(appName: "flatter",prefix: "flatter_"));
   }
-  
   settingsControl.changeSetting('appVersion', appVersionNumber);
   runApp(
     const MyApp(),

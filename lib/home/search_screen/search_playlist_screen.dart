@@ -46,7 +46,7 @@ class SearchPlaylistScreen extends StatelessWidget {
               }
               filteredPlaylistList = usefulScripts.favoriteCheckAndSortPlaylistList(filteredPlaylistList);
             }
-            return PlaylistGrid(playlistListNullable: filteredPlaylistList, crossAxisCount: (screenSize.width / 175).toInt(), sliver: false);
+            return PlaylistGrid(playlistListNullable: filteredPlaylistList, sliver: false);
           } else if (asyncSnapshot.hasError && asyncSnapshot.connectionState == ConnectionState.done) {
             return Center(child: Text("Error"));
           } else {
