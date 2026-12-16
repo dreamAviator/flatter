@@ -387,7 +387,7 @@ class SearchScreenBody extends StatelessWidget {
               ],
             ),
           ),
-        ArtistGrid(artistListNullable: searchResults['artist'], crossAxisCount: (screenSize.width / 175).toInt(), sliver: true,withIndexesGiven: false,),
+        ArtistGrid(artistListNullable: searchResults['artist'], sliver: true,withIndexesGiven: false,),
         if (searchResults['album'] != null)
           SliverToBoxAdapter(
             child: Column(
@@ -413,7 +413,7 @@ class SearchScreenBody extends StatelessWidget {
               ],
             ),
           ),
-        AlbumGrid(albumListNullable: searchResults['album'], crossAxisCount: (screenSize.width / 175).toInt(), sliver: true),
+        AlbumGrid(albumListNullable: searchResults['album'], sliver: true),
         if (searchResults['song'] != null)
           SliverToBoxAdapter(
             child: Column(
@@ -465,7 +465,7 @@ class SearchScreenBody extends StatelessWidget {
               ],
             ),
           ),
-        PlaylistGrid(playlistListNullable: searchResults['playlist'], crossAxisCount: (screenSize.width / 175).toInt(), sliver: true),
+        PlaylistGrid(playlistListNullable: searchResults['playlist'], sliver: true),
       ],
     );
   }

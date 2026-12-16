@@ -24,8 +24,15 @@ class _HomeNavigationRailState extends State<HomeNavigationRail> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
 
+    settingsControl.changeSetting('artistGridDefaultCrossAxisSize', (screenSize.width / 175).toInt());
+    settingsControl.changeSetting('albumGridDefaultCrossAxisSize', (screenSize.width / 175).toInt());
+    settingsControl.changeSetting('playlistGridDefaultCrossAxisSize', (screenSize.width / 175).toInt());
     if (settingsControl.loadSetting('firstStart') == true) {
+      settingsControl.changeSetting('artistGridCrossAxisSize', (screenSize.width / 175).toInt());
+      settingsControl.changeSetting('albumGridCrossAxisSize', (screenSize.width / 175).toInt());
+      settingsControl.changeSetting('playlisttGridCrossAxisSize', (screenSize.width / 175).toInt());
       Future.delayed(Duration.zero, () => FirstStartPopup.showFirstStartPopup(context));
     }
     if (currentPageIndex == -1) {

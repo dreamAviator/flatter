@@ -8,9 +8,9 @@ import 'package:flatter/useful_scripts.dart';
 import 'item_menus.dart';
 
 class PlaylistGrid extends StatelessWidget {
-  const PlaylistGrid({super.key,required this.playlistListNullable,required this.crossAxisCount,required this.sliver,this.onlyOwn,this.filterNotifier,this.playlistChangedNotifier});
+  const PlaylistGrid({super.key,required this.playlistListNullable,this.overrideCrossAxisCount,required this.sliver,this.onlyOwn,this.filterNotifier,this.playlistChangedNotifier});
   final List<dynamic>? playlistListNullable;
-  final int crossAxisCount;
+  final int? overrideCrossAxisCount;
   final bool sliver;
   final bool? onlyOwn;
   final ValueNotifier<String>? filterNotifier;
@@ -18,6 +18,18 @@ class PlaylistGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    late int crossAxisCount;
+    if (overrideCrossAxisCount == null) {
+      if (settingsControl.loadSetting('setGridCrossAxisSizeAutomatically') == false) {
+        print("false");
+        crossAxisCount = settingsControl.loadSetting('playlistGridCrossAxisSize');
+      } else {
+        print("true");
+        crossAxisCount = settingsControl.loadSetting('playlistGridDefaultCrossAxisSize');
+      }
+    } else {
+      crossAxisCount = overrideCrossAxisCount!;
+    }
 
     ////print(MaterialLocalizations.of(context));
     ////print(context.widget.runtimeType);
@@ -90,7 +102,7 @@ class PlaylistGrid extends StatelessWidget {
               return const SliverToBoxAdapter(child: Center(child: Text("No playlists")),);
             }
             return SliverMasonryGrid.count(
-              crossAxisCount: crossAxisCount,
+              crossAxisCount: crossAxisCount!,
               childCount: filteredPlaylistList.length,
               itemBuilder: (context, index) {
 
@@ -166,7 +178,7 @@ class PlaylistGrid extends StatelessWidget {
         );
       } else {
         return SliverMasonryGrid.count(
-          crossAxisCount: crossAxisCount,
+          crossAxisCount: crossAxisCount!,
           childCount: playlistList.length,
           itemBuilder: (context, index) {
             Map item = playlistList[index];
@@ -249,7 +261,7 @@ class PlaylistGrid extends StatelessWidget {
               return const Center(child: Text("No playlists"));
             }
             return MasonryGridView.count(
-              crossAxisCount: crossAxisCount,
+              crossAxisCount: crossAxisCount!,
               itemCount: filteredPlaylistList.length,
               itemBuilder: (context, index) {
                 Map item = filteredPlaylistList[index];
@@ -311,7 +323,7 @@ class PlaylistGrid extends StatelessWidget {
         );
       } else {
         return MasonryGridView.count(
-          crossAxisCount: crossAxisCount,
+          crossAxisCount: crossAxisCount!,
           itemCount: playlistList.length,
           itemBuilder: (context, index) {
             Map item = playlistList[index];

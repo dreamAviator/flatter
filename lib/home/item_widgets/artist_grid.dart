@@ -1,19 +1,30 @@
 import 'package:flatter/home/item_widgets/subsonic_image.dart';
+import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flatter/home/other_screens/artist_screen.dart';
 import 'item_menus.dart';
 
 class ArtistGrid extends StatelessWidget {
-  const ArtistGrid({super.key,required this.artistListNullable,required this.crossAxisCount,required this.sliver,this.filterNotifier,required this.withIndexesGiven});
+  const ArtistGrid({super.key,required this.artistListNullable,this.overrideCrossAxisCount,required this.sliver,this.filterNotifier,required this.withIndexesGiven});
   final List<dynamic>? artistListNullable;
-  final int crossAxisCount;
+  final int? overrideCrossAxisCount;
   final bool sliver;
   final ValueNotifier<String>? filterNotifier;
   final bool withIndexesGiven;
 
   @override
   Widget build(BuildContext context) {
+    late int crossAxisCount;
+    if (overrideCrossAxisCount == null) {
+      if (settingsControl.loadSetting('setGridCrossAxisSizeAutomatically') == false) {
+        crossAxisCount = settingsControl.loadSetting('artistGridCrossAxisSize');
+      } else {
+        crossAxisCount = settingsControl.loadSetting('artistGridDefaultCrossAxisSize');
+      }
+    } else {
+      crossAxisCount = overrideCrossAxisCount!;
+    }
     List<dynamic> artistList = [];
     if (artistListNullable != null && artistListNullable?.isEmpty == false) {
       if (withIndexesGiven == true) {
@@ -54,7 +65,7 @@ class ArtistGrid extends StatelessWidget {
               return const SliverToBoxAdapter(child: Center(child: Text("No artists")),);
             }
             return SliverMasonryGrid.count(
-              crossAxisCount: crossAxisCount,
+              crossAxisCount: crossAxisCount!,
               childCount: filteredArtistList.length,
               itemBuilder: (context, index) {
                 Map item = filteredArtistList[index];
@@ -88,7 +99,7 @@ class ArtistGrid extends StatelessWidget {
         );
       } else {
         return SliverMasonryGrid.count(
-          crossAxisCount: crossAxisCount,
+          crossAxisCount: crossAxisCount!,
           childCount: artistList.length,
           itemBuilder: (context, index) {
             Map item = artistList[index];
@@ -136,7 +147,7 @@ class ArtistGrid extends StatelessWidget {
               return const Center(child: Text("No artists"));
             }
             return MasonryGridView.count(
-              crossAxisCount: crossAxisCount,
+              crossAxisCount: crossAxisCount!,
               itemCount: filteredArtistList.length,
               itemBuilder: (context, index) {
                 Map item = filteredArtistList[index];
@@ -165,7 +176,7 @@ class ArtistGrid extends StatelessWidget {
         );
       } else {
         return MasonryGridView.count(
-          crossAxisCount: crossAxisCount,
+          crossAxisCount: crossAxisCount!,
           itemCount: artistList.length,
           itemBuilder: (context, index) {
             Map item = artistList[index];

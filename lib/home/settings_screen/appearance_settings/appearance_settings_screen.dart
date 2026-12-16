@@ -1,12 +1,17 @@
 import 'package:flatter/home/settings_screen/appearance_settings/accent_color_setting.dart';
 import 'package:flatter/home/settings_screen/appearance_settings/automatic_color_override_setting.dart';
+import 'package:flatter/home/settings_screen/appearance_settings/automatic_grid_cross_axis_size_setting.dart';
 import 'package:flatter/home/settings_screen/appearance_settings/automatic_rotation_override_setting.dart';
 import 'package:flatter/home/settings_screen/appearance_settings/landscape_mode_setting.dart';
-import 'package:flatter/home/settings_screen/behavior_settings/queue_settings/use_material_3_setting.dart';
+import 'package:flatter/home/settings_screen/appearance_settings/playlist_grid_cross_axis_size_setting.dart';
+import 'package:flatter/home/settings_screen/appearance_settings/use_material_3_setting.dart';
 import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:s_packages/s_disabled/s_disabled.dart';
+
+import 'album_grid_cross_axis_size_setting.dart';
+import 'artist_grid_cross_axis_size_setting.dart';
 
 class AppearanceSettingsScreen extends StatelessWidget {
   const AppearanceSettingsScreen({super.key});
@@ -16,6 +21,7 @@ class AppearanceSettingsScreen extends StatelessWidget {
     bool isAutomaticColorAvailable = settingsControl.loadSetting('isAutomaticColorAvailable');
     ValueNotifier<bool> automaticRotationOverride = ValueNotifier(settingsControl.loadSetting('automaticRotationOverride'));
     ValueNotifier<bool> automaticColorOverride = ValueNotifier(settingsControl.loadSetting('automaticColorOverride'));
+    ValueNotifier<bool> automaticGridCrossAxisSize = ValueNotifier(settingsControl.loadSetting('setGridCrossAxisSizeAutomatically'));
     return Scaffold(
       appBar: AppBar(
         title: const Text("Appearance Settings"),
@@ -70,7 +76,47 @@ class AppearanceSettingsScreen extends StatelessWidget {
             title: Text("Use Material 3"),
             trailing: UseMaterial3Setting(),
           ),
-//hier jtz bspw wie viele spalten das album gridview haben soll
+          ListTile(
+            title: Text("Set grid size automatically"),
+            trailing: AutomaticGridCrossAxisSizeSetting(valueNotifier: automaticGridCrossAxisSize,),
+          ),
+          ValueListenableBuilder(
+            valueListenable: automaticGridCrossAxisSize,
+            builder: (context, value, child) {
+              return SDisabled(
+                isDisabled: value,
+                child: ListTile(//TODO:bei den dingern noch ein reset
+                  title: Text("Artist Grid Columns"),
+                  trailing: ArtistGridCrossAxisSizeSetting(),
+                ),
+              );
+            }
+          ),
+          ValueListenableBuilder(
+            valueListenable: automaticGridCrossAxisSize,
+            builder: (context, value, child) {
+              return SDisabled(
+                isDisabled: value,
+                child: ListTile(
+                  title: Text("Album Grid Columns"),
+                  trailing: AlbumGridCrossAxisSizeSetting(),
+                ),
+              );
+            }
+          ),
+          ValueListenableBuilder(
+            valueListenable: automaticGridCrossAxisSize,
+            builder: (context, value, child) {
+              return SDisabled(
+                isDisabled: value,
+                child: ListTile(
+                  title: Text("Playlist Grid Columns"),
+                  trailing: PlaylistGridCrossAxisSizeSetting(),
+                ),
+              );
+            }
+          ),
+          //
         /*//landscape
           ListTile(
             title: Text("Landscape"),

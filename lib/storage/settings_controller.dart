@@ -60,7 +60,7 @@ class SettingsController {
       'unused':[],
     },
     'moreOptionsSheetGridSize':3,//evt wegmachen, falls du das nicht als grid nimmst
-    'timeUntilSeekToStart':3,//inSeconds
+    'timeUntilSeekToStart':3,//inSeconds//TODO:das zum datentyp duration machen
     'timeUntilScrobble':3,
     'skipArtistSelectionOnPlayerScreen':false,
     'skipArtistSelectionEverywhereElse':false,
@@ -74,6 +74,13 @@ class SettingsController {
     'useMaterial3':true,
     'cacheStalePeriod':Duration(days: 7).inSeconds,
     'securePasswordStorage':true,
+    'setGridCrossAxisSizeAutomatically':true,
+    'artistGridCrossAxisSize':3,//[wort] zahl
+    'albumGridCrossAxisSize':3,//genauso
+    'playlistGridCrossAxisSize':3,//genauso
+    'artistGridDefaultCrossAxisSize':3,//genauso
+    'albumGridDefaultCrossAxisSize':3,//genauso
+    'playlistGridDefaultCrossAxisSize':3,//genauso
     //noch die slidable actions machen. vlt auch so, dass man die anzahl machen kann. also einf ein menü, bei dem man die alle an und ausschalten kann. vlt auch die reihenfolge ändern
   };//das hier vielleicht auch zu einer datei machen
   late Map settingsMap;

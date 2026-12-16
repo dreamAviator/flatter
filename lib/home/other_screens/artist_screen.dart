@@ -51,7 +51,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
         future: subsonicService.getArtistAppearances(widget.artistID, name),
         builder: (context, asyncSnapshot) {
           if (asyncSnapshot.hasData) {
-            return AlbumGrid(albumListNullable: asyncSnapshot.data!,crossAxisCount: (screenSize.width / 175).toInt(),sliver: true,filterNotifier: filterNotifier,);
+            return AlbumGrid(albumListNullable: asyncSnapshot.data!,sliver: true,filterNotifier: filterNotifier,);
           } else if (asyncSnapshot.hasError) {
             return SliverToBoxAdapter(child: Text(asyncSnapshot.error.toString()));
           } else {
@@ -391,7 +391,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                       ),
                   
                       const SliverToBoxAdapter(child: Text("Albums")),
-                      AlbumGrid(albumListNullable: asyncSnapshot.data!['album'],crossAxisCount: (screenSize.width / 175).toInt(),sliver: true,filterNotifier: filterNotifier,),
+                      AlbumGrid(albumListNullable: asyncSnapshot.data!['album'],sliver: true,filterNotifier: filterNotifier,),
                       const SliverToBoxAdapter(child: Divider()),
                       const SliverToBoxAdapter(child: Text("Appears in:")),
                       buildArtistAppearances(context, asyncSnapshot.data!['name'], screenSize.width),

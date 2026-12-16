@@ -211,7 +211,7 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
                       future: playlists,
                       builder: (context, asyncSnapshot) {
                         if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-                          return PlaylistGrid(playlistListNullable: asyncSnapshot.data,crossAxisCount: (screenSize.width / 175).toInt(),sliver: true,onlyOwn: true,filterNotifier: filterNotifier,playlistChangedNotifier: playlistChangedNotifier,);
+                          return PlaylistGrid(playlistListNullable: asyncSnapshot.data,sliver: true,onlyOwn: true,filterNotifier: filterNotifier,playlistChangedNotifier: playlistChangedNotifier,);
                         } else if (asyncSnapshot.hasError) {
                           return SliverToBoxAdapter(child: Text("Error"),);
                         } else {
@@ -229,7 +229,7 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
                       future: playlists,
                       builder: (context, asyncSnapshot) {
                         if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
-                          return PlaylistGrid(playlistListNullable: asyncSnapshot.data,crossAxisCount: (screenSize.width / 175).toInt(),sliver: true,onlyOwn: false,filterNotifier: filterNotifier,playlistChangedNotifier: playlistChangedNotifier,);
+                          return PlaylistGrid(playlistListNullable: asyncSnapshot.data,sliver: true,onlyOwn: false,filterNotifier: filterNotifier,playlistChangedNotifier: playlistChangedNotifier,);
                         } else if (asyncSnapshot.hasError) {
                           return SliverToBoxAdapter(child: Text("Error"),);
                         } else {
