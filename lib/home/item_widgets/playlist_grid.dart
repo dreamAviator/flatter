@@ -146,7 +146,7 @@ class PlaylistGrid extends StatelessWidget {
                       ////print("playlist tabbed");
                       Navigator.of(context).push(MaterialPageRoute(
                           builder: (context) =>
-                              PlaylistScreen(playlistID: item['id'])));
+                              PlaylistScreen(playlistID: item['id'],playlistChangedNotifier: playlistChangedNotifier,)));
                     },
                     child: Column(
                       children: [
@@ -191,7 +191,7 @@ class PlaylistGrid extends StatelessWidget {
                     ////print("playlost tapped");
                     Navigator.of(context).push(MaterialPageRoute(
                         builder: (context) =>
-                            PlaylistScreen(playlistID: item['id'])));
+                            PlaylistScreen(playlistID: item['id'],playlistChangedNotifier: playlistChangedNotifier,)));
                   },
                   child: Column(
                     children: [
@@ -217,7 +217,7 @@ class PlaylistGrid extends StatelessWidget {
                   ////print("playlist tabbed");
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (context) =>
-                          PlaylistScreen(playlistID: item['id'])));
+                          PlaylistScreen(playlistID: item['id'],playlistChangedNotifier: playlistChangedNotifier,)));
                 },
                 child: Column(
                   children: [
@@ -274,7 +274,7 @@ class PlaylistGrid extends StatelessWidget {
                         ////print("playlost tapped");
                         Navigator.of(context).push(MaterialPageRoute(
                             builder: (context) =>
-                                PlaylistScreen(playlistID: item['id'])));
+                                PlaylistScreen(playlistID: item['id'],playlistChangedNotifier: playlistChangedNotifier,)));
                       },
                       child: Column(
                         children: [
@@ -300,7 +300,7 @@ class PlaylistGrid extends StatelessWidget {
                       ////print("playlist tabbed");
                       Navigator.of(context).push(MaterialPageRoute(
                           builder: (context) =>
-                              PlaylistScreen(playlistID: item['id'])));
+                              PlaylistScreen(playlistID: item['id'],playlistChangedNotifier: playlistChangedNotifier,)));
                     },
                     child: Column(
                       children: [
@@ -336,7 +336,7 @@ class PlaylistGrid extends StatelessWidget {
                     ////print("playlost tapped");
                     Navigator.of(context).push(MaterialPageRoute(
                         builder: (context) =>
-                            PlaylistScreen(playlistID: item['id'])));
+                            PlaylistScreen(playlistID: item['id'],playlistChangedNotifier: playlistChangedNotifier,)));
                   },
                   child: Column(
                     children: [
@@ -362,7 +362,7 @@ class PlaylistGrid extends StatelessWidget {
                   ////print("playlist tabbed");
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (context) =>
-                          PlaylistScreen(playlistID: item['id'])));
+                          PlaylistScreen(playlistID: item['id'],playlistChangedNotifier: playlistChangedNotifier,)));
                 },
                 child: Column(
                   children: [

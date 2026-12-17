@@ -57,6 +57,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
       listenable: playlistChangedNotifier,
       child: SearchStringFilterWidget(filterNotifier: filterNotifier),
       builder: (context, child) {
+        print("heyhey i did it");
         return FutureBuilder(
           future: playlist,
           builder: (context, asyncSnapshot) {
