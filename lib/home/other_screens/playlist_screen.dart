@@ -132,7 +132,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                       },
                       icon: const Icon(Icons.play_arrow),
                     ),
-                    FavoriteButton(playlistID: widget.playlistID,playlistUpdateNotifier: playlistChangedNotifier,),
+                    FavoriteButton(playlistID: widget.playlistID,onPressed: playlistChangedNotifier.notify,),
                     if (asyncSnapshot.data!['owner'] == databaseControl.getCurrentUsername()) IconButton(
                       onPressed: () {
                         EditPlaylistPopup.showEditPlaylistPopUp(context, false, asyncSnapshot.data!['id'], asyncSnapshot.data!['name'], asyncSnapshot.data!['comment'], asyncSnapshot.data!['public'],null,playlistChangedNotifier);

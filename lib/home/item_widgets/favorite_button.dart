@@ -4,12 +4,12 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FavoriteButton extends StatefulWidget {
-  const FavoriteButton({super.key,this.songID,this.albumID,this.artistID,this.playlistID,this.playlistUpdateNotifier});
+  const FavoriteButton({super.key,this.songID,this.albumID,this.artistID,this.playlistID,this.onPressed});
   final String? songID;
   final String? albumID;
   final String? artistID;
   final String? playlistID;
-  final UpdateNotifier? playlistUpdateNotifier;
+  final Function? onPressed;
 
   @override
   State<FavoriteButton> createState() => _FavoriteButtonState();
@@ -69,9 +69,8 @@ class _FavoriteButtonState extends State<FavoriteButton> {
                 ////print("was starred");
                 subsonicService.starUnstar(true, widget.songID, widget.albumID, widget.artistID, widget.playlistID);
               }
-              if (widget.playlistUpdateNotifier != null) {
-                print("hey i did it");
-                widget.playlistUpdateNotifier?.notify();
+              if (widget.onPressed != null) {
+                widget.onPressed!();
               }
               setState(() {
                 starred = checkStarred();

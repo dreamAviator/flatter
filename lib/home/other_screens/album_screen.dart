@@ -126,7 +126,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
                       icon: Icon(Icons.play_arrow),
                     ),
                     FavoriteButton(albumID: widget.albumID),
-                    RateButton(id: widget.albumID,initialRating: asyncSnapshot.data?['userRating'] ?? 0, name: asyncSnapshot.data?['name'] ?? "unknown",updateNotifier: albumChangedNotifier,subsonicService: subsonicService,),
+                    RateButton(id: widget.albumID,initialRating: asyncSnapshot.data?['userRating'] ?? 0, name: asyncSnapshot.data?['name'] ?? "unknown",onRate: (int rating) => albumChangedNotifier.notify(),subsonicService: subsonicService,),
                     itemMenus.albumMenu(asyncSnapshot.data!),
                   ],
                 ),
