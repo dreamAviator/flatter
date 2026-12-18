@@ -70,6 +70,7 @@ class _FavoriteButtonState extends State<FavoriteButton> {
                 subsonicService.starUnstar(true, widget.songID, widget.albumID, widget.artistID, widget.playlistID);
               }
               if (widget.playlistUpdateNotifier != null) {
+                print("hey i did it");
                 widget.playlistUpdateNotifier?.notify();
               }
               setState(() {
