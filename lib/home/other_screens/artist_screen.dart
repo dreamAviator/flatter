@@ -30,6 +30,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
   final UpdateNotifier artistChangedNotifier = UpdateNotifier();
   final ScrollController horizontalScrollActions = ScrollController();
   late Future<Map> artist;
+  final ScrollController scrollController = ScrollController();
 
   @override
   void initState() {
@@ -107,6 +108,12 @@ class _ArtistScreenState extends State<ArtistScreen> {
               }
 
               return Scaffold(
+                floatingActionButton: FloatingActionButton(
+                  child: Icon(Icons.arrow_upward),
+                  onPressed: () {
+                    scrollController.animateTo(0, duration: Duration(seconds: 1), curve: Curves.ease);
+                  },
+                ),
                 appBar: AppBar(
                   title: MarqueeText(text: asyncSnapshot.data!['name']),
                   actions: [
@@ -136,266 +143,270 @@ class _ArtistScreenState extends State<ArtistScreen> {
                   ],
                 ),
                 body: SafeArea(
-                  child: CustomScrollView(
-                    slivers: [//evt einige actions von den actions hier nach oben oder so mal schauen wie du das strukturieren willst
-                      //hier evt einen text von nem anderen server fetchen idk ob das bei alben geht
-                      SliverToBoxAdapter(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (settingsControl.settingsMap['landscapeMode'] == false) AspectRatio(
-                              aspectRatio: 1,
-                              child: PageView(
-                                scrollBehavior: MaterialScrollBehavior().copyWith(
-                                  dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch, PointerDeviceKind.stylus, PointerDeviceKind.trackpad, PointerDeviceKind.unknown},
-                                ),
-                                controller: pageController,
-                                children: [
-                                  Stack(
-                                    alignment: Alignment.centerRight,
-                                    children: [
-                                      Center(child: SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'],type: "artist",height: screenSize.width,)),
-                                      Stack(
-                                        alignment: Alignment.centerRight,
-                                        children: [
-                                          IconButton(
-                                            onPressed: () {
-                  
-                                            },
-                                            icon: Transform.scale(scale: 1.5,child: const Icon(Icons.circle,)),
-                                            color: Colors.black.withAlpha(75),
-                                          ),
-                                          IconButton(
-                                            onPressed: () {
-                                              pageController.jumpToPage(1);
-                                            },
-                                            icon: const Icon(Icons.keyboard_arrow_right),
-                                            color: Colors.white,
-                                          ),
-                                        ],
-                                      )
-                                    ],
+                  child: Scrollbar(
+                    controller: scrollController,
+                    child: CustomScrollView(
+                      controller: scrollController,
+                      slivers: [//evt einige actions von den actions hier nach oben oder so mal schauen wie du das strukturieren willst
+                        //hier evt einen text von nem anderen server fetchen idk ob das bei alben geht
+                        SliverToBoxAdapter(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (settingsControl.settingsMap['landscapeMode'] == false) AspectRatio(
+                                aspectRatio: 1,
+                                child: PageView(
+                                  scrollBehavior: MaterialScrollBehavior().copyWith(
+                                    dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch, PointerDeviceKind.stylus, PointerDeviceKind.trackpad, PointerDeviceKind.unknown},
                                   ),
-                                  Stack(
-                                    alignment: Alignment.centerLeft,
-                                    children: [
-                                      Center(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: Column(
-                                            children: [
-                                              Row(//row to allow for more data in the future
-                                                children: [
-                                                  Text("${asyncSnapshot.data!['albumCount']} album(s)")
-                                                ],
-                                              ),
-                                              Divider(),
-                                              Expanded(child: SingleChildScrollView(child: Text(asyncSnapshot.data!['biography'] ?? "No biography"),)),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      IconButton(
-                                        onPressed: () {
-                                          pageController.jumpToPage(0);
-                                        },
-                                        icon: const Icon(Icons.keyboard_arrow_left),
-                                      ),
-                                    ]
-                                  )
-                                ],
-                              ),
-                            ),
-                            if (settingsControl.settingsMap['landscapeMode'] == false) Row(
-                              spacing: 8,
-                              children: [
-                                Expanded(
-                                  child: Scrollbar(
-                                    controller: horizontalScrollActions,
-                                    thumbVisibility: true,
-                                    child: SingleChildScrollView(
-                                      controller: horizontalScrollActions,
-                                      scrollDirection: Axis.horizontal,
-                                      child: Row(
-                                        spacing: 8,
-                                        children: [
-                                          ElevatedButton(
-                                            child: Text("Play now"),
-                                            onPressed: () {
-                                              playNow();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Play now shuffled"),
-                                            onPressed: () {
-                                              playNowShuffled();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Add next"),
-                                            onPressed: () {
-                                              playNext();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Add next shuffled"),
-                                            onPressed: () {
-                                              playNextShuffled();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Enqueue"),
-                                            onPressed: () {
-                                              enqueue();
-                                            },
-                                          ),
-                                          ElevatedButton(
-                                            child: Text("Enqueue shuffled"),
-                                            onPressed: () {
-                                              enqueueShuffled();
-                                            },
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                ElevatedButton(
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text("All songs"),
-                                      Icon(Icons.arrow_forward),
-                                    ],
-                                  ),
-                                  onPressed: () {
-                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchSongScreen(query: asyncSnapshot.data!['name'])));
-                                  },
-                                ),
-                              ],
-                            ),
-                            if (settingsControl.settingsMap['landscapeMode'] == true) SizedBox(
-                              height: screenSize.width / 3,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                spacing: 8,
-                                children: [
-                                  SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'],type: "artist",height: screenSize.width / 3,width: screenSize.width / 3,),
-                                  Align(
-                                    alignment: Alignment.center,
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                      spacing: 8,
+                                  controller: pageController,
+                                  children: [
+                                    Stack(
+                                      alignment: Alignment.centerRight,
                                       children: [
-                                        ElevatedButton(
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Text("All songs"),
-                                              Icon(Icons.arrow_forward),
-                                            ],
-                                          ),
-                                          onPressed: () {
-                                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchSongScreen(query: asyncSnapshot.data!['name'])));
-                                          },
-                                        ),
-                                        Expanded(
-                                          child: SingleChildScrollView(
-                                            scrollDirection: Axis.vertical,
-                                            child: IntrinsicWidth(
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                                spacing: 8,
-                                                children: [
-                                                  ElevatedButton(
-                                                    child: Text("Play now"),
-                                                    onPressed: () {
-                                                      playNow();
-                                                    },
-                                                  ),
-                                                  ElevatedButton(
-                                                    child: Text("Play now shuffled"),
-                                                    onPressed: () {playNowShuffled();
-                                                    },
-                                                  ),
-                                                  ElevatedButton(
-                                                    child: Text("Add next"),
-                                                    onPressed: () {
-                                                      playNext();
-                                                    },
-                                                  ),
-                                                  ElevatedButton(
-                                                    child: Text("Add next shuffled"),
-                                                    onPressed: () {
-                                                      playNextShuffled();
-                                                    },
-                                                  ),
-                                                  ElevatedButton(
-                                                    child: Text("Enqueue"),
-                                                    onPressed: () {
-                                                      enqueue();
-                                                    },
-                                                  ),
-                                                  ElevatedButton(
-                                                    child: Text("Enqueue shuffled"),
-                                                    onPressed: () {
-                                                      enqueueShuffled();
-                                                    },
-                                                  ),
-                                                ],
-                                              ),
+                                        Center(child: SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'],type: "artist",height: screenSize.width,)),
+                                        Stack(
+                                          alignment: Alignment.centerRight,
+                                          children: [
+                                            IconButton(
+                                              onPressed: () {
+
+                                              },
+                                              icon: Transform.scale(scale: 1.5,child: const Icon(Icons.circle,)),
+                                              color: Colors.black.withAlpha(75),
                                             ),
-                                          ),
-                                        ),
+                                            IconButton(
+                                              onPressed: () {
+                                                pageController.jumpToPage(1);
+                                              },
+                                              icon: const Icon(Icons.keyboard_arrow_right),
+                                              color: Colors.white,
+                                            ),
+                                          ],
+                                        )
                                       ],
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Card(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: Center(
+                                    Stack(
+                                      alignment: Alignment.centerLeft,
+                                      children: [
+                                        Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
                                             child: Column(
                                               children: [
                                                 Row(//row to allow for more data in the future
                                                   children: [
-                                                    Text("${asyncSnapshot.data!['albumCount']} albums")
+                                                    Text("${asyncSnapshot.data!['albumCount']} album(s)")
                                                   ],
                                                 ),
                                                 Divider(),
-                                                Expanded(
-                                                  child: SingleChildScrollView(
-                                                    child: Text(asyncSnapshot.data!['biography'] ?? "No biography"),
-                                                  ),
-                                                ),
+                                                Expanded(child: SingleChildScrollView(child: Text(asyncSnapshot.data!['biography'] ?? "No biography"),)),
                                               ],
+                                            ),
+                                          ),
+                                        ),
+                                        IconButton(
+                                          onPressed: () {
+                                            pageController.jumpToPage(0);
+                                          },
+                                          icon: const Icon(Icons.keyboard_arrow_left),
+                                        ),
+                                      ]
+                                    )
+                                  ],
+                                ),
+                              ),
+                              if (settingsControl.settingsMap['landscapeMode'] == false) Row(
+                                spacing: 8,
+                                children: [
+                                  Expanded(
+                                    child: Scrollbar(
+                                      controller: horizontalScrollActions,
+                                      thumbVisibility: true,
+                                      child: SingleChildScrollView(
+                                        controller: horizontalScrollActions,
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(
+                                          spacing: 8,
+                                          children: [
+                                            ElevatedButton(
+                                              child: Text("Play now"),
+                                              onPressed: () {
+                                                playNow();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Play now shuffled"),
+                                              onPressed: () {
+                                                playNowShuffled();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Add next"),
+                                              onPressed: () {
+                                                playNext();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Add next shuffled"),
+                                              onPressed: () {
+                                                playNextShuffled();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Enqueue"),
+                                              onPressed: () {
+                                                enqueue();
+                                              },
+                                            ),
+                                            ElevatedButton(
+                                              child: Text("Enqueue shuffled"),
+                                              onPressed: () {
+                                                enqueueShuffled();
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  ElevatedButton(
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text("All songs"),
+                                        Icon(Icons.arrow_forward),
+                                      ],
+                                    ),
+                                    onPressed: () {
+                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchSongScreen(query: asyncSnapshot.data!['name'])));
+                                    },
+                                  ),
+                                ],
+                              ),
+                              if (settingsControl.settingsMap['landscapeMode'] == true) SizedBox(
+                                height: screenSize.width / 3,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  spacing: 8,
+                                  children: [
+                                    SubsonicImage(coverArtID: asyncSnapshot.data!['coverArt'],type: "artist",height: screenSize.width / 3,width: screenSize.width / 3,),
+                                    Align(
+                                      alignment: Alignment.center,
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                        spacing: 8,
+                                        children: [
+                                          ElevatedButton(
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Text("All songs"),
+                                                Icon(Icons.arrow_forward),
+                                              ],
+                                            ),
+                                            onPressed: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => SearchSongScreen(query: asyncSnapshot.data!['name'])));
+                                            },
+                                          ),
+                                          Expanded(
+                                            child: SingleChildScrollView(
+                                              scrollDirection: Axis.vertical,
+                                              child: IntrinsicWidth(
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                                  spacing: 8,
+                                                  children: [
+                                                    ElevatedButton(
+                                                      child: Text("Play now"),
+                                                      onPressed: () {
+                                                        playNow();
+                                                      },
+                                                    ),
+                                                    ElevatedButton(
+                                                      child: Text("Play now shuffled"),
+                                                      onPressed: () {playNowShuffled();
+                                                      },
+                                                    ),
+                                                    ElevatedButton(
+                                                      child: Text("Add next"),
+                                                      onPressed: () {
+                                                        playNext();
+                                                      },
+                                                    ),
+                                                    ElevatedButton(
+                                                      child: Text("Add next shuffled"),
+                                                      onPressed: () {
+                                                        playNextShuffled();
+                                                      },
+                                                    ),
+                                                    ElevatedButton(
+                                                      child: Text("Enqueue"),
+                                                      onPressed: () {
+                                                        enqueue();
+                                                      },
+                                                    ),
+                                                    ElevatedButton(
+                                                      child: Text("Enqueue shuffled"),
+                                                      onPressed: () {
+                                                        enqueueShuffled();
+                                                      },
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Card(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Center(
+                                              child: Column(
+                                                children: [
+                                                  Row(//row to allow for more data in the future
+                                                    children: [
+                                                      Text("${asyncSnapshot.data!['albumCount']} albums")
+                                                    ],
+                                                  ),
+                                                  Divider(),
+                                                  Expanded(
+                                                    child: SingleChildScrollView(
+                                                      child: Text(asyncSnapshot.data!['biography'] ?? "No biography"),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      SliverAppBar(
-                        pinned: true,
-                        automaticallyImplyLeading: false,
-                        flexibleSpace: child,
-                      ),
-                  
-                      const SliverToBoxAdapter(child: Text("Albums")),
-                      AlbumGrid(albumListNullable: asyncSnapshot.data!['album'],sliver: true,filterNotifier: filterNotifier,),
-                      const SliverToBoxAdapter(child: Divider()),
-                      const SliverToBoxAdapter(child: Text("Appears in:")),
-                      buildArtistAppearances(context, asyncSnapshot.data!['name'], screenSize.width),
-                    ],
+                        SliverAppBar(
+                          pinned: true,
+                          automaticallyImplyLeading: false,
+                          flexibleSpace: child,
+                        ),
+
+                        const SliverToBoxAdapter(child: Text("Albums")),
+                        AlbumGrid(albumListNullable: asyncSnapshot.data!['album'],sliver: true,filterNotifier: filterNotifier,),
+                        const SliverToBoxAdapter(child: Divider()),
+                        const SliverToBoxAdapter(child: Text("Appears in:")),
+                        buildArtistAppearances(context, asyncSnapshot.data!['name'], screenSize.width),
+                      ],
+                    ),
                   ),
                 ),
               );

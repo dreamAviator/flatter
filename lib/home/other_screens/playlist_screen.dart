@@ -32,6 +32,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
   late UpdateNotifier playlistChangedNotifier;
   final ScrollController horizontalScrollActions = ScrollController();
   late Future<Map> playlist;
+  final ScrollController scrollController = ScrollController();
 
   @override
   void initState() {
@@ -102,6 +103,12 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
               }
 
               return Scaffold(
+                floatingActionButton: FloatingActionButton(
+                  child: Icon(Icons.arrow_upward),
+                  onPressed: () {
+                    scrollController.animateTo(0, duration: Duration(seconds: 1), curve: Curves.ease);
+                  },
+                ),
                 appBar: AppBar(
                   title: MarqueeText(text: asyncSnapshot.data!['name']),
                   actions: [
@@ -137,7 +144,9 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 ),
                 body: SafeArea(
                   child: Scrollbar(
+                    controller: scrollController,
                     child: CustomScrollView(
+                      controller: scrollController,
                       slivers: [
                         SliverToBoxAdapter(
                           child: Column(
