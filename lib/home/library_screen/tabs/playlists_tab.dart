@@ -225,7 +225,6 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
                 ListenableBuilder(
                   listenable: playlistChangedNotifier,
                   builder: (context, child) {
-                    print("heyheyheyhey i did it");
                     return FutureBuilder(
                       future: playlists,
                       builder: (context, asyncSnapshot) {

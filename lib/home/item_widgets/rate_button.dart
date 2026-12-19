@@ -27,7 +27,6 @@ class _RateButtonState extends State<RateButton> {
 
   @override
   Widget build(BuildContext context) {
-    print("hi building");
     print(rating);
 
     void showRatePopup(BuildContext context, String id,int initialRating, String name,[Function(int rating)? onRate,SubsonicService? subsonicService,bool? isCurrentSong]) {

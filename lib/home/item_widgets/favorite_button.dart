@@ -22,6 +22,11 @@ class _FavoriteButtonState extends State<FavoriteButton> {
   @override
   void initState() {
     super.initState();
+    print("hi");
+    print(widget.songID);
+    print(widget.albumID);
+    print(widget.artistID);
+    print("hello");
     starred = subsonicService.checkStarred(widget.songID, widget.albumID, widget.artistID, widget.playlistID);
   }
 
@@ -79,6 +84,7 @@ class _FavoriteButtonState extends State<FavoriteButton> {
             icon: decideIcon(asyncSnapshot.data!),
           );
         } else if (asyncSnapshot.hasError) {
+          print("hewo");
           return IconButton(
             onPressed: () {
               setState(() {
