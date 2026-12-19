@@ -138,7 +138,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                       icon: Icon(Icons.play_arrow),
                     ),
                     FavoriteButton(artistID: widget.artistID),
-                    RateButton(id: widget.artistID, initialRating: asyncSnapshot.data?['userRating'] ?? 0, name: asyncSnapshot.data?['name'] ?? "unknown",updateNotifier: artistChangedNotifier,subsonicService: subsonicService,),
+                    RateButton(id: widget.artistID, initialRating: asyncSnapshot.data?['userRating'] ?? 0, name: asyncSnapshot.data?['name'] ?? "unknown",onRate: (int rating) => artistChangedNotifier.notify(),subsonicService: subsonicService,),
                     itemMenus.artistMenu(asyncSnapshot.data!),
                   ],
                 ),
