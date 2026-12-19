@@ -38,6 +38,16 @@ class SongTile extends StatelessWidget {
         ArtistSelectWindow.showArtistSelectWindow(context, artists);
       }
     }
+    Widget? leading;
+    if (usecase == "album") {
+      leading = Text(song['track'].toString(),);//TODO:größer oder so aussehen
+    } else {
+      leading = LayoutBuilder(
+        builder: (context,constraints) {
+          return SubsonicImage(coverArtID: song['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
+        }
+      );
+    }
     return Slidable(
       startActionPane: ActionPane(
         motion: DrawerMotion(),//einstellbar
@@ -73,11 +83,7 @@ class SongTile extends StatelessWidget {
       ),
       child: ListTile(
         //leading: Text(song['duration'].toString()),
-        leading: LayoutBuilder(
-          builder: (context,constraints) {
-            return SubsonicImage(coverArtID: song['coverArt'],height: constraints.maxHeight,width: constraints.maxHeight,);
-          }
-        ),
+        leading: leading,
         title: Row(
           spacing: 8,
           children: [
