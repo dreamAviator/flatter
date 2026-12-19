@@ -84,6 +84,8 @@ class _ArtistsTabState extends State<ArtistsTab> {
     List<dynamic> artistMapList = [];
     if (onlyFavorites == true) {
       Map<dynamic,dynamic> starred = await subsonicService.getStarred();
+      print(starred);
+      print(starred['artist']);
       artistMapList = starred['artist'];
     } else {
       artistMapList = await subsonicService.getArtists();
@@ -145,7 +147,7 @@ class _ArtistsTabState extends State<ArtistsTab> {
               builder: (context, asyncSnapshot) {
                 if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
                   return ArtistGrid(artistListNullable: asyncSnapshot.data,sliver: true, filterNotifier: filterNotifier,withIndexesGiven: onlyFavorites.opposite);
-                } else if (asyncSnapshot.hasError) {
+                } else if (asyncSnapshot.hasError && asyncSnapshot.connectionState == ConnectionState.done) {
                   return SliverToBoxAdapter(child: Text("Error"),);
                 } else {
                   return SliverToBoxAdapter(child: LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25),);

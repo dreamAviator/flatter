@@ -328,6 +328,15 @@ class SubsonicService {
       if (subsonicResponse['status'] != "ok") {
         return {};
       }
+      if (subsonicResponse['starred2']['album'] == null) {
+        subsonicResponse['starred2']['album'] = [];
+      }
+      if (subsonicResponse['starred2']['artist'] == null) {
+        subsonicResponse['starred2']['artist'] = [];
+      }
+      if (subsonicResponse['starred2']['song'] == null) {
+        subsonicResponse['starred2']['song'] = [];
+      }
       return subsonicResponse['starred2'];
     } catch(error) {
       return {};
@@ -341,9 +350,6 @@ class SubsonicService {
     }
     Map<dynamic,dynamic> starred = await getStarred();
     if (albumID != null) {
-      if (starred['album'] == null) {
-        return false;
-      }
       for (Map<dynamic,dynamic> album in starred['album']) {
         if (albumID == album['id']) {
           return true;
@@ -351,9 +357,6 @@ class SubsonicService {
       }
       return false;
     } else if (artistID != null) {
-      if (starred['artist'] == null) {
-        return false;
-      }
       for (Map<dynamic,dynamic> artist in starred['artist']) {
         if (artistID == artist['id']) {
           return true;
@@ -361,9 +364,6 @@ class SubsonicService {
       }
       return false;
     } else if (songID != null) {
-      if (starred['song'] == null) {
-        return false;
-      }
       for (Map<dynamic,dynamic> song in starred['song']) {
         if (songID == song['id']) {
           return true;

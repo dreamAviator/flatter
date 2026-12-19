@@ -42,10 +42,10 @@ class PlaylistGrid extends StatelessWidget {
     } else {
       if (sliver == true) {
         return const SliverToBoxAdapter(
-          child: Center(child: Text("No songs")),
+          child: Center(child: Text("No playlists")),
         );
       } else {
-        return const Center(child: Text("No songs"));
+        return const Center(child: Text("No playlists"));
       }
     }
     if (onlyOwn == true) {
@@ -66,10 +66,10 @@ class PlaylistGrid extends StatelessWidget {
     if (playlistList.isEmpty) {
       if (sliver == true) {
         return SliverToBoxAdapter(
-          child: Center(child: Text("No songs")),
+          child: Center(child: Text("No playlists")),
         );
       } else {
-        return Center(child: Text("No songs"));
+        return Center(child: Text("No playlists"));
       }
     }
     playlistList = usefulScripts.favoriteCheckAndSortPlaylistList(playlistList);
