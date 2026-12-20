@@ -511,6 +511,7 @@ class SubsonicService {
 
   //do something to server
   Future<Map<dynamic,dynamic>> createPlaylist(String name,List<dynamic>? songIDsToAdd) async {
+    backgroundLoadingIndicator.value = true;
     List<String> url = getURL(null,null,null);
     String request = "${url[0]}createPlaylist${url[1]}&name=$name";
     if (songIDsToAdd != null) {
@@ -523,6 +524,7 @@ class SubsonicService {
       final data = await http.get(uri);
       if (data.statusCode != 200) {
         //print("error 4");
+        backgroundLoadingIndicator.value = false;
         return {};
       }
       final Map responseMap = jsonDecode(data.body);
@@ -530,12 +532,15 @@ class SubsonicService {
       if (subsonicResponse['status'] != "ok") {
         //print(subsonicResponse);
         //print("error 3");
+        backgroundLoadingIndicator.value = false;
         return {};
       }
       //print('successfully created playlist');
+      backgroundLoadingIndicator.value = false;
       return subsonicResponse;
     } catch(error) {
       //print("error 2");
+      backgroundLoadingIndicator.value = false;
       return {};
     }
   }
@@ -552,6 +557,8 @@ class SubsonicService {
 
      */
     //print("heyhey subsonic service removing playlist");
+    backgroundLoadingIndicator.value = true;
+    await Future.delayed(Duration(seconds: 5));
     List<String> url = getURL(null,null,null);
     String request = "${url[0]}updatePlaylist${url[1]}&playlistId=$id";
     if (name != null) {
@@ -582,6 +589,7 @@ class SubsonicService {
       final data = await http.get(uri);
       if (data.statusCode != 200) {
         //print("error 4");
+        backgroundLoadingIndicator.value = false;
         return {};
       }
       final Map responseMap = jsonDecode(data.body);
@@ -589,25 +597,30 @@ class SubsonicService {
       if (subsonicResponse['status'] != "ok") {
         //print(subsonicResponse);
         //print("error 3");
+        backgroundLoadingIndicator.value = false;
         return {};
       }
       //messenger.hideCurrentSnackBar();
       //print("heyhey subsonic response now");
       //print(subsonicResponse);
+      backgroundLoadingIndicator.value = false;
       return subsonicResponse;
     } catch(error) {
       //print("error 2");
+      backgroundLoadingIndicator.value = false;
       return {};
     }
   }
 
   Future<Map<dynamic,dynamic>> deletePlaylist(String id) async {
+    backgroundLoadingIndicator.value = true;
     List<String> url = getURL(null,null,null);
     final uri = Uri.parse("${url[0]}deletePlaylist${url[1]}&id=$id");
     try {
       final data = await http.get(uri);
       if (data.statusCode != 200) {
         //print("error 4");
+        backgroundLoadingIndicator.value = false;
         return {};
       }
       final Map responseMap = jsonDecode(data.body);
@@ -615,12 +628,15 @@ class SubsonicService {
       if (subsonicResponse['status'] != "ok") {
         //print(subsonicResponse);
         //print("error 3");
+        backgroundLoadingIndicator.value = false;
         return {};
       }
-      //print('successfully deleted playlist');
+      //print('successfully deleted playlist')
+      //         backgroundLoadingIndicator.value = false;;
       return subsonicResponse;
     } catch(error) {
       //print("error 2");
+      backgroundLoadingIndicator.value = false;
       return {};
     }
   }
