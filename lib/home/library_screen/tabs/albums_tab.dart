@@ -17,7 +17,6 @@ class _AlbumsTabState extends State<AlbumsTab> {
   String type = settingsControl.loadSetting('albumDropDownFilterSelection');
   int elementCount = 50;
   int offset = 0;
-  final SubsonicService subsonicService = SubsonicService();
   late Future<List> albums;
 
   @override

@@ -65,7 +65,6 @@ class ServersDatabase {
     ResultSet serverInfosMap = db.select('''
       SELECT id,name,url FROM servers ORDER BY id DESC
     ''');//TODO:das macht ein problem
-    print(serverInfosMap);
     List<Map> returnList = [];
     for (Map server in serverInfosMap) {
       returnList.add(server);

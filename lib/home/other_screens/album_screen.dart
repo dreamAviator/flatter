@@ -24,7 +24,6 @@ class AlbumScreen extends StatefulWidget {//to upload to github
 }
 
 class _AlbumScreenState extends State<AlbumScreen> {
-  SubsonicService subsonicService = SubsonicService();
   final filterNotifier = ValueNotifier<String>('');
   final PageController pageController = PageController();
   final UpdateNotifier albumChangedNotifier = UpdateNotifier();

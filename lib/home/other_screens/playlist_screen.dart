@@ -25,7 +25,6 @@ class PlaylistScreen extends StatefulWidget {
 }
 
 class _PlaylistScreenState extends State<PlaylistScreen> {
-  SubsonicService subsonicService = SubsonicService();
   final usefulScripts = SubsonicJustAudioCompatibility();
   final filterNotifier = ValueNotifier<String>('');
   final PageController pageController = PageController();

@@ -20,7 +20,6 @@ class SubsonicImage extends StatelessWidget {
     ////print(context.widget.runtimeType);
     ////print("subsonic image");
     UpdateNotifier updateNotifier = UpdateNotifier();
-    SubsonicService subsonicService = SubsonicService();
     final int serverID = settingsControl.loadSetting('selectedServer');
     final String url = "${subsonicService.getURL(null, null, null)[0]}getCoverArt${subsonicService.getURL(null, null, null)[1]}&id=$coverArtID}";
     final String cacheKey = "${serverID}_$coverArtID";

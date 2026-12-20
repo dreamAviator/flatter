@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
@@ -120,7 +121,17 @@ extension TomlDocumentSave on TomlDocument {
 }
 
 class UpdateNotifier with ChangeNotifier {
+  bool _setState = false;
+
+  bool get setState => _setState;
+
   void notify() {
+    _setState = false;
+    notifyListeners();
+  }
+
+  void setStateNotify() {
+    _setState = true;
     notifyListeners();
   }
 }

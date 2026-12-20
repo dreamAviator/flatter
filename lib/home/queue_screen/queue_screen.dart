@@ -2,6 +2,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flatter/home/item_widgets/loop_button.dart';
 import 'package:flatter/home/popups/add_to_playlist_popup.dart';
 import 'package:flatter/home/other_screens/album_screen.dart';
+import 'package:flatter/home/popups/background_loading_indicator.dart';
 import 'package:flatter/home/queue_screen/confirm_delete_queue_popup.dart';
 import 'package:flatter/main.dart';
 import 'package:intrinsic_size_builder/intrinsic_size_builder.dart';
@@ -287,6 +288,7 @@ class _QueueScreenState extends State<QueueScreen> {
       appBar: AppBar(
         title: const Text("Queue"),
         actions: [
+          BackgroundLoadingIndicator(),
           if (settingsControl.loadSetting('landscapeMode') == false) IconButton(
               onPressed: () {
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => SettingsScreen(viewModel: SettingsScreenViewmodel())));

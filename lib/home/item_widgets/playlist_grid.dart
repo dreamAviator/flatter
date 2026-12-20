@@ -21,10 +21,8 @@ class PlaylistGrid extends StatelessWidget {
     late int crossAxisCount;
     if (overrideCrossAxisCount == null) {
       if (settingsControl.loadSetting('setGridCrossAxisSizeAutomatically') == false) {
-        print("false");
         crossAxisCount = settingsControl.loadSetting('playlistGridCrossAxisSize');
       } else {
-        print("true");
         crossAxisCount = settingsControl.loadSetting('playlistGridDefaultCrossAxisSize');
       }
     } else {

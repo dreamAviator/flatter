@@ -38,7 +38,7 @@ class EditPlaylistPopup {
                     onPressed: () {
                       subsonicService.deletePlaylist(id);
                       if (playlistChangedNotifier != null) {
-                        playlistChangedNotifier.notify();
+                        playlistChangedNotifier.setStateNotify();
                       }
                       Navigator.of(context).pop();
                       Navigator.of(context).pop();
@@ -126,7 +126,7 @@ class EditPlaylistPopup {
                                 }
                               }
                               if (playlistChangedNotifier != null) {
-                                playlistChangedNotifier.notify();
+                                playlistChangedNotifier.setStateNotify();
                               }
                               Navigator.of(context).pop();
                             }

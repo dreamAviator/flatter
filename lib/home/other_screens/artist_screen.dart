@@ -24,7 +24,6 @@ class ArtistScreen extends StatefulWidget {
 }
 
 class _ArtistScreenState extends State<ArtistScreen> {
-  SubsonicService subsonicService = SubsonicService();
   final filterNotifier = ValueNotifier<String>('');
   final PageController pageController = PageController();
   final UpdateNotifier artistChangedNotifier = UpdateNotifier();

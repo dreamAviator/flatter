@@ -1,6 +1,6 @@
-import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/item_widgets/artist_grid.dart';
 import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';
+import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intrinsic_size_builder/intrinsic_size_builder.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -16,7 +16,6 @@ class ArtistsTab extends StatefulWidget {
 
 class _ArtistsTabState extends State<ArtistsTab> {
   bool onlyFavorites = false;
-  final SubsonicService subsonicService = SubsonicService();
   late Future<List> artists;
 
   @override
@@ -84,8 +83,6 @@ class _ArtistsTabState extends State<ArtistsTab> {
     List<dynamic> artistMapList = [];
     if (onlyFavorites == true) {
       Map<dynamic,dynamic> starred = await subsonicService.getStarred();
-      print(starred);
-      print(starred['artist']);
       artistMapList = starred['artist'];
     } else {
       artistMapList = await subsonicService.getArtists();
@@ -95,7 +92,6 @@ class _ArtistsTabState extends State<ArtistsTab> {
 
   @override
   Widget build(BuildContext context) {
-    final Size screenSize = MediaQuery.sizeOf(context);
     final ValueNotifier<String> filterNotifier = ValueNotifier('');
     return IntrinsicSizeBuilder(
       subject: Row(

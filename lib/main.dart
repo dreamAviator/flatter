@@ -35,7 +35,7 @@ late final String appBuildNumber;
 late final String? appInstallerStore;
 late final CachedSimpleSecureStorage cachedSimpleSecureStorage;
 //final ValueNotifier<bool> backgroundLoadingIndicator = ValueNotifier(false);
-final AsyncValueNotifier<bool> backgroundLoadingIndicator = AsyncValueNotifier(false);//TODO:kein bool value, sondern eine liste oder map wo jeder prozess sich selbst einträgt, dann kann man auch das popup gut machen. außerdem fehlt noch das ding wenn die queue lädt zum beispiel
+final AsyncValueNotifier<List<String>> backgroundLoadingIndicator = AsyncValueNotifier([]);//TODO:schauen wo man ddas ding noch einfügen muss (also wo man das updaten muss) außerdem in die anderen screens einfügen
 
 
 

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flatter/home/popups/edit_playlist_popup.dart';
 import 'package:flatter/home/item_widgets/playlist_grid.dart';
 import 'package:flatter/home/item_widgets/search_string_filter_widget.dart';
@@ -16,11 +18,6 @@ class PlaylistsTab extends StatefulWidget {
 }
 
 class _PlaylistsTabState extends State<PlaylistsTab> {
-  String type = "random";
-  bool ascending = true;
-  int elementCount = 10;
-  int offset = 0;
-  List<String> filterSortList = ["random","50","0","ASC"];
   late Future<List> playlists;
 
   @override
@@ -31,20 +28,6 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
 
   Future<List> getPlaylists() {
     return subsonicService.getPlaylists();
-  }
-
-  void reverseSort() {
-    if (ascending == true) {
-      setState(() {
-        filterSortList = [type,elementCount.toString(),offset.toString(),"DESC"];
-        ascending = false;
-      });
-    } else {
-      setState(() {
-        filterSortList = [type,elementCount.toString(),offset.toString(),"ASC"];
-        ascending = true;
-      });
-    }
   }
 
   /*
@@ -162,7 +145,6 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
 
   @override
   Widget build(BuildContext context) {
-    final Size screenSize = MediaQuery.sizeOf(context);
     final ValueNotifier<String> filterNotifier = ValueNotifier('');
     final UpdateNotifier playlistChangedNotifier = UpdateNotifier();
     ////print(MaterialLocalizations.of(context));
@@ -204,6 +186,11 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
                 ListenableBuilder(
                   listenable: playlistChangedNotifier,
                   builder: (context, child) {
+                    log("print");
+                    if (playlistChangedNotifier.setState == true) {
+                      print("hi");
+                      playlists = getPlaylists();
+                    }
                     ////print(MaterialLocalizations.of(context));
 ////print(context.widget.runtimeType);
                     ////print("playlist tab 3");
