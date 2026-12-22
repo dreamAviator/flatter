@@ -182,13 +182,30 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
                   ),
                   */
                 ),
-                const SliverToBoxAdapter(child: Text("Own"),),
                 ListenableBuilder(
                   listenable: playlistChangedNotifier,
                   builder: (context, child) {
-                    log("print");
                     if (playlistChangedNotifier.setState == true) {
-                      print("hi");
+                      playlists = getPlaylists();
+                    }
+                    return FutureBuilder(
+                      future: playlists,
+                      builder: (context, asyncSnapshot) {
+                        if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
+                          return const SliverToBoxAdapter(child: Text("Own"),);
+                        } else if (asyncSnapshot.hasError) {
+                          return SliverToBoxAdapter(child: Text("Error"),);
+                        } else {
+                          return SliverToBoxAdapter(child: SizedBox.shrink());
+                        }
+                      }
+                    );
+                  }
+                ),
+                ListenableBuilder(
+                  listenable: playlistChangedNotifier,
+                  builder: (context, child) {
+                    if (playlistChangedNotifier.setState == true) {
                       playlists = getPlaylists();
                     }
                     ////print(MaterialLocalizations.of(context));
@@ -208,10 +225,32 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
                     );
                   }
                 ),
-                const SliverToBoxAdapter(child: Text("Shared with you"),),
                 ListenableBuilder(
                   listenable: playlistChangedNotifier,
                   builder: (context, child) {
+                    if (playlistChangedNotifier.setState == true) {
+                      playlists = getPlaylists();
+                    }
+                    return FutureBuilder(
+                      future: playlists,
+                      builder: (context, asyncSnapshot) {
+                        if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
+                          return const SliverToBoxAdapter(child: Text("Shared with you"),);
+                        } else if (asyncSnapshot.hasError) {
+                          return SliverToBoxAdapter(child: Text("Error"),);
+                        } else {
+                          return SliverToBoxAdapter(child: SizedBox.shrink());
+                        }
+                      }
+                    );
+                  }
+                ),
+                ListenableBuilder(
+                  listenable: playlistChangedNotifier,
+                  builder: (context, child) {
+                    if (playlistChangedNotifier.setState == true) {
+                      playlists = getPlaylists();
+                    }
                     return FutureBuilder(
                       future: playlists,
                       builder: (context, asyncSnapshot) {
@@ -220,7 +259,7 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
                         } else if (asyncSnapshot.hasError) {
                           return SliverToBoxAdapter(child: Text("Error"),);
                         } else {
-                          return SliverToBoxAdapter(child: LoadingAnimationWidget.fourRotatingDots(color: Theme.of(context).colorScheme.primary, size: 25),);
+                          return SliverToBoxAdapter(child: SizedBox.shrink());
                         }
                       }
                     );

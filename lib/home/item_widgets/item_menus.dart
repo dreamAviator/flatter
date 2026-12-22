@@ -181,7 +181,7 @@ class ItemMenus {//man muss hier halt später einstellen können, welche aktione
       onTap: () {
         ////print("heyhey removing");
         subsonicService.updatePlaylist(playlistID, null, null, null, null, [index]);
-        updateNotifier?.notify();
+        updateNotifier?.setStateNotify();
       },
       child: const Text("Remove from playlist"),
     );
@@ -366,7 +366,7 @@ class ItemMenus {//man muss hier halt später einstellen können, welche aktione
     return ListTile(
       onTap: () {
         subsonicService.updatePlaylist(playlistID, null, null, null, null, [index]);
-        updateNotifier?.notify();
+        updateNotifier?.setStateNotify();
         pop();
       },
       title: const Text("Remove from playlist"),

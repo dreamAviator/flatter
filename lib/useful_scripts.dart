@@ -134,7 +134,7 @@ class UpdateNotifier with ChangeNotifier {
     _setState = true;
     notifyListeners();
   }
-}
+}//TODO:maybe ein erweiterter listenablebuilder der mit einem setstate umgehen kann so wie ich ihn verwende
 
 extension ColorInverse on Color {
   Color get inverse {

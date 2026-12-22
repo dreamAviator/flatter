@@ -10,6 +10,7 @@ import 'package:flatter/main.dart';
 class SubsonicService {
   bool checkStarredBlocked = false;
   bool rateLock = false;
+  bool playlistOperationLock = false;
   OtherScripts otherScripts = OtherScripts();
 
   //authentication
@@ -275,7 +276,10 @@ class SubsonicService {
   }
 
   Future<List<dynamic>> getPlaylists() async {
-    log("printing");
+    while (playlistOperationLock == true) {
+      await Future.delayed(Duration(milliseconds: 200));
+      //print("waiting cause blocked");
+    }
     List<String> url = getURL(null, null, null);
     final uri = Uri.parse("${url[0]}getPlaylists${url[1]}"); //from year, to year und genre filtered fehlt da noch
     try {
@@ -296,6 +300,10 @@ class SubsonicService {
   }
 
   Future<Map<dynamic,dynamic>> getPlaylistDetails(String id) async {
+    while (playlistOperationLock == true) {
+      await Future.delayed(Duration(milliseconds: 200));
+      //print("waiting cause blocked");
+    }
     List<String> url = getURL(null, null, null);
     final uri = Uri.parse("${url[0]}getPlaylist${url[1]}&id=$id");
     try {
@@ -513,6 +521,7 @@ class SubsonicService {
 
   //do something to server
   Future<Map<dynamic,dynamic>> createPlaylist(String name,List<dynamic>? songIDsToAdd) async {
+    playlistOperationLock = true;
     backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..add("createPlaylist");
     List<String> url = getURL(null,null,null);
     String request = "${url[0]}createPlaylist${url[1]}&name=$name";
@@ -527,6 +536,7 @@ class SubsonicService {
       if (data.statusCode != 200) {
         //print("error 4");
         backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("createPlaylist");
+        playlistOperationLock = false;
         return {};
       }
       final Map responseMap = jsonDecode(data.body);
@@ -535,19 +545,23 @@ class SubsonicService {
         //print(subsonicResponse);
         //print("error 3");
         backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("createPlaylist");
+        playlistOperationLock = false;
         return {};
       }
       //print('successfully created playlist');
       backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("createPlaylist");
+      playlistOperationLock = false;
       return subsonicResponse;
     } catch(error) {
       //print("error 2");
       backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("createPlaylist");
+      playlistOperationLock = false;
       return {};
     }
   }
 
   Future<Map<dynamic,dynamic>> updatePlaylist(String id,String? name,String? comment,String? public,List<dynamic>? songIDsToAdd,List<int>? indexesToRemove) async {
+    playlistOperationLock = true;
     /*
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     messenger.showSnackBar(
@@ -563,7 +577,6 @@ class SubsonicService {
     //logbackgroundLoadingIndicator.value.toString());
     backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..add("updatePlaylist");
     //logbackgroundLoadingIndicator.value.toString());
-    await Future.delayed(Duration(seconds: 5));
     List<String> url = getURL(null,null,null);
     String request = "${url[0]}updatePlaylist${url[1]}&playlistId=$id";
     if (name != null) {
@@ -595,6 +608,7 @@ class SubsonicService {
       if (data.statusCode != 200) {
         //print("error 4");
         backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("updatePlaylist");
+        playlistOperationLock = false;
         return {};
       }
       final Map responseMap = jsonDecode(data.body);
@@ -603,6 +617,7 @@ class SubsonicService {
         //print(subsonicResponse);
         //print("error 3");
         backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("updatePlaylist");
+        playlistOperationLock = false;
         return {};
       }
       //messenger.hideCurrentSnackBar();
@@ -612,15 +627,18 @@ class SubsonicService {
       //logbackgroundLoadingIndicator.value.toString());
       backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("updatePlaylist");
       //logbackgroundLoadingIndicator.value.toString());
+      playlistOperationLock = false;
       return subsonicResponse;
     } catch(error) {
       //print("error 2");
       backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("updatePlaylist");
+      playlistOperationLock = false;
       return {};
     }
   }
 
   Future<Map<dynamic,dynamic>> deletePlaylist(String id) async {
+    playlistOperationLock = true;
     backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..add("deletePlaylist");
     List<String> url = getURL(null,null,null);
     final uri = Uri.parse("${url[0]}deletePlaylist${url[1]}&id=$id");
@@ -629,6 +647,7 @@ class SubsonicService {
       if (data.statusCode != 200) {
         //print("error 4");
         backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("deletePlaylist");
+        playlistOperationLock = false;
         return {};
       }
       final Map responseMap = jsonDecode(data.body);
@@ -637,15 +656,18 @@ class SubsonicService {
         //print(subsonicResponse);
         //print("error 3");
         backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("deletePlaylist");
+        playlistOperationLock = false;
         return {};
       }
       //print('successfully deleted playlist')
       //         backgroundLoadingIndicator.value = false;;
       backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("deletePlaylist");
+      playlistOperationLock = false;
       return subsonicResponse;
     } catch(error) {
       //print("error 2");
       backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("deletePlaylist");
+      playlistOperationLock = false;
       return {};
     }
   }

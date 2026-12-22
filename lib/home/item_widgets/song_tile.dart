@@ -26,6 +26,8 @@ class SongTile extends StatelessWidget {
       subtitleText = MarqueeText(text: song['album']);
     } else if (usecase == "album" || usecase == "songs_tab" || usecase == "playlist") {
       subtitleText = MarqueeText(text: song['artist']);
+    } else if (usecase == "search") {//TODO:in search einstellbar machen
+      subtitleText = MarqueeText(text: song['artist']);
     }
     final SubsonicJustAudioCompatibility usefulScripts = SubsonicJustAudioCompatibility();
     void goToAlbum(BuildContext context, String id) {
