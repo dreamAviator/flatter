@@ -29,7 +29,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
   final usefulScripts = SubsonicJustAudioCompatibility();
   final filterNotifier = ValueNotifier<String>('');
   final PageController pageController = PageController();
-  late UpdateNotifier playlistChangedNotifier;
+  late final UpdateNotifier playlistChangedNotifier;
   final ScrollController horizontalScrollActions = ScrollController();
   late Future<Map> playlist;
   final ScrollController scrollController = ScrollController();
@@ -58,9 +58,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
       listenable: playlistChangedNotifier,
       child: SearchStringFilterWidget(filterNotifier: filterNotifier),
       builder: (context, child) {
-        log("hi rebuilding");
         if (playlistChangedNotifier.setState == true) {
-          log("setstate = true");
           playlist = getPlaylist();
         }
         return FutureBuilder(

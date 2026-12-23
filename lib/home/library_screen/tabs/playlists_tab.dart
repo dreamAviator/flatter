@@ -19,6 +19,7 @@ class PlaylistsTab extends StatefulWidget {
 
 class _PlaylistsTabState extends State<PlaylistsTab> {
   late Future<List> playlists;
+  final UpdateNotifier playlistChangedNotifier = UpdateNotifier();
 
   @override
   void initState() {
@@ -146,7 +147,6 @@ class _PlaylistsTabState extends State<PlaylistsTab> {
   @override
   Widget build(BuildContext context) {
     final ValueNotifier<String> filterNotifier = ValueNotifier('');
-    final UpdateNotifier playlistChangedNotifier = UpdateNotifier();
     ////print(MaterialLocalizations.of(context));
 ////print(context.widget.runtimeType);
     ////print("playlist tab 1");
