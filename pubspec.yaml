@@ -88,6 +88,16 @@ dependencies:
     #TODO:das hier auf pub.dev hochladen, ist ein update weil die dependencies geupdatet wurden (flutter svg, außerdem kannst du das noch weiter entwickeln)
 
   material_ui: ^1.11.0
+
+#https://github.com/Skyost/SimpleSecureStorage/issues/23#issuecomment-7931500017
+dependency_overrides:
+  simple_secure_storage_windows:
+    git:
+      url: https://github.com/Skyost/SimpleSecureStorage.git
+      ref: fix/windows-initialization-23
+      path: packages/simple_secure_storage_windows
+
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
