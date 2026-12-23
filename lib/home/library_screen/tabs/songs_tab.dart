@@ -1,5 +1,6 @@
 import 'package:flatter/Services/subsonic_service.dart';
 import 'package:flatter/home/item_widgets/song_list.dart';
+import 'package:flatter/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intrinsic_size_builder/intrinsic_size_builder.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -20,7 +21,6 @@ class _SongsTabState extends State<SongsTab> {//einstellung um entweder album od
   int elementCount = 500;
   int? fromYear;
   int? toYear;
-  final SubsonicService subsonicService = SubsonicService();
   late Future<List> songs;
 
   @override

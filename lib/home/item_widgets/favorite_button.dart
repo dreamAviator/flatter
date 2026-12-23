@@ -1,4 +1,5 @@
 import 'package:flatter/Services/subsonic_service.dart';
+import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,17 +17,11 @@ class FavoriteButton extends StatefulWidget {
 }
 
 class _FavoriteButtonState extends State<FavoriteButton> {
-  final SubsonicService subsonicService = SubsonicService();
   late Future<bool> starred;
 
   @override
   void initState() {
     super.initState();
-    print("hi");
-    print(widget.songID);
-    print(widget.albumID);
-    print(widget.artistID);
-    print("hello");
     starred = subsonicService.checkStarred(widget.songID, widget.albumID, widget.artistID, widget.playlistID);
   }
 
@@ -84,7 +79,6 @@ class _FavoriteButtonState extends State<FavoriteButton> {
             icon: decideIcon(asyncSnapshot.data!),
           );
         } else if (asyncSnapshot.hasError) {
-          print("hewo");
           return IconButton(
             onPressed: () {
               setState(() {

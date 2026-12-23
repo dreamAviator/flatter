@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:async_value_notifier/async_value_notifier.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
@@ -33,6 +34,8 @@ late final String appVersionNumber;
 late final String appBuildNumber;
 late final String? appInstallerStore;
 late final CachedSimpleSecureStorage cachedSimpleSecureStorage;
+//final ValueNotifier<bool> backgroundLoadingIndicator = ValueNotifier(false);
+final AsyncValueNotifier<List<String>> backgroundLoadingIndicator = AsyncValueNotifier([]);//TODO:schauen wo man ddas ding noch einfügen muss (also wo man das updaten muss) außerdem in die anderen screens einfügen
 
 
 

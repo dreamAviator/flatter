@@ -27,10 +27,9 @@ class _RateButtonState extends State<RateButton> {
 
   @override
   Widget build(BuildContext context) {
-    print(rating);
 
     void showRatePopup(BuildContext context, String id,int initialRating, String name,[Function(int rating)? onRate,SubsonicService? subsonicService,bool? isCurrentSong]) {
-      subsonicService ??= SubsonicService();
+      subsonicService ??= SubsonicService();//TODO:warum
       showDialog(
         context: context,
         barrierDismissible: true,
@@ -46,8 +45,6 @@ class _RateButtonState extends State<RateButton> {
                   }));
                 }
                 setState(() {
-                  print("hmm");
-                  print(newRating);
                   rating = newRating;
                 });
                 if (onRate != null) {

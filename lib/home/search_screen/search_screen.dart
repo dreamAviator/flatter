@@ -439,7 +439,7 @@ class SearchScreenBody extends StatelessWidget {
               ],
             ),
           ),
-        SongList(songListNullable: searchResults['song'], listView: true, sliver: true),
+        SongList(songListNullable: searchResults['song'], listView: true, sliver: true,usecase: "search",),
         if (searchResults['playlist'] != null)
           SliverToBoxAdapter(
             child: Column(

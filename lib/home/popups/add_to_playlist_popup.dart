@@ -32,8 +32,8 @@ class AddToPlaylistPopup {
                   List<String> songIDsCopy = new List.from(songIDs);
                   Map playlistInfo = await subsonicService.getPlaylistDetails(playlistID);
                   songIDsCopy.removeWhere((String songID) {
-                    List<dynamic> entries = playlistInfo['entry'];
-                    for (Map entry in entries) {
+                    List<dynamic>? entries = playlistInfo['entry'];
+                    for (Map entry in entries ?? []) {
                       if (entry['id'] == songID) {
                         return true;
                       }

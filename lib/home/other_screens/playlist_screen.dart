@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:ui';
 
 import 'package:audio_service/audio_service.dart';
@@ -25,11 +26,10 @@ class PlaylistScreen extends StatefulWidget {
 }
 
 class _PlaylistScreenState extends State<PlaylistScreen> {
-  SubsonicService subsonicService = SubsonicService();
   final usefulScripts = SubsonicJustAudioCompatibility();
   final filterNotifier = ValueNotifier<String>('');
   final PageController pageController = PageController();
-  late UpdateNotifier playlistChangedNotifier;
+  late final UpdateNotifier playlistChangedNotifier;
   final ScrollController horizontalScrollActions = ScrollController();
   late Future<Map> playlist;
   final ScrollController scrollController = ScrollController();
@@ -58,10 +58,13 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
       listenable: playlistChangedNotifier,
       child: SearchStringFilterWidget(filterNotifier: filterNotifier),
       builder: (context, child) {
+        if (playlistChangedNotifier.setState == true) {
+          playlist = getPlaylist();
+        }
         return FutureBuilder(
           future: playlist,
           builder: (context, asyncSnapshot) {
-            if (asyncSnapshot.hasData) {
+            if (asyncSnapshot.hasData && asyncSnapshot.connectionState == ConnectionState.done) {
               List<dynamic>? subsonicSongList = asyncSnapshot.data!['entry'];
               List<MediaItem> mediaItemList = usefulScripts.subsonicSongListToMediaItemList(subsonicSongList ?? []);
               void playNow() {//idk maybe it's better to put the shuffled variants inside of the other functions and not as their own

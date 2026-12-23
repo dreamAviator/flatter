@@ -47,8 +47,8 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
     //mediaItem.add(MediaItem(id: "test", title: "this is a test song"));
     _player.play();
     localNotDatabaseStorageController.saveQueue();
-
   }
+
   @override
   Future<void> pause() async {
     _player.pause();
@@ -171,6 +171,8 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
       _queueRepository.shuffleQueue();
       localNotDatabaseStorageController.saveQueue();
     } else if (name case 'addByID') {
+      backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..add("buildingQueue");
+      await Future.delayed(Duration(seconds: 5));
       if (extras != null) {
         String? songID = extras['addByID']['songID'];//should not be used, i should use full song items
         String? albumID = extras['addByID']['albumID'];
@@ -207,7 +209,9 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
           customAction('addMultiple',{'addMultiple':{'tracks':mediaItemList,'shuffled':shuffled}});
         }
       }
+      backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("buildingQueue");
     } else if (name case 'addNextByID') {
+      backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..add("buildingQueue");
       if (extras != null) {
         String? songID = extras['addNextByID']['songID'];//should not be used, i should use full song items
         String? albumID = extras['addNextByID']['albumID'];
@@ -242,6 +246,7 @@ class PlayerControls extends BaseAudioHandler with QueueHandler, SeekHandler {
           customAction('addNext',{'addNext':{'tracks':mediaItemList,'shuffled':shuffled}});
         }
       }
+      backgroundLoadingIndicator.value = List.from(backgroundLoadingIndicator.value)..remove("buildingQueue");
     } else if (name case 'getCurrentItem') {
       return _queueRepository.getItemAtPos(_queueRepository.getCurrentIndex());
     } else if (name case 'replaceQueue') {
