@@ -6,6 +6,14 @@ A cross platform Navidrome or OpenSubsonic client
 
 flatter offers a **native** material design ui on all platforms. It is tailored for Navidrome and feature rich.
 
+---
+### Intel Mac Support Notice
+This app will continue supporting Intel Macs at least until flutter keeps support for intel Macs. Then I will wait with upgrading to the new flutter version, until I have access to a new Mac, my current one is Intel too. However, when I have access to one, I will probably very quickly stop supporting Intel Macs with new updates.
+
+Personally I am going to install Linux on my Mac.
+
+---
+
 ## Screenshots:
 
 ### desktop:
