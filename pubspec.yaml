@@ -52,7 +52,7 @@ dependencies:
   deepcopy: ^1.1.2
   rxdart: ^0.28.0
   intrinsic_size_builder: ^2.0.2
-  #s_packages: ^9.2.2//removed this package, has only caused me problems. also i only used the s_disabled package anyway, more info in that file
+  #s_packages: ^9.2.2//removed this package, has only caused me problems. also I only used the s_disabled package anyway, more info in that file
   #scroll_pos: ^0.5.0 #nicht benötigt, da scrollview_observer stattdessen verwendet wird
   scrollview_observer: ^1.27.3
   dynamic_color: ^2.1.0
@@ -71,7 +71,7 @@ dependencies:
   media_kit_libs_windows_audio: any
 
   #flutter_staggered_grid_view: ^0.7.0
-  flutter_staggered_grid_view: ^0.8.0-dev.3
+  flutter_staggered_grid_view: ^0.9.0
   #flutter_staggered_grid_view:
     #path: ./flutter_staggered_grid_view-feature-masonry_cache
     #git:
@@ -84,7 +84,7 @@ dependencies:
     path: ./flutter_number_picker-master
     #TODO:das hier auf pub.dev hochladen, ist ein update weil die dependencies geupdatet wurden (flutter svg, außerdem kannst du das noch weiter entwickeln)
 
-  material_ui: ^1.11.0
+  material_ui: ^1.14.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
