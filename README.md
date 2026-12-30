@@ -8,9 +8,17 @@ flatter offers a **native** material design ui on all platforms. It is tailored 
 
 ---
 ### Intel Mac Support Notice
-This app will continue supporting Intel Macs at least until flutter keeps support for intel Macs. Then I will wait with upgrading to the new flutter version, until I have access to a new Mac, my current one is Intel too. However, when I have access to one, I will probably very quickly stop supporting Intel Macs with new updates.
+This app will continue supporting Intel Macs at least until Flutter keeps support for intel Macs. Then I will wait with upgrading to the new flutter version, until I have access to a new Mac, due to my current one being Intel too. However, when I have access to one, I will probably very quickly stop supporting Intel Macs with new updates.
+
+With this change, due to me not having regular access to a new Mac, there will be less frequent builds for MacOS. Maybe no beta builds for MacOS anymore, who knows. Time will tell.
 
 Personally I am going to install Linux on my Mac.
+
+For further information see:
+- https://docs.flutter.dev/reference/supported-platforms
+- https://flutter.dev/go/macos-intel-deprecation
+
+Around April/May 2027 flutter will stop supporting Intel Macs with new Flutter versions.
 
 ---
 
