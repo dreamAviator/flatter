@@ -8,7 +8,8 @@ import 'package:flatter/home/settings_screen/appearance_settings/use_material_3_
 import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:s_packages/s_disabled/s_disabled.dart';
+//import 'package:s_packages/s_disabled/s_disabled.dart';
+import 'package:flatter/s_disabled/s_disabled.dart';
 
 import 'album_grid_cross_axis_size_setting.dart';
 import 'artist_grid_cross_axis_size_setting.dart';

@@ -2,7 +2,7 @@ import 'package:flatter/main.dart';
 import 'package:flatter/useful_scripts.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:s_packages/s_packages_extra1.dart' hide IconButton, Icons;
+//import 'package:s_packages/s_packages_extra1.dart' hide IconButton, Icons;
 
 class AccentColorSetting extends StatefulWidget {
   const AccentColorSetting({super.key});
