@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:async_value_notifier/async_value_notifier.dart';
@@ -82,12 +83,17 @@ void main() async {
   appBuildNumber = packageInfo.buildNumber;
   appInstallerStore = packageInfo.installerStore;
   //CachedNetworkImage.logLevel = CacheManagerLogLevel.verbose;
-  if (Platform.isWindows == true) {//not working on windows, bug report created on github at https://github.com/Skyost/SimpleSecureStorage/issues/23
+  settingsControl.changeSetting('securePasswordStorage',true);
+  cachedSimpleSecureStorage = await CachedSimpleSecureStorage.getInstance(InitializationOptions(appName: "flatter",prefix: "flatter_"));
+  /*
+  if (Platform.isWindows == "bleh") {//was fixed
     settingsControl.changeSetting('securePasswordStorage',false);
   } else {
+    print("changing secure storage to true");
     settingsControl.changeSetting('securePasswordStorage',true);
     cachedSimpleSecureStorage = await CachedSimpleSecureStorage.getInstance(InitializationOptions(appName: "flatter",prefix: "flatter_"));
   }
+  */
   settingsControl.changeSetting('appVersion', appVersionNumber);
   runApp(
     const MyApp(),
