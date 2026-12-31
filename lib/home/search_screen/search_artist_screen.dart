@@ -1,17 +1,14 @@
 import 'package:flatter/home/item_widgets/artist_grid.dart';
-import 'package:flatter/home/item_widgets/subsonic_image.dart';
-import 'package:flatter/home/other_screens/artist_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:masonry_grid/masonry_grid.dart';
 import 'package:flatter/main.dart';
-import 'package:flatter/home/item_widgets/item_menus.dart';
 
 class SearchArtistScreen extends StatelessWidget {
   const SearchArtistScreen({super.key,required this.query});
 
   final String query;
 
+  /*
   Widget buildArtistGrid(BuildContext context,List<dynamic>? artistsNullable,double screenWidth) {
     //hier halt das gridview, evt aus diesen imagecards
     //idk ob gridview.builder der call ist oder besser gesagt wann das nicht der call ist :shrug:
@@ -51,9 +48,10 @@ class SearchArtistScreen extends StatelessWidget {
     return MasonryGrid(column: (screenWidth / 175).toInt(),children: widgetList);
   }
 
+   */
+
   @override
   Widget build(BuildContext context) {
-    final Size screenSize = MediaQuery.sizeOf(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text("All artists"),
